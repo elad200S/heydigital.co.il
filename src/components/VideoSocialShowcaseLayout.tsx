@@ -139,7 +139,6 @@ const VideoSocialShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
       <main className="bg-background min-h-screen pt-16">
         {/* Hero — vertical phone/player frame instead of browser chrome or terminal */}
         <section className="relative overflow-hidden py-20 md:py-28 bg-gradient-to-b from-primary-light/40 to-background">
-          <div className="absolute inset-0 grid-pattern opacity-30" />
           <div className="container relative z-10">
             <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
               <div className="flex-1 min-w-0 max-w-2xl">

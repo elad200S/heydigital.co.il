@@ -141,7 +141,6 @@ const Contact = () => {
 
       <main className="bg-background min-h-screen pt-16">
         <section className="py-16 md:py-24 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
-          <div className="absolute inset-0 grid-pattern opacity-40" />
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <p className="text-sm font-medium text-primary mb-3">צור קשר</p>

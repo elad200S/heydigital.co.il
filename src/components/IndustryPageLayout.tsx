@@ -54,7 +54,6 @@ const IndustryPageLayout = ({ data }: { data: IndustryPageData }) => {
       <main className="bg-background min-h-screen pt-16">
         {/* Hero */}
         <section className="min-h-[45vh] flex items-center relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background py-20 md:py-28">
-          <div className="absolute inset-0 grid-pattern opacity-40" />
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <Breadcrumbs items={[

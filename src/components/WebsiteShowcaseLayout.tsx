@@ -1,7 +1,7 @@
 import { ArrowLeft, CheckCircle2, Users, Target } from 'lucide-react';
 import WebsiteAuditTool from '@/components/WebsiteAuditTool';
 import { Link } from 'react-router-dom';
-import { useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SEOHead, BreadcrumbSchema, FAQSchema, ServiceSchema } from '@/lib/seo';
@@ -11,6 +11,7 @@ import Footer from '@/components/sections/Footer';
 import Section from '@/components/Section';
 import RevealText from '@/components/RevealText';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useScrollSkew } from '@/hooks/useScrollSkew';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { useState } from 'react';
 import type { SolutionPageData } from '@/components/SolutionPageLayout';
@@ -83,7 +84,7 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
   const { openPopup } = useContactPopup();
   const faqItems = data?.faq?.items ?? [];
   const hasFaq = faqItems.length > 0;
-  const heroRef = useRef<HTMLDivElement>(null);
+  const heroRef = useScrollSkew<HTMLDivElement>(5);
 
   return (
     <>

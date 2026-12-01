@@ -6,6 +6,7 @@ import eladHeadshot from '@/assets/elad-headshot.png';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/sections/Footer';
 import Section from '@/components/Section';
+import { useScrollSkew } from '@/hooks/useScrollSkew';
 
 const values = [
   {
@@ -36,6 +37,7 @@ const highlights = [
 
 const About = () => {
   const { openPopup } = useContactPopup();
+  const photoRef = useScrollSkew<HTMLDivElement>(5);
   return (
     <>
       <SEOHead
@@ -53,7 +55,6 @@ const About = () => {
 
       <main className="bg-background min-h-screen pt-16">
         <section className="pt-8 pb-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
-          <div className="absolute inset-0 grid-pattern opacity-40" />
           <div className="container relative z-10">
             <div className="max-w-3xl">
               <p className="text-sm font-medium text-primary mb-3">אודות</p>
@@ -88,7 +89,7 @@ const About = () => {
                 </ul>
               </div>
               <div className="order-2">
-                <div className="relative">
+                <div ref={photoRef} className="relative">
                   <div className="relative aspect-square max-w-[320px] mx-auto rounded-2xl bg-muted border border-border overflow-hidden shadow-lg">
                     <img
                       src={eladHeadshot}

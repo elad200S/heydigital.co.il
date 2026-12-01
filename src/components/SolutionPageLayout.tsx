@@ -151,7 +151,6 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
       <main className="bg-background min-h-screen pt-16">
         {/* Hero */}
         <section className="min-h-[50vh] flex items-center relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background py-20 md:py-28">
-          <div className="absolute inset-0 grid-pattern opacity-40" />
           <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
           <div className="container relative z-10">
             <div className={`flex flex-col ${data.hero.heroImage ? 'md:flex-row items-center gap-10 md:gap-16' : ''}`}>

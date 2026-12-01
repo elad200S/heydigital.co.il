@@ -1,8 +1,10 @@
 import Section from '@/components/Section';
 import eladHeadshot from '@/assets/elad-headshot.png';
 import RevealText from '@/components/RevealText';
+import { useScrollSkew } from '@/hooks/useScrollSkew';
 
 const AboutSection = () => {
+  const photoRef = useScrollSkew<HTMLDivElement>(5);
   return (
     <Section id="about" className="py-20 md:py-28">
       <div className="max-w-5xl mx-auto">
@@ -28,7 +30,7 @@ const AboutSection = () => {
           </div>
 
           {/* ── Image side ── */}
-          <div className="relative flex justify-center md:justify-start">
+          <div ref={photoRef} className="relative flex justify-center md:justify-start">
 
             {/* Ambient glow */}
             <div style={{
