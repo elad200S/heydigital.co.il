@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, lazy, Suspense, useCallback } from 'react';
-const EnergyCore = lazy(() => import('@/components/EnergyCore'));
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
+import HeroFloatingCards from './HeroFloatingCards';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { useMagnet } from '@/hooks/useMagnet';
 import gsap from 'gsap';
@@ -45,6 +45,8 @@ const HeroSection = () => {
   const ctaRef       = useRef<HTMLDivElement>(null);
   const orbRef       = useRef<HTMLDivElement>(null);
   const lineRefs     = useRef<(HTMLSpanElement | null)[]>([]);
+  const ribbonRef    = useRef<SVGPathElement>(null);
+  const ribbonGlowRef = useRef<SVGPathElement>(null);
 
   const tickerScrollRef  = useRef<HTMLDivElement>(null);
   const tickerAnimRef    = useRef<number>();
@@ -106,6 +108,24 @@ const HeroSection = () => {
           scrub: 1.2,
         },
       });
+
+      // Ribbon — draws itself on scroll down, retracts on scroll back up
+      const ribbonPath = ribbonRef.current;
+      if (ribbonPath) {
+        const paths = [ribbonPath, ribbonGlowRef.current].filter(Boolean) as SVGPathElement[];
+        const length = ribbonPath.getTotalLength();
+        gsap.set(paths, { strokeDasharray: length, strokeDashoffset: length });
+        gsap.to(paths, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -125,11 +145,43 @@ const HeroSection = () => {
         minHeight: 'calc(100vh - var(--cookie-banner-space, 0px))',
       }}
     >
-      {/* Background grid */}
-      <div className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
-
       {/* Top ambient glow */}
       <div className="absolute inset-0 bg-gradient-to-b from-primary/6 via-transparent to-transparent pointer-events-none" />
+
+      {/* Ribbon — draws itself across the hero as the user scrolls, retracts on scroll-up */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="heroRibbonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="hsl(174,78%,43%)" />
+            <stop offset="55%" stopColor="hsl(179,100%,44%)" />
+            <stop offset="100%" stopColor="hsl(28,100%,56%)" />
+          </linearGradient>
+        </defs>
+        <path
+          ref={ribbonGlowRef}
+          d="M 1300 60 C 1100 180 1250 320 950 380 C 700 430 850 560 550 600 C 320 630 400 780 120 820"
+          fill="none"
+          stroke="url(#heroRibbonGradient)"
+          strokeWidth={14}
+          strokeLinecap="round"
+          opacity={0.18}
+          style={{ filter: 'blur(10px)' }}
+        />
+        <path
+          ref={ribbonRef}
+          d="M 1300 60 C 1100 180 1250 320 950 380 C 700 430 850 560 550 600 C 320 630 400 780 120 820"
+          fill="none"
+          stroke="url(#heroRibbonGradient)"
+          strokeWidth={3.5}
+          strokeLinecap="round"
+          opacity={0.65}
+        />
+      </svg>
 
       {/* Bottom bridge — dissolves the dark hero into the light section below
           it instead of cutting hard at the section boundary. */}
@@ -210,9 +262,7 @@ const HeroSection = () => {
               filter: 'blur(50px)',
               pointerEvents: 'none',
             }} />
-            <Suspense fallback={null}>
-              <EnergyCore />
-            </Suspense>
+            <HeroFloatingCards />
 
             {/* Brand signature accent — small orange square, per brand book (sparing accent, ~2% max) */}
             <span
@@ -229,12 +279,10 @@ const HeroSection = () => {
             />
           </div>
 
-          {/* Mobile: orb behind text */}
-          <div className="md:hidden absolute inset-0 flex items-center justify-center pointer-events-none" style={{ opacity: 0.22 }}>
+          {/* Mobile: cards behind text */}
+          <div className="md:hidden absolute inset-0 flex items-center justify-center pointer-events-none" style={{ opacity: 0.3 }}>
             <div style={{ width: '92vmin', height: '92vmin' }}>
-              <Suspense fallback={null}>
-                <EnergyCore />
-              </Suspense>
+              <HeroFloatingCards mobile />
             </div>
           </div>
 

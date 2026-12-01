@@ -403,6 +403,22 @@
   .hero-3d-card { animation: none; }
 }
 
+/* Hero floating cards (HeroFloatingCards.tsx) */
+@keyframes float-glow-card {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translateY(-14px) rotate(var(--rot, 0deg)); }
+}
+
+.float-glow-card {
+  animation-name: float-glow-card;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-glow-card { animation: none; transform: rotate(var(--rot, 0deg)); }
+}
+
 /* AI Energy Core animations */
 @keyframes spinCW {
   from { transform: rotate(0deg); }
