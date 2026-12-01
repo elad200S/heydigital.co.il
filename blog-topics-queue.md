@@ -109,7 +109,7 @@
 | 2026-08-18 | WooCommerce vs Shopify — מה עדיף לחנות ישראלית                       | WooCommerce, WooCommerce ישראל, WooCommerce vs Shopify             | בניית אתרים    | woocommerce-vs-shopify-israel       | פורסם ✓  |
 | 2026-08-20 | פרסום בפייסבוק לעסקים — מה עובד ב-2026                               | פרסום פייסבוק, Meta Ads, פייסבוק לעסקים                           | שיווק דיגיטלי  | facebook-ads-business-2026          | פורסם ✓  |
 | 2026-08-25 | אתר תדמית ליועץ פיננסי — מה הלקוח מחפש                              | אתר תדמית יועץ פיננסי, אתר פיננסים, אתר יועץ                      | בניית אתרים    | financial-advisor-website           | פורסם ✓  |
-| 2026-08-30 | Email Marketing לעסקים ישראלים — מדריך מלא                           | Email Marketing, שיווק מייל, ניוזלטר לעסק                         | שיווק דיגיטלי  | email-marketing-israel-guide        | ממתין  |
+| 2026-08-30 | Email Marketing לעסקים ישראלים — מדריך מלא                           | Email Marketing, שיווק מייל, ניוזלטר לעסק                         | שיווק דיגיטלי  | email-marketing-israel-guide        | פורסם ✓  |
 
 ## ספטמבר 2026
 
@@ -284,6 +284,7 @@
 
 | תאריך פרסום | נושא                                              | URL                                          |
 |-------------|---------------------------------------------------|----------------------------------------------|
+| 2026-12-01  | Email Marketing לעסקים ישראלים — מדריך מלא         | /blog/email-marketing-israel-guide           |
 | 2026-11-29  | אתר תדמית ליועץ פיננסי — מה הלקוח מחפש?           | /blog/financial-advisor-website              |
 | 2026-11-26  | פרסום בפייסבוק לעסקים — מה עובד ב-2026?           | /blog/facebook-ads-business-2026             |
 | 2026-11-24  | WooCommerce vs Shopify — מה עדיף לחנות ישראלית?   | /blog/woocommerce-vs-shopify-israel          |
