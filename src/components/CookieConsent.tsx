@@ -42,18 +42,33 @@ const CookieConsent = () => {
   });
   const bannerRef = useRef<HTMLDivElement>(null);
 
-  // The banner is fixed to the bottom edge, which otherwise covers whatever page
-  // content (footer links, CTA buttons) happens to sit there. Reserve exactly its
-  // own height as page bottom padding while it's visible, instead of overlapping.
+  // Floating margin between the banner and the viewport edges — kept in one place
+  // so the reserved page padding below always matches the banner's actual footprint.
+  const BANNER_MARGIN = 16;
+
+  // The banner floats just above the bottom edge, which otherwise covers whatever page
+  // content (footer links, CTA buttons) happens to sit there. Reserve its height plus
+  // its own margin as page bottom padding while it's visible, instead of overlapping
+  // — this protects content once the page is scrolled all the way down.
+  //
+  // It does NOT protect a 100vh hero on the very first paint (before any scrolling,
+  // body padding-bottom is invisible — it only shows up once you scroll to it). For
+  // that case we also publish the reserved height as a CSS var, which min-h-screen
+  // sections (the hero) subtract from their own height so their last visible content
+  // never sits directly under the banner.
   useEffect(() => {
+    const root = document.documentElement.style;
     if (!isVisible) {
       document.body.style.paddingBottom = '';
+      root.setProperty('--cookie-banner-space', '0px');
       return;
     }
     const el = bannerRef.current;
     if (!el) return;
     const applyPadding = () => {
-      document.body.style.paddingBottom = `${el.offsetHeight}px`;
+      const space = `${el.offsetHeight + BANNER_MARGIN}px`;
+      document.body.style.paddingBottom = space;
+      root.setProperty('--cookie-banner-space', space);
     };
     applyPadding();
     const observer = new ResizeObserver(applyPadding);
@@ -61,6 +76,7 @@ const CookieConsent = () => {
     return () => {
       observer.disconnect();
       document.body.style.paddingBottom = '';
+      root.setProperty('--cookie-banner-space', '0px');
     };
   }, [isVisible]);
 
@@ -118,9 +134,15 @@ const CookieConsent = () => {
 
   return (
     <>
-      {/* Fixed Bottom Banner */}
-      <div ref={bannerRef} className="fixed bottom-0 left-0 w-full z-50 bg-card border-t border-border shadow-lg" dir="rtl">
-        <div className="max-w-7xl mx-auto px-4 py-4">
+      {/* Floating bottom banner — margined off the edges (not glued to the viewport
+          bottom) so it never crowds whatever CTA/content sits just above it. */}
+      <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center" dir="rtl">
+        <div
+          ref={bannerRef}
+          className="w-full max-w-3xl rounded-2xl border border-border bg-card/95 shadow-2xl"
+          style={{ backdropFilter: 'blur(16px)' }}
+        >
+          <div className="px-5 py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Text Content */}
             <p className="text-sm text-muted-foreground text-center sm:text-right flex-1">
@@ -162,6 +184,7 @@ const CookieConsent = () => {
                 אשר
               </button>
             </div>
+          </div>
           </div>
         </div>
       </div>

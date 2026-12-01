@@ -182,7 +182,7 @@ const Footer = () => {
 
           {/* Newsletter */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">Newsletter</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">ניוזלטר</p>
             {submitted ? (
               <div
                 className={`transition-all duration-500 ${showAnim ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-2'}`}
@@ -191,7 +191,7 @@ const Footer = () => {
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
                   <div className="relative z-10">
                     <div className="text-3xl mb-2 animate-bounce">🎉</div>
-                    <p className="text-base font-bold text-background">Welcome!</p>
+                    <p className="text-base font-bold text-background">ברוכים הבאים!</p>
                     <p className="text-xs text-background/65 mt-1 leading-relaxed">
                       אתה חלק מהמשפחה.<br />נשלח לך רק את הטוב ביותר.
                     </p>

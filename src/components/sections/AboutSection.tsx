@@ -67,6 +67,7 @@ const AboutSection = () => {
                 src={eladHeadshot}
                 alt="אלעד חנינה - HEY Digital"
                 className="w-full h-full object-cover object-top"
+                style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.92)' }}
               />
 
               {/* Bottom fade */}
@@ -88,7 +89,7 @@ const AboutSection = () => {
                 >
                   <p className="text-sm font-semibold text-background">אלעד חנינה</p>
                   <p className="text-xs font-mono" style={{ color: 'hsl(160,84%,50%)' }}>
-                    Founder · HEY Digital
+                    מייסד · HEY Digital
                   </p>
                 </div>
               </div>

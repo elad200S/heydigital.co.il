@@ -71,7 +71,7 @@ const About = () => {
           <div className="max-w-4xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="order-1">
-                <p className="font-medium text-primary mb-2 text-center text-xl font-serif">Co-founder</p>
+                <p className="font-medium text-primary mb-2 text-center text-xl font-serif">מייסד</p>
                 <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-6 font-serif text-center">אלעד חנינה</h2>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
                   בונה ומקדם אתרים לעסקים, ופועל בעולמות ה-B2B כדי לעזור להם לבנות תשתית דיגיטלית יציבה.
@@ -89,8 +89,14 @@ const About = () => {
               </div>
               <div className="order-2">
                 <div className="relative">
-                  <div className="aspect-square max-w-[320px] mx-auto rounded-2xl bg-muted border border-border overflow-hidden shadow-lg">
-                    <img src={eladHeadshot} alt="אלעד חנינה - מייסד HEY Digital, בונה ומקדם אתרים וסטודיו לאוטומציה עסקית" className="w-full h-full object-cover object-top" loading="lazy" />
+                  <div className="relative aspect-square max-w-[320px] mx-auto rounded-2xl bg-muted border border-border overflow-hidden shadow-lg">
+                    <img
+                      src={eladHeadshot}
+                      alt="אלעד חנינה - מייסד HEY Digital, בונה ומקדם אתרים וסטודיו לאוטומציה עסקית"
+                      className="w-full h-full object-cover object-top"
+                      style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.92)' }}
+                      loading="lazy"
+                    />
                   </div>
                   <div className="absolute -bottom-3 -left-3 w-full h-full rounded-2xl border border-primary/20 -z-10" />
                 </div>

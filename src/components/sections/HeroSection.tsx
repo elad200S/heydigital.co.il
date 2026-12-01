@@ -30,10 +30,10 @@ const TICKER_ITEMS = [
 ];
 
 const LINES = [
-  { text: 'Websites',      weight: 800, color: 'inherit' },
-  { text: '& social',      weight: 300, color: 'hsl(43,28%,95%,0.55)' },
-  { text: 'that actually', weight: 800, color: 'inherit' },
-  { text: 'convert.',      weight: 300, color: 'hsl(179,100%,44%)' },
+  { text: 'אתרים',   weight: 800, color: 'inherit' },
+  { text: 'ואוטומציה', weight: 300, color: 'hsl(43,28%,95%,0.55)' },
+  { text: 'שבאמת',   weight: 800, color: 'inherit' },
+  { text: 'מוכרים.', weight: 300, color: 'hsl(179,100%,44%)' },
 ];
 
 const duplicatedTicker = [...TICKER_ITEMS, ...TICKER_ITEMS];
@@ -115,9 +115,15 @@ const HeroSection = () => {
     <section
       ref={sectionRef}
       id="hero"
-      className="min-h-screen flex flex-col relative overflow-hidden"
+      className="flex flex-col relative overflow-hidden"
       dir="rtl"
-      style={{ background: 'hsl(var(--background-secondary))' }}
+      style={{
+        background: 'hsl(var(--background-secondary))',
+        // Shrinks by the cookie banner's reserved space (0 once it's dismissed) so the
+        // ticker/CTA at the bottom never ends up sitting directly under the banner on
+        // first paint, before the user has scrolled at all.
+        minHeight: 'calc(100vh - var(--cookie-banner-space, 0px))',
+      }}
     >
       {/* Background grid */}
       <div className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
@@ -141,11 +147,11 @@ const HeroSection = () => {
 
             {/* Headline — line-by-line reveal */}
             <h1
-              dir="ltr"
+              dir="rtl"
               className="text-background mb-10"
               style={{
                 fontSize: 'clamp(3rem, 7.2vw, 6.6rem)',
-                letterSpacing: '-0.045em',
+                letterSpacing: '-0.01em',
                 lineHeight: 1.0,
               }}
             >

@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Zap, Bot, Settings, BookOpen } from 'lucide-react';
+import {
+  Zap, Bot, Settings, BookOpen, Globe, Megaphone, GitBranch,
+  TrendingUp, Building2, FileText, Layers, Database, Sparkles,
+} from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { SEOHead, BreadcrumbSchema } from '@/lib/seo';
 import Navbar from '@/components/Navbar';
@@ -12,6 +15,27 @@ const categories = [
   { label: 'מערכות עסקיות', icon: Settings, color: 'bg-accent/10 text-accent' },
   { label: 'מדריכים', icon: BookOpen, color: 'bg-primary/10 text-primary' },
 ];
+
+// Every category string used across `articles`, mapped to a tile icon + soft
+// brand color — keeps the list scannable without needing a unique photo per
+// article (there are 90+ and fabricating cover images isn't an option).
+const CATEGORY_TILE: Record<string, { icon: typeof Zap; color: string }> = {
+  'בניית אתרים':      { icon: Globe,      color: 'bg-primary/10 text-primary' },
+  'שיווק דיגיטלי':    { icon: Megaphone,  color: 'bg-accent/10 text-accent' },
+  'שיווק':            { icon: Megaphone,  color: 'bg-accent/10 text-accent' },
+  'אוטומציה':         { icon: Zap,        color: 'bg-primary/10 text-primary' },
+  'אוטומציה-ענף':     { icon: Building2,  color: 'bg-primary/10 text-primary' },
+  'אוטומציה לתוכן':   { icon: FileText,   color: 'bg-secondary/10 text-secondary' },
+  'סוכני AI':         { icon: Bot,        color: 'bg-secondary/10 text-secondary' },
+  'כלי אוטומציה':     { icon: Settings,   color: 'bg-accent/10 text-accent' },
+  'כלי No-Code':      { icon: Layers,     color: 'bg-accent/10 text-accent' },
+  'גשר':              { icon: GitBranch,  color: 'bg-primary/10 text-primary' },
+  'מגמות AI':         { icon: TrendingUp, color: 'bg-secondary/10 text-secondary' },
+  'שדרוג דיגיטלי':    { icon: Sparkles,   color: 'bg-accent/10 text-accent' },
+  'מדריכים':          { icon: BookOpen,   color: 'bg-primary/10 text-primary' },
+  'מערכות עסקיות':    { icon: Database,   color: 'bg-primary/10 text-primary' },
+};
+const DEFAULT_TILE = { icon: Zap, color: 'bg-primary/10 text-primary' };
 
 const articles = [
   {
@@ -585,21 +609,29 @@ const Blog = () => {
 
             <h2 className="text-xl font-semibold text-foreground mb-6">מאמרים אחרונים</h2>
             <div className="space-y-6">
-              {articles.map((article, index) => (
-                <Link key={index} to={article.href}>
-                  <article className="p-6 bg-card rounded-xl border border-border hover:border-primary/30 hover:shadow-lg transition-all group cursor-pointer">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">{article.category}</span>
-                      <span className="text-xs text-muted-foreground">{article.readTime}</span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{article.excerpt}</p>
-                    <p className="text-xs text-primary font-medium mt-4">קראו עוד ←</p>
-                  </article>
-                </Link>
-              ))}
+              {articles.map((article, index) => {
+                const tile = CATEGORY_TILE[article.category] || DEFAULT_TILE;
+                return (
+                  <Link key={index} to={article.href}>
+                    <article className="p-6 bg-card rounded-xl border border-border hover:border-primary/30 hover:shadow-lg transition-all group cursor-pointer flex gap-5">
+                      <div className={`hidden sm:flex flex-shrink-0 w-14 h-14 rounded-xl items-center justify-center ${tile.color}`}>
+                        <tile.icon className="w-6 h-6" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-3 mb-3">
+                          <span className="px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">{article.category}</span>
+                          <span className="text-xs text-muted-foreground">{article.readTime}</span>
+                        </div>
+                        <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                          {article.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{article.excerpt}</p>
+                        <p className="text-xs text-primary font-medium mt-4">קראו עוד ←</p>
+                      </div>
+                    </article>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Cross-links */}
