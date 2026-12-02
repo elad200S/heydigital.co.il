@@ -105,7 +105,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative border-t border-background/10" style={{ background: 'hsl(var(--background-secondary))' }}>
+    <footer className="relative overflow-hidden border-t border-background/10" style={{ background: 'hsl(var(--background-secondary))' }}>
       {/* Top bridge — the light section above dissolves into the dark footer
           instead of cutting hard at the border. */}
       <div
@@ -257,6 +257,23 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      {/* Giant ghost wordmark — the LE:MA full-bleed footer signature, purely
+          decorative (aria-hidden, no pointer events), doesn't affect layout
+          or any of the links/content above it. */}
+      <p
+        aria-hidden="true"
+        className="select-none pointer-events-none text-center text-background/[0.05] font-black"
+        style={{
+          fontSize: 'clamp(4rem, 15vw, 12rem)',
+          lineHeight: 0.8,
+          letterSpacing: '-0.03em',
+          margin: '0 -1rem -0.12em',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        HEY DIGITAL
+      </p>
     </footer>
   );
 };
