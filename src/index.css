@@ -431,6 +431,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  [style*="heyFooterHueCycle"] {
+    animation: none !important;
+  }
+}
+
 /* Chat button attention animation */
 @keyframes chat-attention {
   0%, 100% {

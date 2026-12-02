@@ -1,6 +1,7 @@
 import Section from '@/components/Section';
 import eladHeadshot from '@/assets/elad-headshot.png';
 import RevealText from '@/components/RevealText';
+import TagCloudReveal from '@/components/TagCloudReveal';
 import { useScrollSkew } from '@/hooks/useScrollSkew';
 
 const AboutSection = () => {
@@ -15,6 +16,8 @@ const AboutSection = () => {
             <RevealText className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               מומחה אוטומציה לעסקים ישראליים
             </RevealText>
+
+            <TagCloudReveal words={['פשטות', 'מהירות', 'יציבות', 'ליווי אישי', 'תוצאות']} />
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>

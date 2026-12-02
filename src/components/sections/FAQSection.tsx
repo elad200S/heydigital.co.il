@@ -28,6 +28,19 @@ const faqs = [
   },
 ];
 
+const capabilityGroups = [
+  {
+    title: 'אתרים, קידום ותוכן',
+    hsl: '174,78%,32%',
+    items: ['בניית אתרים', 'קידום אתרים (SEO + GEO)', 'סרטוני AI וסושיאל'],
+  },
+  {
+    title: 'אוטומציה ו-AI',
+    hsl: '28,100%,38%',
+    items: ['אוטומציית CRM', 'סוכני AI חכמים', 'אוטומציית WhatsApp', 'אוטומציית תהליכי עבודה', 'אוטומציה עסקית'],
+  },
+];
+
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -121,6 +134,26 @@ const FAQSection = () => {
                 </div>
               );
             })}
+          </div>
+
+          {/* Capabilities summary — two coherent groups (real site offering
+              categories, not a flat list), each with a colored header bar */}
+          <div className="grid sm:grid-cols-2 gap-6 mt-14" dir="rtl">
+            {capabilityGroups.map((group) => (
+              <div key={group.title} className="rounded-xl overflow-hidden border" style={{ borderColor: 'hsl(var(--border))' }}>
+                <div
+                  className="px-4 py-2.5 text-xs font-bold tracking-wide"
+                  style={{ background: `hsl(${group.hsl},0.9)`, color: 'hsl(220,15%,9%)' }}
+                >
+                  {group.title}
+                </div>
+                <ul className="px-4 py-4 space-y-2">
+                  {group.items.map((item) => (
+                    <li key={item} className="text-sm text-muted-foreground">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
         </div>

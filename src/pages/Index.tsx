@@ -12,6 +12,7 @@ const SolutionsOverviewSection = lazy(() => import('@/components/sections/Soluti
 const AboutSection = lazy(() => import('@/components/sections/AboutSection'));
 const FAQSection = lazy(() => import('@/components/sections/FAQSection'));
 const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
+const ClockCtaSection = lazy(() => import('@/components/sections/ClockCtaSection'));
 const Footer = lazy(() => import('@/components/sections/Footer'));
 
 const Index = () => {
@@ -60,6 +61,7 @@ const Index = () => {
           <AboutSection />
           <FAQSection />
           <ContactSection />
+          <ClockCtaSection />
           <Footer />
         </Suspense>
 

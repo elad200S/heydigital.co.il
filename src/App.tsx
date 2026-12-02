@@ -19,6 +19,7 @@ import { ContactPopupProvider } from "@/contexts/ContactPopupContext";
 import { EngagementProvider } from "@/contexts/EngagementContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ContactPopup from "@/components/ContactPopup";
+import FloatingIdeaWidget from "@/components/FloatingIdeaWidget";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import IntroScreen, { INTRO_STORAGE_KEY } from "@/components/IntroScreen";
 import CinematicLayer from "@/components/CinematicLayer";
@@ -336,6 +337,7 @@ const AppInner = () => {
       <AccessibilityButton />
       <CookieConsent />
       <ContactPopup />
+      <FloatingIdeaWidget />
     </BrowserRouter>
   );
 };

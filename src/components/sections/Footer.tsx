@@ -106,6 +106,23 @@ const Footer = () => {
 
   return (
     <footer className="relative overflow-hidden border-t border-background/10" style={{ background: 'hsl(var(--background-secondary))' }}>
+      {/* Ambient hue-cycle — the LE:MA "footer shifts color" signature,
+          kept subtle (low opacity, overlay blend) so body text contrast
+          against the dark footer background is never affected. */}
+      <style>{`
+        @keyframes heyFooterHueCycle { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+      `}</style>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'hsl(174,70%,35%)',
+          opacity: 0.08,
+          mixBlendMode: 'overlay',
+          animation: 'heyFooterHueCycle 20s linear infinite',
+        }}
+      />
+
       {/* Top bridge — the light section above dissolves into the dark footer
           instead of cutting hard at the border. */}
       <div
