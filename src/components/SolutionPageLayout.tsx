@@ -47,6 +47,10 @@ export interface SolutionPageData {
     title: string;
     items: { question: string; answer: string }[];
   };
+  /** Optional animated percentage stats, shown right under the hero — the
+   *  same count-up-on-scroll treatment as the homepage ProblemSection. Only
+   *  pages with real, citable numbers to show should set this. */
+  stats?: { value: number; suffix: string; label: string }[];
 }
 
 const STATUS_DOT_COLORS = ['#10b981', '#06b6d4', '#f59e0b', '#a78bfa'];
@@ -212,7 +216,7 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
                         width={920}
                         height={920}
                         loading="eager"
-                        fetchPriority="high"
+                        fetchpriority="high"
                         decoding="async"
                       />
                       {/* Back face: a live-feeling terminal readout instead of a static

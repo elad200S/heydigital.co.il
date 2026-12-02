@@ -14,6 +14,10 @@ const data: SolutionPageData = {
       'הידעת? יותר ויותר חיפושים עוברים דרך ChatGPT וג׳מיני — אתר בלי GEO פשוט לא קיים שם',
     ],
   },
+  stats: [
+    { value: 68, suffix: '%', label: 'מהחיפושים בגוגל\nמסתיימים בלי קליק' },
+    { value: 75, suffix: '%', label: 'מהמשתמשים לא גוללים\nמעבר לעמוד הראשון' },
+  ],
   whoIsItFor: {
     title: 'למי זה מתאים',
     audiences: [

@@ -13,7 +13,7 @@ import RevealText from '@/components/RevealText';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useScrollSkew } from '@/hooks/useScrollSkew';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { SolutionPageData } from '@/components/SolutionPageLayout';
 
 /**
@@ -50,6 +50,66 @@ const BrowserFrame = ({ url, children }: { url: string; children: ReactNode }) =
     {children}
   </div>
 );
+
+/** Animated percentage stats — same count-up-on-scroll mechanic as the
+ *  homepage ProblemSection, for pages that set `data.stats`. Draws attention
+ *  to real search/industry numbers instead of leaving them as passive text. */
+const StatsRow = ({ stats }: { stats: NonNullable<SolutionPageData['stats']> }) => {
+  const [triggered, setTriggered] = useState(false);
+  const [counts, setCounts] = useState<number[]>(stats.map(() => 0));
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setTriggered(true); },
+      { threshold: 0.5 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!triggered) return;
+    const duration = 1800;
+    const totalFrames = Math.round((duration / 1000) * 60);
+    let frame = 0;
+    const timer = setInterval(() => {
+      frame++;
+      const eased = 1 - Math.pow(1 - Math.min(frame / totalFrames, 1), 3);
+      setCounts(stats.map(s => Math.floor(s.value * eased)));
+      if (frame >= totalFrames) clearInterval(timer);
+    }, 1000 / 60);
+    return () => clearInterval(timer);
+  }, [triggered, stats]);
+
+  const colors = ['174,78%,32%', '28,100%,38%'];
+
+  return (
+    <div ref={ref} className="grid gap-4 max-w-xl mx-auto" style={{ gridTemplateColumns: `repeat(${stats.length}, 1fr)` }}>
+      {stats.map((stat, i) => (
+        <div
+          key={i}
+          className="text-center py-5 px-2"
+          style={{
+            opacity: triggered ? 1 : 0,
+            transform: triggered ? 'translateY(0)' : 'translateY(24px)',
+            transition: `opacity 0.6s ease ${i * 150}ms, transform 0.6s ease ${i * 150}ms`,
+          }}
+        >
+          <div
+            className="text-4xl sm:text-5xl font-bold tabular-nums leading-none mb-2 whitespace-nowrap"
+            style={{ color: `hsl(${colors[i % colors.length]})`, letterSpacing: '-0.03em' }}
+          >
+            {counts[i]}{stat.suffix}
+          </div>
+          <div className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const PortfolioCard = ({ title, description, index }: { title: string; description: string; index: number }) => {
   // GSAP owns transform/opacity on the reveal element itself — any other
@@ -149,7 +209,7 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
                       width={920}
                       height={690}
                       loading="eager"
-                      fetchPriority="high"
+                      fetchpriority="high"
                       decoding="async"
                     />
                   ) : (
@@ -170,6 +230,12 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
             </div>
           </div>
         </section>
+
+        {data.stats && data.stats.length > 0 && (
+          <Section id="stats" className="py-10">
+            <StatsRow stats={data.stats} />
+          </Section>
+        )}
 
         {/* Who is it for */}
         <Section id="audience">
