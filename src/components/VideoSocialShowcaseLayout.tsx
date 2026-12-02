@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Users, Target, Play } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Users, Target, Play, Search, PenTool, Hammer, Plug, Rocket, BarChart3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -24,6 +24,18 @@ import type { SolutionPageData } from '@/components/SolutionPageLayout';
  * instead of pipeline nodes or serif numerals, so motion reads as "editing/
  * playback" rather than "a running system" or "a case study flipping by".
  */
+
+// Same on-brand cycling palette as SolutionPageLayout/WebsiteShowcaseLayout.
+const DELIVERABLE_COLORS = ['174,78%,32%', '179,100%,32%', '28,100%,38%', '160,84%,30%'];
+
+const PROCESS_STEP_STYLES = [
+  { Icon: Search,     hsl: '174,78%,32%' },
+  { Icon: PenTool,    hsl: '179,100%,32%' },
+  { Icon: Hammer,     hsl: '28,100%,38%' },
+  { Icon: Plug,       hsl: '160,84%,30%' },
+  { Icon: Rocket,     hsl: '174,55%,42%' },
+  { Icon: BarChart3,  hsl: '179,70%,36%' },
+];
 
 const PhoneFrame = ({
   gradient,
@@ -239,12 +251,15 @@ const VideoSocialShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
               {data.whatWeDeliver.title}
             </RevealText>
             <div className="space-y-3">
-              {data.whatWeDeliver.items.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 info-card rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-foreground">{item}</span>
-                </div>
-              ))}
+              {data.whatWeDeliver.items.map((item, i) => {
+                const hsl = DELIVERABLE_COLORS[i % DELIVERABLE_COLORS.length];
+                return (
+                  <div key={i} className="flex items-start gap-3 p-4 info-card rounded-xl">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: `hsl(${hsl})` }} />
+                    <span className="text-foreground">{item}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Section>
@@ -259,24 +274,42 @@ const VideoSocialShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
               <ClipTimeline segments={data.process.steps.length} />
             </div>
             <div className="hidden md:grid" style={{ gridTemplateColumns: `repeat(${data.process.steps.length}, 1fr)` }}>
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="text-center px-2">
-                  <span className="font-mono text-xs text-primary/60">0{i + 1}</span>
-                  <h3 className="text-sm font-semibold text-foreground mt-1 mb-1">{step.label}</h3>
-                  <p className="text-xs text-muted-foreground">{step.description}</p>
-                </div>
-              ))}
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="text-center px-2">
+                    <div
+                      className="mx-auto w-11 h-11 rounded-full flex items-center justify-center mb-2"
+                      style={{ background: `hsl(${hsl},0.12)`, border: `2px solid hsl(${hsl},0.4)` }}
+                    >
+                      <StepIcon className="w-5 h-5" style={{ color: `hsl(${hsl})` }} />
+                    </div>
+                    <span className="font-mono text-xs block" style={{ color: `hsl(${hsl},0.7)` }}>0{i + 1}</span>
+                    <h3 className="text-sm font-semibold text-foreground mt-1 mb-1">{step.label}</h3>
+                    <p className="text-xs text-muted-foreground">{step.description}</p>
+                  </div>
+                );
+              })}
             </div>
             <div className="md:hidden space-y-5">
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <span className="font-mono text-xs text-primary/60 flex-shrink-0 w-6 pt-0.5">0{i + 1}</span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="flex items-start gap-4">
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                      style={{ background: `hsl(${hsl},0.12)`, border: `2px solid hsl(${hsl},0.4)` }}
+                    >
+                      <StepIcon className="w-4 h-4" style={{ color: `hsl(${hsl})` }} />
+                    </div>
+                    <div>
+                      <span className="font-mono text-xs block mb-0.5" style={{ color: `hsl(${hsl},0.7)` }}>0{i + 1}</span>
+                      <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </Section>

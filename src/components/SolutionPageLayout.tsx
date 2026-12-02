@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Users, Zap, Target } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Users, Zap, Target, Search, PenTool, Hammer, Plug, Rocket, BarChart3 } from 'lucide-react';
 import WebsiteAuditTool from '@/components/WebsiteAuditTool';
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
@@ -50,6 +50,23 @@ export interface SolutionPageData {
 }
 
 const STATUS_DOT_COLORS = ['#10b981', '#06b6d4', '#f59e0b', '#a78bfa'];
+
+// Deliverables checklist — cycling on-brand tint instead of one repeated
+// primary color, so a 6-item list doesn't read as identical rows.
+const DELIVERABLE_COLORS = ['174,78%,32%', '179,100%,32%', '28,100%,38%', '160,84%,30%'];
+
+// Process steps — a concept icon + its own color per phase of the journey
+// (discover -> design -> build -> connect -> launch -> grow), cycling if a
+// page's process runs longer. Position-based rather than per-page authored,
+// so every solution page's process gets this treatment automatically.
+const PROCESS_STEP_STYLES = [
+  { Icon: Search,     hsl: '174,78%,32%' },
+  { Icon: PenTool,    hsl: '179,100%,32%' },
+  { Icon: Hammer,     hsl: '28,100%,38%' },
+  { Icon: Plug,       hsl: '160,84%,30%' },
+  { Icon: Rocket,     hsl: '174,55%,42%' },
+  { Icon: BarChart3,  hsl: '179,70%,36%' },
+];
 
 /** Dark terminal-chrome readout — the "live system" visual anchor for every
  *  automation pillar page. Content is the page's own `whatWeDeliver` items,
@@ -307,12 +324,15 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
           <div className="max-w-3xl">
             <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-8">{data.whatWeDeliver.title}</h2>
             <div className="space-y-3">
-              {data.whatWeDeliver.items.map((item, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 info-card rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                  <span className="text-foreground">{item}</span>
-                </div>
-              ))}
+              {data.whatWeDeliver.items.map((item, i) => {
+                const hsl = DELIVERABLE_COLORS[i % DELIVERABLE_COLORS.length];
+                return (
+                  <div key={i} className="flex items-start gap-3 p-4 info-card rounded-xl">
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: `hsl(${hsl})` }} />
+                    <span className="text-foreground">{item}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Section>
@@ -323,47 +343,55 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
             <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-10 text-center">{data.process.title}</h2>
             {/* Desktop — running pipeline: nodes joined by an animated dashed connector */}
             <div className="hidden md:flex items-center justify-center">
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="flex items-center">
-                  <div className="flex flex-col items-center text-center w-32 lg:w-36">
-                    <div className="w-10 h-10 rounded-full flex items-center justify-center font-mono font-bold text-xs mb-3 flex-shrink-0"
-                      style={{
-                        background: 'hsl(var(--background))',
-                        border: '2px solid hsl(160,84%,39%)',
-                        // Darkened from 39% (contrast ~2.4:1 as small bold text against
-                        // the light bg) to 26%, clearing the 4.5:1 floor; border/glow
-                        // kept at the original value since those aren't text.
-                        color: 'hsl(160,84%,26%)',
-                        boxShadow: '0 0 14px hsl(160,84%,39%,0.18)',
-                      }}>
-                      {String(i + 1).padStart(2, '0')}
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="flex items-center">
+                    <div className="flex flex-col items-center text-center w-32 lg:w-36">
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center mb-2 flex-shrink-0"
+                        style={{
+                          background: `hsl(${hsl},0.12)`,
+                          border: `2px solid hsl(${hsl},0.4)`,
+                          boxShadow: `0 0 14px hsl(${hsl},0.18)`,
+                        }}>
+                        <StepIcon className="w-5 h-5" style={{ color: `hsl(${hsl})` }} />
+                      </div>
+                      <span className="font-mono text-[10px] font-bold tracking-widest mb-1.5" style={{ color: `hsl(${hsl},0.7)` }}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-sm font-semibold text-foreground mb-1">{step.label}</h3>
+                      <p className="text-xs text-muted-foreground">{step.description}</p>
                     </div>
-                    <h3 className="text-sm font-semibold text-foreground mb-1">{step.label}</h3>
-                    <p className="text-xs text-muted-foreground">{step.description}</p>
+                    {i < data.process.steps.length - 1 && <PipelineArrow />}
                   </div>
-                  {i < data.process.steps.length - 1 && <PipelineArrow />}
-                </div>
-              ))}
+                );
+              })}
             </div>
             {/* Mobile vertical timeline */}
             <div className="md:hidden space-y-2">
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <div className="flex flex-col items-center flex-shrink-0">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center font-mono font-bold text-xs"
-                      style={{ border: '2px solid hsl(160,84%,39%)', color: 'hsl(160,84%,26%)', background: 'hsl(var(--background))' }}>
-                      {String(i + 1).padStart(2, '0')}
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center flex-shrink-0">
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center"
+                        style={{ border: `2px solid hsl(${hsl},0.4)`, background: `hsl(${hsl},0.12)` }}>
+                        <StepIcon className="w-[18px] h-[18px]" style={{ color: `hsl(${hsl})` }} />
+                      </div>
+                      {i < data.process.steps.length - 1 && (
+                        <div className="w-px h-6 bg-border/50 mt-1" />
+                      )}
                     </div>
-                    {i < data.process.steps.length - 1 && (
-                      <div className="w-px h-6 bg-border/50 mt-1" />
-                    )}
+                    <div className="pt-1 pb-2">
+                      <span className="font-mono text-[10px] font-bold tracking-widest" style={{ color: `hsl(${hsl},0.7)` }}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
+                    </div>
                   </div>
-                  <div className="pt-1.5 pb-2">
-                    <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
           <style>{`

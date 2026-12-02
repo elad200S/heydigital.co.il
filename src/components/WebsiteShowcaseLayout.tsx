@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Users, Target } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Users, Target, Search, PenTool, Hammer, Plug, Rocket, BarChart3 } from 'lucide-react';
 import WebsiteAuditTool from '@/components/WebsiteAuditTool';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
@@ -21,6 +21,19 @@ import type { SolutionPageData } from '@/components/SolutionPageLayout';
  * seo-marketing). Same SolutionPageData contract as SolutionPageLayout — this
  * is presentation only, no new business content.
  */
+
+// Same on-brand cycling palette as SolutionPageLayout, so deliverables/process
+// get color and life here instead of one flat muted tone repeated per row.
+const DELIVERABLE_COLORS = ['174,78%,32%', '179,100%,32%', '28,100%,38%', '160,84%,30%'];
+
+const PROCESS_STEP_STYLES = [
+  { Icon: Search,     hsl: '174,78%,32%' },
+  { Icon: PenTool,    hsl: '179,100%,32%' },
+  { Icon: Hammer,     hsl: '28,100%,38%' },
+  { Icon: Plug,       hsl: '160,84%,30%' },
+  { Icon: Rocket,     hsl: '174,55%,42%' },
+  { Icon: BarChart3,  hsl: '179,70%,36%' },
+];
 
 const BrowserFrame = ({ url, children }: { url: string; children: ReactNode }) => (
   <div className="rounded-xl overflow-hidden border border-border shadow-sm bg-card">
@@ -225,12 +238,15 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
               {data.whatWeDeliver.title}
             </RevealText>
             <div className="space-y-0">
-              {data.whatWeDeliver.items.map((item, i) => (
-                <div key={i} className="flex items-center gap-4 py-3.5 border-b border-border/50">
-                  <span className="font-serif text-lg text-primary/50 flex-shrink-0 w-6">{i + 1}</span>
-                  <span className="text-foreground">{item}</span>
-                </div>
-              ))}
+              {data.whatWeDeliver.items.map((item, i) => {
+                const hsl = DELIVERABLE_COLORS[i % DELIVERABLE_COLORS.length];
+                return (
+                  <div key={i} className="flex items-center gap-4 py-3.5 border-b border-border/50">
+                    <span className="font-serif text-lg flex-shrink-0 w-6" style={{ color: `hsl(${hsl},0.65)` }}>{i + 1}</span>
+                    <span className="text-foreground">{item}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Section>
@@ -243,24 +259,48 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
             </RevealText>
             <div className="hidden md:grid relative" style={{ gridTemplateColumns: `repeat(${data.process.steps.length}, 1fr)` }}>
               <div className="absolute top-6 right-0 left-0 h-px bg-border" />
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="relative px-3 text-center">
-                  <div className="font-serif text-5xl text-foreground/15 mb-2">{String(i + 1).padStart(2, '0')}</div>
-                  <h3 className="text-sm font-semibold text-foreground mb-1">{step.label}</h3>
-                  <p className="text-xs text-muted-foreground">{step.description}</p>
-                </div>
-              ))}
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="relative px-3 text-center">
+                    <div
+                      className="relative mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-3"
+                      style={{ background: 'hsl(var(--background))', border: `2px solid hsl(${hsl},0.4)`, boxShadow: `0 0 14px hsl(${hsl},0.18)` }}
+                    >
+                      <StepIcon className="w-5 h-5" style={{ color: `hsl(${hsl})` }} />
+                    </div>
+                    <span className="font-mono text-[10px] font-bold tracking-widest block mb-1" style={{ color: `hsl(${hsl},0.7)` }}>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="text-sm font-semibold text-foreground mb-1">{step.label}</h3>
+                    <p className="text-xs text-muted-foreground">{step.description}</p>
+                  </div>
+                );
+              })}
             </div>
             <div className="md:hidden space-y-5">
-              {data.process.steps.map((step, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <span className="font-serif text-3xl text-foreground/20 flex-shrink-0 w-10">{String(i + 1).padStart(2, '0')}</span>
-                  <div className="pt-1">
-                    <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
+              {data.process.steps.map((step, i) => {
+                const { Icon: StepIcon, hsl } = PROCESS_STEP_STYLES[i % PROCESS_STEP_STYLES.length];
+                return (
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center flex-shrink-0 w-10">
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center"
+                        style={{ border: `2px solid hsl(${hsl},0.4)`, background: `hsl(${hsl},0.12)` }}
+                      >
+                        <StepIcon className="w-[18px] h-[18px]" style={{ color: `hsl(${hsl})` }} />
+                      </div>
+                    </div>
+                    <div className="pt-1">
+                      <span className="font-mono text-[10px] font-bold tracking-widest block mb-0.5" style={{ color: `hsl(${hsl},0.7)` }}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-sm font-semibold text-foreground">{step.label}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{step.description}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </Section>

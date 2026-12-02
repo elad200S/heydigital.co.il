@@ -1,41 +1,50 @@
 import { useEffect, useRef } from 'react';
-import { Search, Settings, Rocket, GitBranch, BarChart3 } from 'lucide-react';
+import { Brain, PenTool, Hammer, Rocket, BarChart3 } from 'lucide-react';
 import RevealText from '@/components/RevealText';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Each step gets a concept icon matching its own idea (thinking -> sketching ->
+// building -> launching -> growing) and its own color — tonal variations of the
+// three brand hues (teal/cyan/orange), not one repeated color — so the steps
+// read as a distinct sequence instead of five identical cards.
 const steps = [
   {
     title: 'הבנה של העסק',
     description: 'מיפוי תהליכים קיימים — איפה הולכים לאיבוד לידים ואיפה יש בזבוז זמן, לפני שנוגעים בקוד.',
-    Icon: Search,
+    Icon: Brain,
     number: '01',
+    hsl: '174,78%,32%',
   },
   {
     title: 'תכנון הפתרון',
     description: 'הגדרת מה בדיוק צריך לקרות — אילו מערכות מתחברות, מה הזרימה ומה המטרה הסופית.',
-    Icon: GitBranch,
+    Icon: PenTool,
     number: '02',
+    hsl: '179,100%,32%',
   },
   {
     title: 'בניית האוטומציה',
     description: 'חיבור בין המערכות, הגדרת זרימות עבודה ובדיקות עד שהכל רץ חלק ונכון.',
-    Icon: Settings,
+    Icon: Hammer,
     number: '03',
+    hsl: '28,100%,38%',
   },
   {
     title: 'הטמעה ובדיקות',
     description: 'עלייה לאוויר מבוקרת, בדיקות בזמן אמת ותיקונים מיידיים לפני הגדלת הנפח.',
     Icon: Rocket,
     number: '04',
+    hsl: '160,84%,30%',
   },
   {
     title: 'מעקב ושיפור מתמשך',
     description: 'לא נעלמים אחרי ה-deploy — מעקב ביצועים שוטף ושדרוגים לפי הצורך.',
     Icon: BarChart3,
     number: '05',
+    hsl: '174,55%,42%',
   },
 ];
 
@@ -92,10 +101,10 @@ const ProcessSection = () => {
                   }}
                   dir="rtl"
                 >
-                  {/* Watermark number */}
+                  {/* Watermark number — tinted with this step's own color */}
                   <div
                     className="absolute top-1 left-3 font-mono font-black pointer-events-none select-none"
-                    style={{ fontSize: 72, color: 'rgba(16,185,129,0.06)', lineHeight: 1 }}
+                    style={{ fontSize: 72, color: `hsl(${step.hsl},0.06)`, lineHeight: 1 }}
                   >
                     {step.number}
                   </div>
@@ -103,15 +112,18 @@ const ProcessSection = () => {
                   {/* Top accent */}
                   <div
                     className="absolute top-0 left-6 right-6 h-px"
-                    style={{ background: 'linear-gradient(to right, transparent, hsl(160,84%,39%,0.45), transparent)' }}
+                    style={{ background: `linear-gradient(to right, transparent, hsl(${step.hsl},0.45), transparent)` }}
                   />
 
                   <div className="relative">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <StepIcon className="w-5 h-5 text-primary" />
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                        style={{ background: `hsl(${step.hsl},0.1)` }}
+                      >
+                        <StepIcon className="w-5 h-5" style={{ color: `hsl(${step.hsl})` }} />
                       </div>
-                      <span className="text-xs font-mono font-bold text-primary/50 tracking-widest">
+                      <span className="text-xs font-mono font-bold tracking-widest" style={{ color: `hsl(${step.hsl},0.5)` }}>
                         {step.number}
                       </span>
                     </div>

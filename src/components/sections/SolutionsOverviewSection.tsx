@@ -78,8 +78,8 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
           style={{
-            background: `${PILLAR_ACCENT}1f`,
-            boxShadow: `0 8px 24px -6px ${PILLAR_ACCENT}55`,
+            background: 'hsl(174,78%,43%,0.12)',
+            boxShadow: '0 8px 24px -6px hsl(174,78%,43%,0.33)',
           }}
         >
           <Icon className="w-8 h-8" style={{ color: PILLAR_ACCENT }} />
