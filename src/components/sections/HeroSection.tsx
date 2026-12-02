@@ -155,31 +155,24 @@ const HeroSection = () => {
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <defs>
-          <linearGradient id="heroRibbonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(174,78%,43%)" />
-            <stop offset="55%" stopColor="hsl(179,100%,44%)" />
-            <stop offset="100%" stopColor="hsl(28,100%,56%)" />
-          </linearGradient>
-        </defs>
         <path
           ref={ribbonGlowRef}
           d="M 1300 60 C 1100 180 1250 320 950 380 C 700 430 850 560 550 600 C 320 630 400 780 120 820"
           fill="none"
-          stroke="url(#heroRibbonGradient)"
+          stroke="hsl(174,78%,43%)"
           strokeWidth={14}
           strokeLinecap="round"
-          opacity={0.18}
+          opacity={0.14}
           style={{ filter: 'blur(10px)' }}
         />
         <path
           ref={ribbonRef}
           d="M 1300 60 C 1100 180 1250 320 950 380 C 700 430 850 560 550 600 C 320 630 400 780 120 820"
           fill="none"
-          stroke="url(#heroRibbonGradient)"
-          strokeWidth={3.5}
+          stroke="hsl(174,78%,43%)"
+          strokeWidth={2.5}
           strokeLinecap="round"
-          opacity={0.65}
+          opacity={0.5}
         />
       </svg>
 

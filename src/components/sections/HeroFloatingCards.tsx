@@ -3,10 +3,10 @@ import { Globe, Zap, Bot } from 'lucide-react';
 import gsap from 'gsap';
 
 interface CardSpec {
+  index: string;
   label: string;
   sublabel: string;
   icon: typeof Globe;
-  color: string;
   top: string;
   left?: string;
   right?: string;
@@ -17,12 +17,17 @@ interface CardSpec {
   floatDelay: number;
 }
 
+// One consistent accent (brand teal) across all three cards, identity carried
+// by the mono index number instead of three competing hues — the LE:MA
+// language of numbered, monochrome cards rather than a color-per-item system.
+const CARD_ACCENT = 'hsl(174,78%,43%)';
+
 const CARDS: CardSpec[] = [
   {
+    index: '01',
     label: 'אתרים',
     sublabel: 'בנייה ועיצוב',
     icon: Globe,
-    color: 'hsl(174,78%,43%)',
     top: '6%',
     right: '4%',
     width: 176,
@@ -32,10 +37,10 @@ const CARDS: CardSpec[] = [
     floatDelay: 0,
   },
   {
+    index: '02',
     label: 'אוטומציה',
     sublabel: 'תהליכים חכמים',
     icon: Zap,
-    color: 'hsl(28,100%,56%)',
     top: '44%',
     left: '-4%',
     width: 168,
@@ -45,10 +50,10 @@ const CARDS: CardSpec[] = [
     floatDelay: 0.5,
   },
   {
+    index: '03',
     label: 'סוכני AI',
     sublabel: 'מענה 24/7',
     icon: Bot,
-    color: 'hsl(179,100%,44%)',
     top: '74%',
     right: '16%',
     width: 150,
@@ -123,8 +128,8 @@ const HeroFloatingCards = ({ mobile = false }: { mobile?: boolean }) => {
                 className="rounded-2xl border backdrop-blur-md"
                 style={{
                   background: 'hsla(220,15%,12%,0.55)',
-                  borderColor: `${card.color.replace(')', ',0.25)').replace('hsl', 'hsla')}`,
-                  boxShadow: `0 12px 40px -8px ${card.color.replace(')', ',0.35)').replace('hsl', 'hsla')}, 0 0 0 1px hsla(0,0%,100%,0.04)`,
+                  borderColor: 'hsla(174,78%,43%,0.25)',
+                  boxShadow: '0 12px 40px -8px hsla(174,78%,43%,0.35), 0 0 0 1px hsla(0,0%,100%,0.04)',
                   padding: '14px 16px',
                 }}
               >
@@ -134,13 +139,21 @@ const HeroFloatingCards = ({ mobile = false }: { mobile?: boolean }) => {
                     style={{
                       width: 38,
                       height: 38,
-                      background: `${card.color.replace(')', ',0.14)').replace('hsl', 'hsla')}`,
+                      background: 'hsla(174,78%,43%,0.14)',
                     }}
                   >
-                    <Icon style={{ color: card.color, width: 18, height: 18 }} />
+                    <Icon style={{ color: CARD_ACCENT, width: 18, height: 18 }} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-background leading-tight">{card.label}</p>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className="font-mono text-[10px] tracking-wide"
+                        style={{ color: 'hsla(43,28%,95%,0.4)' }}
+                      >
+                        {card.index}
+                      </span>
+                      <p className="text-sm font-semibold text-background leading-tight">{card.label}</p>
+                    </div>
                     <p className="text-[11px] text-background/50 leading-tight">{card.sublabel}</p>
                   </div>
                 </div>

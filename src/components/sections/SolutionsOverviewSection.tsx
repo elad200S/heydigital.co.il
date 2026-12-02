@@ -8,14 +8,19 @@ import Section from '@/components/Section';
 // scroll distance for one homepage section — the single biggest contributor
 // to the site feeling like disconnected blocks with no flow. Cards read in
 // one glance instead, no pinning.
+// One brand accent across all three pillars — identity now carried by the mono
+// index number (matching HeroFloatingCards/FAQ/ProcessSection), not a color
+// per card. Sparse, single-accent treatment instead of a rainbow of hues.
+const PILLAR_ACCENT = 'hsl(174,78%,43%)';
+
 const pillars = [
   {
     id: 'websites',
+    index: '01',
     title: 'אתרים ונוכחות דיגיטלית',
     description: 'אתרים מהירים ומותאמים לעסק, מהתכנון ועד השקה — וקידום אורגני שמביא לידים בלי תלות בפרסום.',
     href: '/solutions#websites',
     icon: Globe,
-    accent: 'hsl(210,90%,62%)',
     items: [
       { label: 'בניית אתרים', icon: Globe },
       { label: 'קידום אתרים (SEO)', icon: Search },
@@ -23,11 +28,11 @@ const pillars = [
   },
   {
     id: 'automation',
+    index: '02',
     title: 'אוטומציות למערכת CRM',
     description: 'חמש יכולות שעובדות כמערכת אחת — מעקב לידים, סוכני AI, WhatsApp, תהליכי עבודה ודוחות — כך שאף ליד לא נופל.',
     href: '/solutions#automation',
     icon: GitBranch,
-    accent: 'hsl(160,84%,39%)',
     items: [
       { label: 'אוטומציית CRM', icon: GitBranch },
       { label: 'סוכני AI חכמים', icon: Bot },
@@ -38,11 +43,11 @@ const pillars = [
   },
   {
     id: 'video-social',
+    index: '03',
     title: 'סרטוני AI וסושיאל',
     description: 'תוכן קבוע לרשתות החברתיות, מופק בעזרת בינה מלאכותית — סרטונים קצרים ופוסטים לאינסטגרם, טיקטוק ופייסבוק, בלי צוות צילום בשטח.',
     href: '/solutions/ai-video-social',
     icon: Clapperboard,
-    accent: 'hsl(330,75%,58%)',
     items: [
       { label: 'סרטוני AI וסושיאל', icon: Clapperboard },
     ],
@@ -55,26 +60,29 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
     <Link
       to={pillar.href}
       className="group relative flex flex-col rounded-[28px] overflow-hidden p-7 sm:p-9 bg-card border-2 border-border shadow-[0_16px_32px_-16px_rgba(0,0,0,0.18)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:border-[var(--pillar-accent)] hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.22)]"
-      style={{ ['--pillar-accent' as string]: pillar.accent }}
+      style={{ ['--pillar-accent' as string]: PILLAR_ACCENT }}
     >
-      {/* Top accent bar — the pillar's color identity, visible at a glance */}
-      <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: pillar.accent }} />
+      {/* Top accent bar — one consistent brand line, not a per-card hue */}
+      <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: PILLAR_ACCENT }} />
 
-      {/* Ambient color wash — blurred, intensifies on hover */}
-      <div
-        className="absolute -top-14 -right-14 w-48 h-48 rounded-full pointer-events-none opacity-[0.22] group-hover:opacity-[0.38] transition-opacity duration-500"
-        style={{ background: pillar.accent, filter: 'blur(44px)' }}
-      />
+      {/* Watermark index number — the pillar's identity, mirrors FAQ/Process numbering */}
+      <span
+        className="absolute top-4 left-6 font-mono font-bold select-none pointer-events-none"
+        style={{ fontSize: '3.5rem', lineHeight: 1, color: 'hsl(174,84%,39%,0.07)' }}
+        aria-hidden="true"
+      >
+        {pillar.index}
+      </span>
 
       <div className="relative flex items-center gap-4 mb-5" dir="rtl">
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
           style={{
-            background: `${pillar.accent}1f`,
-            boxShadow: `0 8px 24px -6px ${pillar.accent}55`,
+            background: `${PILLAR_ACCENT}1f`,
+            boxShadow: `0 8px 24px -6px ${PILLAR_ACCENT}55`,
           }}
         >
-          <Icon className="w-8 h-8" style={{ color: pillar.accent }} />
+          <Icon className="w-8 h-8" style={{ color: PILLAR_ACCENT }} />
         </div>
         <h3 className="text-xl sm:text-2xl font-bold text-foreground">{pillar.title}</h3>
       </div>
@@ -97,7 +105,7 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
 
       <div
         className="relative mt-auto flex items-center gap-2 text-sm font-medium transition-colors"
-        style={{ color: pillar.accent }}
+        style={{ color: PILLAR_ACCENT }}
         dir="rtl"
       >
         לפרטים נוספים
