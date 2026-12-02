@@ -34,8 +34,6 @@ const CURSOR_POS = [
   { left: '55%', top: '40%' },  // 8: reset
 ];
 
-const STEPS = ['חיפוש ב-ChatGPT', 'כניסה לאתר', 'השארת פרטים', 'הודעת וואטסאפ'];
-
 const EmbeddedWrapper = ({ children }: { children: React.ReactNode; id?: string }) => (
   <div id="demo">{children}</div>
 );
@@ -98,7 +96,6 @@ const DemoVideoSection = ({ embedded = false }: { embedded?: boolean }) => {
     return () => clearTimeout(t);
   }, [phase]);
 
-  const activeStep = p < 0 ? 0 : p < 3 ? 1 : p < 6 ? 2 : 3;
   const showPopup = p >= 3 && p <= 5;
   const inChat = phase < CHAT_PHASES;
   const showWs = p === 6 || p === 7;
@@ -456,26 +453,6 @@ const DemoVideoSection = ({ embedded = false }: { embedded?: boolean }) => {
               </svg>
             </div>
           </div>
-        </div>
-
-        {/* Step indicator */}
-        <div className="flex items-center justify-center gap-2 mt-5 flex-wrap">
-          {STEPS.map((label, i) => (
-            <div key={label} className="flex items-center gap-2">
-              <div
-                className="flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-500"
-                style={{
-                  background: i === activeStep ? 'hsl(160,84%,39%)' : 'transparent',
-                  color: i === activeStep ? '#fff' : 'hsl(215,15%,40%)',
-                  border: `1px solid ${i === activeStep ? 'hsl(160,84%,39%)' : 'hsl(215,15%,75%)'}`,
-                }}
-              >
-                <span className="font-bold">{i + 1}</span>
-                {label}
-              </div>
-              {i < STEPS.length - 1 && <span style={{ color: 'hsl(215,15%,60%)' }}>←</span>}
-            </div>
-          ))}
         </div>
       </div>
 

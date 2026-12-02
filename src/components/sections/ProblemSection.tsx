@@ -42,11 +42,11 @@ const StatsRow = () => {
   }, [triggered]);
 
   return (
-    <div ref={ref} className="grid grid-cols-3 gap-3 mb-8 max-w-3xl mx-auto">
+    <div ref={ref} className="grid grid-cols-3 gap-2 sm:gap-3 mb-8 max-w-3xl mx-auto">
       {STATS.map((stat, i) => (
         <div
           key={i}
-          className="text-center py-6 px-3"
+          className="text-center py-6 px-1 sm:px-3"
           style={{
             opacity: triggered ? 1 : 0,
             transform: triggered ? 'translateY(0)' : 'translateY(28px)',
@@ -54,7 +54,7 @@ const StatsRow = () => {
           }}
         >
           <div
-            className="text-5xl md:text-6xl font-bold tabular-nums leading-none mb-3 relative"
+            className="text-3xl sm:text-5xl md:text-6xl font-bold tabular-nums leading-none mb-3 relative whitespace-nowrap"
             style={{
               // Darkened from 52% lightness (measured ~1.4:1 against the light bg,
               // far under the 3:1 WCAG floor for large bold text) to 30%, which clears
