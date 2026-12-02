@@ -69,7 +69,15 @@ const AboutSection = () => {
                 src={eladHeadshot}
                 alt="אלעד חנינה - HEY Digital"
                 className="w-full h-full object-cover object-top"
-                style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.92)' }}
+                style={{ filter: 'grayscale(1) contrast(1.15) brightness(1.05)' }}
+              />
+
+              {/* Duotone tint — brand teal mapped onto the grayscale photo via
+                  mix-blend-mode, the LE:MA duotone-portrait treatment, instead
+                  of a flat desaturated photo. */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: 'hsl(174,70%,26%)', mixBlendMode: 'color', opacity: 0.88 }}
               />
 
               {/* Bottom fade */}
