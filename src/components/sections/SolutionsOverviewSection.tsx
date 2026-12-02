@@ -54,18 +54,27 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
   return (
     <Link
       to={pillar.href}
-      className="group relative flex flex-col rounded-[28px] overflow-hidden p-7 sm:p-9 bg-card border border-white/[0.06] sm:bg-black/25 sm:backdrop-blur-2xl sm:border-white/10 shadow-[0_16px_32px_-12px_rgba(0,0,0,0.5)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-white/20"
+      className="group relative flex flex-col rounded-[28px] overflow-hidden p-7 sm:p-9 bg-card border-2 border-border shadow-[0_16px_32px_-16px_rgba(0,0,0,0.18)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:border-[var(--pillar-accent)] hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.22)]"
+      style={{ ['--pillar-accent' as string]: pillar.accent }}
     >
+      {/* Top accent bar — the pillar's color identity, visible at a glance */}
+      <div className="absolute inset-x-0 top-0 h-1.5" style={{ background: pillar.accent }} />
+
+      {/* Ambient color wash — blurred, intensifies on hover */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: `radial-gradient(ellipse at top right, ${pillar.accent}16, transparent 62%)` }}
+        className="absolute -top-14 -right-14 w-48 h-48 rounded-full pointer-events-none opacity-[0.22] group-hover:opacity-[0.38] transition-opacity duration-500"
+        style={{ background: pillar.accent, filter: 'blur(44px)' }}
       />
+
       <div className="relative flex items-center gap-4 mb-5" dir="rtl">
         <div
-          className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: `${pillar.accent}18` }}
+          className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
+          style={{
+            background: `${pillar.accent}1f`,
+            boxShadow: `0 8px 24px -6px ${pillar.accent}55`,
+          }}
         >
-          <Icon className="w-7 h-7" style={{ color: pillar.accent }} />
+          <Icon className="w-8 h-8" style={{ color: pillar.accent }} />
         </div>
         <h3 className="text-xl sm:text-2xl font-bold text-foreground">{pillar.title}</h3>
       </div>
