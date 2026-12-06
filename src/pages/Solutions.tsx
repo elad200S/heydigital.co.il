@@ -109,9 +109,14 @@ const Solutions = () => {
         {/* Hero */}
         <section className="pt-8 pb-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
           <div className="container relative z-10">
-            <div className="max-w-3xl">
-              <p className="text-sm font-medium text-primary mb-3">פתרונות</p>
-              <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
+            <div className="max-w-3xl" dir="rtl">
+              <span
+                className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+                style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+              >
+                [ פתרונות ]
+              </span>
+              <h1 className="text-4xl md:text-6xl font-extrabold text-foreground mb-6" style={{ letterSpacing: '-0.02em' }}>
                 אתרים, קידום אורגני ומערכות שעובדות בשבילכם
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -128,7 +133,7 @@ const Solutions = () => {
           <Section key={pillar.id} id={pillar.id} withSeparator={pi < pillars.length - 1}>
             <div className="max-w-5xl">
               <div className="mb-8 max-w-2xl">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{pillar.name}</h2>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-foreground mb-2" style={{ letterSpacing: '-0.01em' }}>{pillar.name}</h2>
                 <p className="text-muted-foreground leading-relaxed">{pillar.tagline}</p>
               </div>
               <div className="space-y-6">
@@ -139,12 +144,12 @@ const Solutions = () => {
                     className="group block p-6 md:p-8 bg-card rounded-xl border border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="flex flex-col md:flex-row md:items-start gap-6">
-                      <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
-                        <solution.icon className="w-7 h-7 text-primary" />
+                      <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110">
+                        <solution.icon className="w-7 h-7" style={{ color: 'hsl(220,15%,9%)' }} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-3">
-                          <h3 className="text-xl md:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                          <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
                             {solution.title}
                           </h3>
                           <ArrowLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:-translate-x-1 transition-all" />
@@ -168,8 +173,14 @@ const Solutions = () => {
 
         {/* CTA */}
         <section className="py-16 bg-gradient-to-b from-background to-primary-light/30">
-          <div className="container text-center">
-            <h2 className="text-3xl font-bold text-foreground mb-4">לא בטוחים מה מתאים לכם?</h2>
+          <div className="container text-center" dir="rtl">
+            <span
+              className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+              style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+            >
+              [ עדיין מתלבטים? ]
+            </span>
+            <h2 className="text-3xl font-extrabold text-foreground mb-4">לא בטוחים מה מתאים לכם?</h2>
             <p className="text-muted-foreground mb-8">בשיחת אפיון קצרה נבין מה העסק צריך ונתאים את הפתרון המדויק.</p>
             <button onClick={openPopup} className="cta-gradient group">
               שיחת אסטרטגיה
