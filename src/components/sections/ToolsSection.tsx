@@ -58,8 +58,14 @@ const ToolsSection = () => {
 
   return (
     <Section id="tools">
-      <div className="max-w-4xl mx-auto text-center mb-10">
-        <RevealText className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+      <div className="max-w-4xl mx-auto text-center mb-10" dir="rtl">
+        <span
+          className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+          style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+        >
+          [ אינטגרציות ]
+        </span>
+        <RevealText className="text-4xl md:text-5xl font-extrabold text-foreground mb-4">
           מתחבר למערכות שכבר יש לך
         </RevealText>
         <p ref={subtitleRef} style={subtitleStyle} className="text-muted-foreground max-w-xl mx-auto">

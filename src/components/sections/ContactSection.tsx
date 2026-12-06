@@ -121,7 +121,16 @@ const ContactSection = () => {
   return (
     <Section id="contact" withSeparator={false}>
       <div className="max-w-2xl mx-auto">
-        <h2 ref={titleRef} style={titleStyle} className="text-4xl md:text-5xl font-bold text-foreground mb-4 text-center">
+        <div className="text-center mb-6" dir="rtl">
+          <span
+            className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide"
+            style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+          >
+            [ בואו נדבר ]
+          </span>
+        </div>
+
+        <h2 ref={titleRef} style={titleStyle} className="text-4xl md:text-5xl font-extrabold text-foreground mb-4 text-center">
           בוא נבדוק מה יכול להתאים לעסק שלך
         </h2>
 

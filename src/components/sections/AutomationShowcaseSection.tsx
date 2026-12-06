@@ -213,8 +213,14 @@ const AutomationShowcaseSection = () => {
     <section ref={sectionRef} id="showcase" className="py-14 md:py-24">
       <div className="container">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <RevealText className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+          <div className="text-center mb-12" dir="rtl">
+            <span
+              className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+              style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+            >
+              [ מאחורי הקלעים ]
+            </span>
+            <RevealText className="text-4xl md:text-5xl font-extrabold text-foreground mb-4">
               4 תרחישים מהשטח
             </RevealText>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto">
