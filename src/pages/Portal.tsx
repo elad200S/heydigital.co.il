@@ -578,6 +578,36 @@ const ClientLeadsTab = ({ email }: { email: string }) => {
   );
 };
 
+// Opens the client's website management area in the CRM. The CRM checks with our sign-in
+// service that this visitor really is signed in, then finds their site by email.
+const CRM_PANEL_URL = 'https://app.hey-digital-crm.co.il/panel';
+
+const ManageSiteButton = () => {
+  const [busy, setBusy] = useState(false);
+
+  const open = async () => {
+    setBusy(true);
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) {
+      setBusy(false);
+      window.location.href = '/login';
+      return;
+    }
+    window.location.href = `${CRM_PANEL_URL}#sso=${encodeURIComponent(token)}`;
+  };
+
+  return (
+    <button
+      onClick={open}
+      disabled={busy}
+      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors text-sm disabled:opacity-60"
+    >
+      {busy ? 'פותח...' : 'ניהול האתר'}
+    </button>
+  );
+};
+
 const ClientPortal = ({ email }: { email: string }) => {
   const [client, setClient] = useState<Client | null>(null);
   const [loading, setLoading] = useState(true);
@@ -602,12 +632,14 @@ const ClientPortal = ({ email }: { email: string }) => {
         <a href="mailto:eladauto66@gmail.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors text-sm">
           צור קשר עם HEY Digital
         </a>
+        <div className="mt-4"><ManageSiteButton /></div>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
+      <ManageSiteButton />
       <div className="flex gap-2 border-b border-border pb-0">
         {([
           { key: 'project', label: 'הפרויקט שלי' },
