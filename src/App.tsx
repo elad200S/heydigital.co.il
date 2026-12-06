@@ -108,6 +108,7 @@ const BlogFacebookAdsBusiness2026 = lazy(() => import("./pages/blog/FacebookAdsB
 const BlogFinancialAdvisorWebsite = lazy(() => import("./pages/blog/FinancialAdvisorWebsite"));
 const BlogEmailMarketingIsraelGuide = lazy(() => import("./pages/blog/EmailMarketingIsraelGuide"));
 const BlogDigitalTransformationGuide = lazy(() => import("./pages/blog/DigitalTransformationGuide"));
+const BlogSmallBusinessWebsiteCost = lazy(() => import("./pages/blog/SmallBusinessWebsiteCost"));
 // Industries
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryAgencies = lazy(() => import("./pages/industries/Agencies"));
@@ -279,6 +280,7 @@ const RoutesWithTransition = () => {
           <Route path="/blog/financial-advisor-website" element={<BlogFinancialAdvisorWebsite />} />
           <Route path="/blog/email-marketing-israel-guide" element={<BlogEmailMarketingIsraelGuide />} />
           <Route path="/blog/digital-transformation-guide" element={<BlogDigitalTransformationGuide />} />
+          <Route path="/blog/small-business-website-cost" element={<BlogSmallBusinessWebsiteCost />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/industries/agencies" element={<IndustryAgencies />} />
           <Route path="/industries/coaches" element={<IndustryCoaches />} />
