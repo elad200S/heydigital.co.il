@@ -9,6 +9,7 @@ const ProcessSection = lazy(() => import('@/components/sections/ProcessSection')
 const AutomationShowcaseSection = lazy(() => import('@/components/sections/AutomationShowcaseSection'));
 const ToolsSection = lazy(() => import('@/components/sections/ToolsSection'));
 const SolutionsOverviewSection = lazy(() => import('@/components/sections/SolutionsOverviewSection'));
+const CaseStudiesSection = lazy(() => import('@/components/sections/CaseStudiesSection'));
 const AboutSection = lazy(() => import('@/components/sections/AboutSection'));
 const FAQSection = lazy(() => import('@/components/sections/FAQSection'));
 const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
@@ -58,6 +59,7 @@ const Index = () => {
           <AutomationShowcaseSection />
           <ToolsSection />
           <SolutionsOverviewSection />
+          <CaseStudiesSection />
           <AboutSection />
           <FAQSection />
           <ContactSection />

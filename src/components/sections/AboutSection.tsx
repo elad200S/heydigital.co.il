@@ -110,9 +110,31 @@ const AboutSection = () => {
           </div>
 
         </div>
+
+        {/* Value quote cards — the LE:MA "team strip" adapted to a solo
+            founder: flat solid-color statement cards instead of a multi-
+            person carousel, since there's no team to show yet. */}
+        <div className="grid sm:grid-cols-3 gap-4 mt-14" dir="rtl">
+          {VALUE_QUOTES.map((quote) => (
+            <div
+              key={quote.text}
+              className="rounded-xl p-6 flex items-end"
+              style={{ background: `hsl(${quote.hsl})`, color: 'hsl(220,15%,9%)', minHeight: 140 }}
+            >
+              <p className="font-bold leading-snug">{quote.text}</p>
+            </div>
+          ))}
+        </div>
+
       </div>
     </Section>
   );
 };
+
+const VALUE_QUOTES = [
+  { text: 'פשטות לפני הכל. אם זה מסובך — זה עוד לא מוכן.', hsl: '174,78%,55%' },
+  { text: 'כל אוטומציה נבדקת קודם על העסק שלי, לפני שהיא יוצאת ללקוח.', hsl: '28,100%,55%' },
+  { text: 'אין תבניות. כל פתרון נבנה לפתור בעיה אמיתית אחת.', hsl: '320,60%,65%' },
+];
 
 export default AboutSection;
