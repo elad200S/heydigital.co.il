@@ -598,9 +598,14 @@ const Blog = () => {
       <main className="bg-background min-h-screen pt-16">
         <section className="pt-8 pb-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
           <div className="container relative z-10">
-            <div className="max-w-3xl">
-              <p className="text-sm font-medium text-primary mb-3">בלוג</p>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">תובנות על אוטומציה ובינה מלאכותית</h1>
+            <div className="max-w-3xl" dir="rtl">
+              <span
+                className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+                style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+              >
+                [ בלוג ]
+              </span>
+              <h1 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6" style={{ letterSpacing: '-0.02em' }}>תובנות על אוטומציה ובינה מלאכותית</h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 מאמרים מעשיים, מדריכים וטיפים שיעזרו לך להבין איך אוטומציה ו-AI יכולים לשנות את העסק שלך.
               </p>
@@ -635,7 +640,7 @@ const Blog = () => {
                           <span className="px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">{article.category}</span>
                           <span className="text-xs text-muted-foreground">{article.readTime}</span>
                         </div>
-                        <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
                           {article.title}
                         </h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">{article.excerpt}</p>
