@@ -80,10 +80,20 @@ const ProcessSection = () => {
       <div className="container">
         <div className="max-w-3xl mx-auto">
 
-          <div className="text-center mb-12">
-            <RevealText className="text-4xl md:text-5xl font-bold text-foreground">
+          <span
+            className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+            style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+          >
+            [ התהליך שלנו ]
+          </span>
+
+          <div className="mb-12" dir="rtl" style={{ letterSpacing: '-0.02em', lineHeight: 1.05 }}>
+            <RevealText className="text-4xl md:text-5xl font-extrabold text-foreground">
               איך אנחנו עובדים יחד
             </RevealText>
+            <p className="text-muted-foreground leading-relaxed mt-4 max-w-md" style={{ letterSpacing: 'normal', lineHeight: 1.6 }}>
+              חמישה שלבים ברורים, מההבנה הראשונית ועד מעקב מתמשך — בלי קופסה שחורה, אתה יודע בדיוק מה קורה בכל שלב.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -119,15 +129,15 @@ const ProcessSection = () => {
                     <div className="flex items-center gap-3 mb-4">
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ background: `hsl(${step.hsl},0.1)` }}
+                        style={{ background: `hsl(${step.hsl})` }}
                       >
-                        <StepIcon className="w-5 h-5" style={{ color: `hsl(${step.hsl})` }} />
+                        <StepIcon className="w-5 h-5" style={{ color: 'hsl(43,28%,95%)' }} />
                       </div>
-                      <span className="text-xs font-mono font-bold tracking-widest" style={{ color: `hsl(${step.hsl},0.5)` }}>
+                      <span className="text-xs font-mono font-bold tracking-widest" style={{ color: `hsl(${step.hsl})` }}>
                         {step.number}
                       </span>
                     </div>
-                    <h3 className="text-base font-semibold text-foreground mb-2 leading-snug">
+                    <h3 className="text-base font-bold text-foreground mb-2 leading-snug">
                       {step.title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">

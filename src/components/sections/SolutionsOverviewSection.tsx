@@ -78,13 +78,13 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
           style={{
-            background: 'hsl(174,78%,43%,0.12)',
+            background: PILLAR_ACCENT,
             boxShadow: '0 8px 24px -6px hsl(174,78%,43%,0.33)',
           }}
         >
-          <Icon className="w-8 h-8" style={{ color: PILLAR_ACCENT }} />
+          <Icon className="w-8 h-8" style={{ color: 'hsl(220,15%,9%)' }} />
         </div>
-        <h3 className="text-xl sm:text-2xl font-bold text-foreground">{pillar.title}</h3>
+        <h3 className="text-xl sm:text-2xl font-extrabold text-foreground" style={{ letterSpacing: '-0.01em' }}>{pillar.title}</h3>
       </div>
 
       <p className="relative text-muted-foreground leading-relaxed mb-6" dir="rtl">
@@ -117,19 +117,27 @@ const PillarCard = ({ pillar }: { pillar: typeof pillars[number] }) => {
 
 const SolutionsOverviewSection = () => (
   <Section id="solutions-overview">
-    <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-      <div className="text-center md:text-right flex-1">
-        <RevealText className="text-4xl md:text-5xl font-bold text-foreground">
+    <div className="max-w-5xl mx-auto mb-12" dir="rtl">
+      <span
+        className="inline-block px-3 py-1 rounded-md text-[11px] font-bold tracking-wide mb-6"
+        style={{ background: 'hsl(220,15%,9%)', color: 'hsl(43,28%,95%)' }}
+      >
+        [ מה אנחנו בונים ]
+      </span>
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <RevealText
+          className="text-4xl md:text-5xl font-extrabold text-foreground"
+        >
           אתרים ואוטומציות לעסקים
         </RevealText>
+        <Link
+          to="/solutions"
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors flex-shrink-0"
+        >
+          לכל הפתרונות
+          <ArrowLeft className="w-4 h-4" />
+        </Link>
       </div>
-      <Link
-        to="/solutions"
-        className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors mx-auto md:mx-0 flex-shrink-0"
-      >
-        לכל הפתרונות
-        <ArrowLeft className="w-4 h-4" />
-      </Link>
     </div>
 
     <div className="max-w-5xl mx-auto grid gap-5 md:grid-cols-3">
