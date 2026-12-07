@@ -626,13 +626,13 @@ const ClientPortal = ({ email }: { email: string }) => {
   if (!client) {
     return (
       <div className="bg-muted/20 border border-border rounded-2xl p-10 text-center">
-        <div className="text-4xl mb-4">🚀</div>
-        <h2 className="text-xl font-bold text-foreground mb-3">הפאנל שלך מוכן</h2>
-        <p className="text-muted-foreground mb-6">אנחנו מגדירים את הפאנל האישי שלך. נחזור אליך בקרוב.</p>
-        <a href="mailto:eladauto66@gmail.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors text-sm">
-          צור קשר עם HEY Digital
-        </a>
-        <div className="mt-4"><ManageSiteButton /></div>
+        <div className="text-4xl mb-4">🌐</div>
+        <h2 className="text-xl font-bold text-foreground mb-3">ניהול האתר שלך</h2>
+        <p className="text-muted-foreground mb-6">הזמנות, מוצרים, פניות ותנועה באתר, הכל במקום אחד.</p>
+        <ManageSiteButton />
+        <p className="text-muted-foreground text-xs mt-6">
+          שאלה או בעיה? <a href="mailto:eladauto66@gmail.com" className="underline">צור קשר עם HEY Digital</a>
+        </p>
       </div>
     );
   }
