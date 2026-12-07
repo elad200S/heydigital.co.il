@@ -9,7 +9,7 @@ SECURITY DEFINER
 AS $$
 BEGIN
   PERFORM net.http_post(
-    url     := 'https://dgsuukvywkxoecrpwddh.supabase.co/functions/v1/notify-lead',
+    url     := 'https://mxhmyxbecqwdmutwjurd.supabase.co/functions/v1/notify-lead',
     headers := jsonb_build_object(
       'Content-Type',  'application/json',
       'Authorization', 'Bearer ' || current_setting('app.supabase_anon_key', true)

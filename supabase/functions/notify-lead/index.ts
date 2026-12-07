@@ -45,7 +45,7 @@ serve(async (req) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "HEY Digital <onboarding@resend.dev>",
+          from: "HEY Digital <noreply@crm-mail.heydigital.co.il>",
           to: notifyEmail,
           subject: `ליד חדש: ${name}`,
           html: `
