@@ -580,7 +580,7 @@ const ClientLeadsTab = ({ email }: { email: string }) => {
 
 // Opens the client's website management area in the CRM. The CRM checks with our sign-in
 // service that this visitor really is signed in, then finds their site by email.
-const CRM_PANEL_URL = 'https://app.hey-digital-crm.co.il/panel';
+const CRM_PANEL_URL = 'https://panel.heydigital.co.il/panel';
 
 const ManageSiteButton = () => {
   const [busy, setBusy] = useState(false);
