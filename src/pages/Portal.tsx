@@ -582,19 +582,24 @@ const ClientLeadsTab = ({ email }: { email: string }) => {
 // service that this visitor really is signed in, then finds their site by email.
 const CRM_PANEL_URL = 'https://panel.heydigital.co.il/panel';
 
+// Sends the signed-in visitor to their own panel (the panel finds their site by email).
+const goToPanel = async (): Promise<boolean> => {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) {
+    window.location.href = '/login';
+    return false;
+  }
+  window.location.href = `${CRM_PANEL_URL}#sso=${encodeURIComponent(token)}`;
+  return true;
+};
+
 const ManageSiteButton = () => {
   const [busy, setBusy] = useState(false);
 
   const open = async () => {
     setBusy(true);
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) {
-      setBusy(false);
-      window.location.href = '/login';
-      return;
-    }
-    window.location.href = `${CRM_PANEL_URL}#sso=${encodeURIComponent(token)}`;
+    if (!(await goToPanel())) setBusy(false);
   };
 
   return (
@@ -620,6 +625,11 @@ const ClientPortal = ({ email }: { email: string }) => {
         setLoading(false);
       });
   }, [email]);
+
+  // A client with a website but no automation project goes straight to their panel.
+  useEffect(() => {
+    if (!loading && !client) goToPanel();
+  }, [loading, client]);
 
   if (loading) return <div className="text-muted-foreground text-sm">טוען...</div>;
 
