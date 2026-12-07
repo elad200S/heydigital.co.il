@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import { goToPanel } from '@/lib/panelRedirect';
 
 const Login = () => {
   const [email, setEmail]         = useState('');
@@ -32,6 +33,15 @@ const Login = () => {
       return;
     }
 
+    const signedIn = email.trim().toLowerCase();
+    const isAdmin = signedIn === 'eladauto66@gmail.com' || signedIn === 'elad200226@gmail.com';
+    if (!isAdmin) {
+      const { data: project } = await (supabase as any).from('eh_clients').select('id').eq('email', signedIn).maybeSingle();
+      if (!project) {
+        await goToPanel();
+        return;
+      }
+    }
     navigate('/portal');
   };
 

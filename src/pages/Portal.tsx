@@ -1,3 +1,4 @@
+import { goToPanel } from '@/lib/panelRedirect';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -576,22 +577,6 @@ const ClientLeadsTab = ({ email }: { email: string }) => {
       )}
     </div>
   );
-};
-
-// Opens the client's website management area in the CRM. The CRM checks with our sign-in
-// service that this visitor really is signed in, then finds their site by email.
-const CRM_PANEL_URL = 'https://panel.heydigital.co.il/panel';
-
-// Sends the signed-in visitor to their own panel (the panel finds their site by email).
-const goToPanel = async (): Promise<boolean> => {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
-  if (!token) {
-    window.location.href = '/login';
-    return false;
-  }
-  window.location.href = `${CRM_PANEL_URL}#sso=${encodeURIComponent(token)}`;
-  return true;
 };
 
 const ManageSiteButton = () => {
