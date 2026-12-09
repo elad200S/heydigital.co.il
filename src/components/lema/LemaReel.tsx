@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -31,7 +31,6 @@ const clamp = gsap.utils.clamp;
 const LemaReel = () => {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -62,8 +61,6 @@ const LemaReel = () => {
         });
       });
 
-      stage.classList.toggle('is-light', progress > 0.07);
-      setActive(Math.round(focus));
     };
 
     // The tween trails the scroll position slightly, which smooths out wheel steps.
@@ -107,14 +104,6 @@ const LemaReel = () => {
           </article>
         ))}
 
-        <div className="lm-corner lm-wrap" style={{ right: 0, top: '50%' }}>
-          <div className="lm-small">{String(active + 1).padStart(2, '0')}/{String(CARDS.length).padStart(2, '0')}</div>
-          {CARDS[active].group}
-        </div>
-        <div className="lm-corner lm-wrap hidden md:block" style={{ left: 0, top: '50%' }}>{CARDS.length} דוגמאות</div>
-        <div className="lm-corner lm-wrap lm-small hidden md:block" style={{ right: 0, bottom: 84, maxWidth: 200 }}>
-          מסודר לפי סוג. הפרויקטים להמחשה בלבד.
-        </div>
         <div className="lm-corner lm-wrap" style={{ left: 0, bottom: 24 }}>
           <Link to="/solutions" className="lm-btn">↲ כל הפתרונות</Link>
         </div>

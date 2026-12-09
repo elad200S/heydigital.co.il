@@ -2,17 +2,18 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceArt from './ServiceArt';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SERVICES = [
-  { title: 'אתרים ודפי נחיתה', text: 'אתר בנוי להמיר, מהביקור הראשון ועד קביעת הפגישה.', href: '/solutions/web-development', fill: 'repeating-linear-gradient(45deg,#2433d6 0 7px,#4f8bff 7px 14px)', radius: '4%' },
-  { title: 'קידום בגוגל', text: 'SEO ו-GEO, כדי שימצאו אתכם גם בגוגל וגם בתשובות של AI.', href: '/solutions/seo-marketing', fill: 'linear-gradient(135deg,#fff3a0,#c8960a 55%,#6b4d00)', radius: '18%' },
-  { title: 'אוטומציית CRM', text: 'כל פנייה נכנסת למקום אחד, מסווגת ומקבלת מעקב.', href: '/solutions/crm-automation', fill: 'conic-gradient(from 90deg,#0e7c6e,#7ff0dd,#0e7c6e)', radius: '50%' },
-  { title: 'סוכני AI', text: 'סוכן שעונה, מסנן ומתאם גם כשאתם לא זמינים.', href: '/solutions/ai-agents', fill: 'radial-gradient(circle at 30% 30%,#ffd1f0,#a13bd1 55%,#2a0a4a)', radius: '50% 50% 8% 50%' },
-  { title: 'אוטומציית WhatsApp', text: 'מענה, תזכורות ותיאום תורים ישר בוואטסאפ.', href: '/solutions/whatsapp-automation', fill: 'linear-gradient(160deg,#c9ffb0,#25d366 50%,#0b6b34)', radius: '50% 50% 50% 4%' },
-  { title: 'תהליכי עבודה', text: 'חיבור בין המערכות שלכם, בלי להעתיק נתונים ביד.', href: '/solutions/workflow-automation', fill: 'linear-gradient(90deg,#ff7a1a 0 33%,#ffe14d 33% 66%,#ff7bc1 66%)', radius: '10%' },
-  { title: 'סרטוני AI וסושיאל', text: 'תוכן שנוצר ועולה לפי לוח קבוע, בלי צלם.', href: '/solutions/ai-video-social', fill: 'linear-gradient(200deg,#ff5c3a,#7a2bff 55%,#06131f)', radius: '30%' },
+  { title: 'אתרים ודפי נחיתה', text: 'אתר בנוי להמיר, מהביקור הראשון ועד קביעת הפגישה.', href: '/solutions/web-development', art: 'site' },
+  { title: 'קידום בגוגל', text: 'SEO ו-GEO, כדי שימצאו אתכם גם בגוגל וגם בתשובות של AI.', href: '/solutions/seo-marketing', art: 'search' },
+  { title: 'אוטומציית CRM', text: 'כל פנייה נכנסת למקום אחד, מסווגת ומקבלת מעקב.', href: '/solutions/crm-automation', art: 'crm' },
+  { title: 'סוכני AI', text: 'סוכן שעונה, מסנן ומתאם גם כשאתם לא זמינים.', href: '/solutions/ai-agents', art: 'agent' },
+  { title: 'אוטומציית WhatsApp', text: 'מענה, תזכורות ותיאום תורים ישר בוואטסאפ.', href: '/solutions/whatsapp-automation', art: 'whatsapp' },
+  { title: 'תהליכי עבודה', text: 'חיבור בין המערכות שלכם, בלי להעתיק נתונים ביד.', href: '/solutions/workflow-automation', art: 'flow' },
+  { title: 'סרטוני AI וסושיאל', text: 'תוכן שנוצר ועולה לפי לוח קבוע, בלי צלם.', href: '/solutions/ai-video-social', art: 'video' },
 ];
 
 /** Seconds between neighbouring cards in a row. */
@@ -69,7 +70,7 @@ const LemaServices = () => {
                 <h3>{service.title}</h3>
                 <span className="lm-small">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <span className="lm-object" style={{ background: service.fill, borderRadius: service.radius }} aria-hidden="true" />
+              <ServiceArt name={service.art} />
               <p className="lm-small">{service.text}</p>
             </Link>
           ))}
