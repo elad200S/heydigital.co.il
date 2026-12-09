@@ -40,8 +40,8 @@
 .lm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 96px; }
 .lm-service { background: var(--lm-grey); min-height: 330px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; color: var(--lm-ink); }
 .lm-service h3 { font-size: clamp(1.2rem, 1.8vw, 1.7rem); line-height: 1.05; }
-.lm-object { width: 70%; aspect-ratio: 8 / 7; align-self: center; transition: transform .5s cubic-bezier(.23,1,.32,1); }
-@media (hover: hover) { .lm-service:hover .lm-object { transform: translateY(-6px) scale(1.07); } }
+.lm-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) { .lm-service:hover .lm-photo { transform: scale(1.04); } }
 
 /* Process ribbon: runs without stopping */
 .lm-process { padding-block: 90px 100px !important; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
