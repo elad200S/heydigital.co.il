@@ -8,67 +8,68 @@ interface ChatChoiceModalProps {
   onChooseWhatsApp: () => void;
 }
 
-// A round floating bubble beside the chat button: no backdrop, the page stays usable.
+// Two separate soap bubbles above the chat button, each drifting at its own pace.
+const GLASS: React.CSSProperties = {
+  background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,.08) 50%, rgba(24,198,181,.2) 76%, rgba(255,255,255,.5) 100%)',
+  backdropFilter: 'blur(3px) saturate(1.5)',
+  WebkitBackdropFilter: 'blur(3px) saturate(1.5)',
+  boxShadow: 'inset 8px 0 18px rgba(255,123,193,.3), inset -8px 0 18px rgba(102,160,255,.32), inset 0 -10px 18px rgba(24,198,181,.4), inset 0 6px 14px rgba(255,255,255,.6), 0 10px 24px rgba(3,40,36,.2)',
+  border: '1px solid rgba(160,225,220,.8)',
+};
+
 const ChatChoiceModal = ({ isOpen, onClose, onChooseBot, onChooseWhatsApp }: ChatChoiceModalProps) => {
   const reduceMotion = useReducedMotion();
 
   if (!isOpen) return null;
 
-  const options = [
-    { label: 'נציג', note: 'תשובה מהירה ואישית', icon: null, onClick: onChooseWhatsApp },
-    { label: 'הבוט שלנו', note: 'שאלות ותשובות מיידיות', icon: '/bot-icon.png', onClick: onChooseBot },
+  const bubbles = [
+    { label: 'וואטסאפ', onClick: onChooseWhatsApp, size: 104, shift: 54, duration: 3.4, icon: (
+      <span className="grid h-11 w-11 place-items-center rounded-full" style={{ background: '#25d366', color: '#fff' }}>
+        <MessageCircle className="h-6 w-6" />
+      </span>
+    ) },
+    { label: 'הבוט שלנו', onClick: onChooseBot, size: 92, shift: 0, duration: 4.3, icon: (
+      <img src="/bot-icon.png" alt="" className="h-10 w-10 rounded-full object-cover" />
+    ) },
   ];
 
   return (
-    <motion.div
+    <div
       dir="rtl"
       role="complementary"
-      aria-label="איך תרצה להתקדם?"
-      className="fixed bottom-24 right-5 z-[9998]"
-      initial={{ opacity: 0, scale: 0.4 }}
-      animate={{ opacity: 1, scale: 1 }}
-      style={{ transformOrigin: 'bottom right' }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      aria-label="יצירת קשר"
+      className="pointer-events-none fixed bottom-24 right-4 z-[9998] flex flex-col items-end gap-3"
     >
-      <motion.div
-        className="relative flex h-[220px] w-[220px] flex-col items-center justify-center gap-3 rounded-full text-center"
-        style={{
-          background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 55%, rgba(24,198,181,.16) 78%, rgba(255,255,255,.45) 100%)',
-          backdropFilter: 'blur(3px) saturate(1.5)',
-          WebkitBackdropFilter: 'blur(3px) saturate(1.5)',
-          boxShadow: 'inset 14px 0 28px rgba(255,123,193,.28), inset -14px 0 28px rgba(102,160,255,.3), inset 0 -16px 28px rgba(24,198,181,.38), inset 0 10px 22px rgba(255,255,255,.55), 0 14px 34px rgba(3,40,36,.18)',
-          border: '1px solid rgba(160,225,220,.75)',
-        }}
-        animate={reduceMotion ? undefined : { y: [0, -12, 0], x: [0, -4, 0] }}
-        transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+      <button
+        onClick={onClose}
+        className="pointer-events-auto grid h-6 w-6 place-items-center rounded-full border border-border bg-background shadow"
+        aria-label="סגור"
       >
-        {/* glints that sell the glass */}
-        <span aria-hidden="true" className="pointer-events-none absolute left-7 top-6 h-8 w-14 -rotate-[38deg] rounded-full" style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,.95), rgba(255,255,255,0))' }} />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-6 right-9 h-3 w-3 rounded-full bg-white/80" />
-        <button
-          onClick={onClose}
-          className="absolute -top-1 right-3 grid h-7 w-7 place-items-center rounded-full border border-border bg-background shadow"
-          aria-label="סגור"
+        <X className="h-3.5 w-3.5 text-muted-foreground" />
+      </button>
+      {bubbles.map((bubble, i) => (
+        <motion.div
+          key={bubble.label}
+          initial={{ opacity: 0, scale: 0.3 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: i * 0.25, ease: [0.22, 1, 0.36, 1] }}
+          style={{ marginRight: bubble.shift }}
         >
-          <X className="w-4 h-4 text-muted-foreground" />
-        </button>
-        <p className="m-0 max-w-[170px] rounded-full bg-white/85 px-3 py-1 text-sm font-semibold leading-tight" style={{ color: '#032824' }}>איך תרצה להתקדם?</p>
-        <div className="flex gap-4">
-          {options.map((option) => (
-            <button key={option.label} onClick={option.onClick} title={option.note} className="flex w-[70px] flex-col items-center gap-1 transition-transform hover:scale-110 active:scale-95">
-              {option.icon ? (
-                <img src={option.icon} alt="" className="h-12 w-12 rounded-full object-cover shadow-md" />
-              ) : (
-                <span className="grid h-12 w-12 place-items-center rounded-full shadow-md" style={{ background: '#25d366', color: '#ffffff' }}>
-                  <MessageCircle className="h-6 w-6" />
-                </span>
-              )}
-              <span className="rounded-full bg-white/85 px-2 py-0.5 text-xs font-medium leading-tight" style={{ color: '#032824' }}>{option.label}</span>
-            </button>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
+          <motion.button
+            onClick={bubble.onClick}
+            className="pointer-events-auto flex flex-col items-center justify-center gap-1 rounded-full"
+            style={{ ...GLASS, width: bubble.size, height: bubble.size }}
+            animate={reduceMotion ? undefined : { y: [0, -10, 0], x: [0, i ? 5 : -5, 0] }}
+            transition={{ duration: bubble.duration, repeat: Infinity, ease: 'easeInOut' }}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            {bubble.icon}
+            <span className="rounded-full bg-white/85 px-2 text-[11px] font-semibold leading-5" style={{ color: '#032824' }}>{bubble.label}</span>
+          </motion.button>
+        </motion.div>
+      ))}
+    </div>
   );
 };
 
