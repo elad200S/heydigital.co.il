@@ -36,7 +36,6 @@ const SOCIAL = [
 
 const LemaFooter = () => {
   const { openPopup } = useContactPopup();
-  const dialRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -45,11 +44,6 @@ const LemaFooter = () => {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      gsap.to('.lm-disc', {
-        rotation: 360,
-        ease: 'none',
-        scrollTrigger: { trigger: dialRef.current, start: 'top bottom', end: 'bottom top', scrub: 0.4 },
-      });
       // Orange, then purple, rise over the cyan footer as the page runs out.
       gsap.timeline({ scrollTrigger: { trigger: footerRef.current, start: 'top 40%', end: 'bottom bottom', scrub: 0.4 } })
         .to('.lm-layer-orange', { yPercent: -50, ease: 'none' })
@@ -73,9 +67,10 @@ const LemaFooter = () => {
 
   return (
     <>
-      <section ref={dialRef} className="lm-dial lm-wrap">
+      <section className="lm-dial lm-wrap">
         <p className="lm-lead">יש לכם רעיון<br />או כאב ראש בעסק?</p>
         <div className="lm-disc">
+          <span className="lm-disc-spin" aria-hidden="true" />
           <button type="button" onClick={openPopup} style={{ position: 'relative' }}>דברו איתנו</button>
         </div>
         <p className="lm-lead">שיחת אפיון קצרה,<br />בחינם.</p>

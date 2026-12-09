@@ -1,6 +1,5 @@
 import { X } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface ChatChoiceModalProps {
   isOpen: boolean;
@@ -9,91 +8,55 @@ interface ChatChoiceModalProps {
   onChooseWhatsApp: () => void;
 }
 
+// A small floating bubble beside the chat button: no backdrop, the page stays usable.
 const ChatChoiceModal = ({ isOpen, onClose, onChooseBot, onChooseWhatsApp }: ChatChoiceModalProps) => {
-  const isMobileHook = useIsMobile();
-  // Default to false during SSR/initial render, use hook value once available
-  const isMobile = isMobileHook ?? false;
+  const reduceMotion = useReducedMotion();
 
   if (!isOpen) return null;
 
+  const options = [
+    { label: 'לדבר עם נציג', note: 'תשובה מהירה ואישית', icon: '/whatsapp-icon.png', onClick: onChooseWhatsApp },
+    { label: 'לדבר עם הבוט שלנו', note: 'שאלות ותשובות מיידיות', icon: '/bot-icon.png', onClick: onChooseBot },
+  ];
+
   return (
-    <div
-      className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center"
-      onClick={onClose}
+    <motion.div
+      dir="rtl"
+      role="complementary"
+      aria-label="איך תרצה להתקדם?"
+      className="fixed bottom-24 right-6 z-[9998] w-[260px] max-w-[calc(100vw-48px)]"
+      initial={{ opacity: 0, x: 40 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 animate-in fade-in duration-200" />
-
-      {/* Modal */}
-      <div
-        dir="rtl"
-        onClick={(e) => e.stopPropagation()}
-        className={cn(
-          "relative bg-background border border-border shadow-2xl z-10",
-          "animate-in duration-300",
-          isMobile
-            ? "w-full rounded-t-2xl slide-in-from-bottom pb-safe"
-            : "w-full max-w-md rounded-2xl fade-in zoom-in-95"
-        )}
+      <motion.div
+        className="rounded-2xl border border-border bg-background p-3 shadow-xl"
+        animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
       >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 left-4 p-1.5 rounded-full hover:bg-muted transition-colors"
-          aria-label="סגור"
-        >
-          <X className="w-5 h-5 text-muted-foreground" />
-        </button>
-
-        {/* Content */}
-        <div className="p-6 pt-8">
-          <h2 className="text-xl font-semibold text-foreground mb-2">
-            איך תרצה להתקדם?
-          </h2>
-          <p className="text-muted-foreground text-sm mb-6">
-            אפשר להמשיך בשתי דרכים – תבחר מה הכי נוח לך:
-          </p>
-
-          <div className="space-y-3">
-            {/* WhatsApp option */}
-            <button
-              onClick={onChooseWhatsApp}
-              className="w-full flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:bg-muted/50 hover:border-primary/30 transition-all group"
-            >
-              <div className="w-14 h-14 flex-shrink-0 rounded-xl overflow-hidden">
-                <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-full h-full object-cover" />
-              </div>
-              <div className="text-right">
-                <p className="font-medium text-foreground group-hover:text-primary transition-colors">
-                  לדבר עם נציג
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  תשובה מהירה ואישית
-                </p>
-              </div>
-            </button>
-
-            {/* Bot option */}
-            <button
-              onClick={onChooseBot}
-              className="w-full flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:bg-muted/50 hover:border-primary/30 transition-all group"
-            >
-              <div className="w-14 h-14 flex-shrink-0 rounded-xl overflow-hidden">
-                <img src="/bot-icon.png" alt="Bot" className="w-full h-full object-cover" />
-              </div>
-              <div className="text-right">
-                <p className="font-medium text-foreground group-hover:text-primary transition-colors">
-                  לדבר עם הבוט שלנו
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  שאלות ותשובות מיידיות
-                </p>
-              </div>
-            </button>
-          </div>
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <p className="text-sm font-semibold text-foreground">איך תרצה להתקדם?</p>
+          <button onClick={onClose} className="p-1 rounded-full hover:bg-muted transition-colors" aria-label="סגור">
+            <X className="w-4 h-4 text-muted-foreground" />
+          </button>
         </div>
-      </div>
-    </div>
+        <div className="space-y-2">
+          {options.map((option) => (
+            <button
+              key={option.label}
+              onClick={option.onClick}
+              className="w-full flex items-center gap-3 p-2 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-right"
+            >
+              <img src={option.icon} alt="" className="w-9 h-9 flex-shrink-0 rounded-lg object-cover" />
+              <span>
+                <span className="block text-sm font-medium text-foreground">{option.label}</span>
+                <span className="block text-xs text-muted-foreground">{option.note}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

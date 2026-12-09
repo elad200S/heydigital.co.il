@@ -14,7 +14,7 @@ const QUICK_REPLIES = ['כן, תראה לי', 'יש לי שאלה'];
 
 // Timing constants
 const PROACTIVE_DELAY_MS = 20_000;  // 20s - chatbot warm-up
-const CHOICE_DELAY_MS = 75_000;     // 75s - final choice popup
+const CHOICE_DELAY_MS = 60_000;     // 60s - floating choice bubble
 
 const POPUP_ID_PROACTIVE = 'proactive-bubble';
 const POPUP_ID_CHOICE = 'choice-modal';
@@ -59,7 +59,7 @@ const ChatBot = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Popup 3: Choice modal at 75s
+  // Popup 3: floating choice bubble at 60s
   useEffect(() => {
     const timer = setTimeout(() => {
       if (userOpenedChatRef.current || wasShown(POPUP_ID_CHOICE)) return;
@@ -155,7 +155,7 @@ const ChatBot = () => {
         </>
       )}
 
-      {proactiveBubble && !isOpen && (
+      {proactiveBubble && !isOpen && !showChoiceModal && (
         <ProactiveBubble
           message={proactiveBubble.message}
           quickReplies={proactiveBubble.quickReplies}
@@ -165,10 +165,11 @@ const ChatBot = () => {
       )}
 
       <ChatChoiceModal
-        isOpen={showChoiceModal}
+        isOpen={showChoiceModal && !isOpen}
         onClose={() => {
           setShowChoiceModal(false);
           unregisterPopup(POPUP_ID_CHOICE);
+          handleProactiveDismiss();
         }}
         onChooseBot={handleChooseBot}
         onChooseWhatsApp={handleChooseWhatsApp}
