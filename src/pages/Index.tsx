@@ -4,6 +4,7 @@ import LemaReel from '@/components/lema/LemaReel';
 import LemaServices from '@/components/lema/LemaServices';
 import LemaProcess from '@/components/lema/LemaProcess';
 import LemaValues from '@/components/lema/LemaValues';
+import LemaBeforeAfter from '@/components/lema/LemaBeforeAfter';
 import LemaFaq from '@/components/lema/LemaFaq';
 import LemaFooter from '@/components/lema/LemaFooter';
 import '@/components/lema/lema.css';
@@ -25,6 +26,7 @@ const Index = () => {
           <LemaServices />
           <LemaProcess />
           <LemaValues />
+          <LemaBeforeAfter />
           <LemaFaq />
         </main>
         <LemaFooter />

@@ -29,9 +29,15 @@ const COMPANY = [
 ];
 
 const SOCIAL = [
-  { label: 'Facebook', href: 'https://www.facebook.com/share/1BzC7fVZH5/?mibextid=wwXIfr' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/elad-automation' },
-  { label: 'Instagram', href: 'https://www.instagram.com/elad.archive?igsh=czhjYWgzZDJpdXgx&utm_source=qr' },
+  { label: 'Facebook', icon: <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z" />, href: 'https://www.facebook.com/share/1BzC7fVZH5/?mibextid=wwXIfr' },
+  { label: 'LinkedIn', icon: <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z" />, href: 'https://www.linkedin.com/company/elad-automation' },
+  { label: 'Instagram', icon: (
+    <g fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r=".6" />
+    </g>
+  ), href: 'https://www.instagram.com/elad.archive?igsh=czhjYWgzZDJpdXgx&utm_source=qr' },
 ];
 
 const LemaFooter = () => {
@@ -70,7 +76,7 @@ const LemaFooter = () => {
       <section className="lm-dial lm-wrap">
         <p className="lm-lead">יש לכם רעיון<br />או כאב ראש בעסק?</p>
         <div className="lm-disc">
-          <span className="lm-disc-spin" aria-hidden="true" />
+          <span className="lm-disc-shine" aria-hidden="true" />
           <button type="button" onClick={openPopup} style={{ position: 'relative' }}>דברו איתנו</button>
         </div>
         <p className="lm-lead">שיחת אפיון קצרה,<br />בחינם.</p>
@@ -94,7 +100,13 @@ const LemaFooter = () => {
               <li><a href="https://maps.app.goo.gl/tLz26QNqvV2kMKsG8" target="_blank" rel="noopener noreferrer">חיים לסקוב 22, נתניה</a></li>
               <li><a href="tel:0547108219" dir="ltr">054-710-8219</a></li>
               <li><a href="mailto:eladauto66@gmail.com">eladauto66@gmail.com</a></li>
-              {SOCIAL.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+              <li style={{ display: 'flex', gap: 10, marginTop: 10 }}>
+                {SOCIAL.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="lm-social">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{s.icon}</svg>
+                  </a>
+                ))}
+              </li>
             </ul>
             <div>
               <strong>ניוזלטר</strong>

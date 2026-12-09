@@ -44,22 +44,21 @@ const LemaReel = () => {
     const render = (progress: number) => {
       const vh = stage.clientHeight;
       const cardH = cards[0].offsetHeight;
-      const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, (progress - 0.02) / 0.16));
-      const raw = clamp(0, 1, (progress - 0.16) / 0.8) * last;
-      // Ease each step so every card rests upright for a moment.
-      const step = Math.floor(raw);
-      const focus = step + gsap.parseEase('power2.inOut')(raw - step);
+      const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, progress / 0.18));
+      // Linear, so cards glide continuously instead of stopping and jumping.
+      const focus = clamp(0, 1, (progress - 0.16) / 0.8) * last;
 
       cards.forEach((card, i) => {
         const d = i - focus;
         const turn = clamp(-1, 1, d);
         const stackY = (i / last - 0.5) * vh * 0.68 + cardH * 0.32;
-        const focusY = turn * cardH * 0.56 + d * vh * 0.028;
+        // Cards still to come sit fully below the upright one, so layering never has to swap.
+        const focusY = turn * cardH * (d > 0 ? 0.74 : 0.56) + d * vh * 0.028;
         gsap.set(card, {
           y: gsap.utils.interpolate(stackY, focusY, blend),
           scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend),
           rotationX: gsap.utils.interpolate(-14, -turn * 60, blend),
-          zIndex: blend < 0.5 ? i : 100 - Math.round(Math.abs(d) * 10),
+          zIndex: i,
         });
       });
 
@@ -67,15 +66,19 @@ const LemaReel = () => {
       setActive(Math.round(focus));
     };
 
-    const trigger = ScrollTrigger.create({
-      trigger: trackRef.current,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => render(self.progress),
-      onRefresh: (self) => render(self.progress),
+    // The tween trails the scroll position slightly, which smooths out wheel steps.
+    const state = { progress: 0 };
+    const tween = gsap.to(state, {
+      progress: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => render(state.progress) },
+      onUpdate: () => render(state.progress),
     });
-    render(trigger.progress);
-    return () => trigger.kill();
+    render(state.progress);
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
   }, []);
 
   return (

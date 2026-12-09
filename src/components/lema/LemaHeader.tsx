@@ -11,17 +11,9 @@ const LINKS = [
   { label: 'כניסת לקוחות', href: '/login' },
 ];
 
-const time = () => new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-
 const LemaHeader = () => {
   const { openPopup } = useContactPopup();
-  const [clock, setClock] = useState(time);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const id = setInterval(() => setClock(time()), 15000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -34,7 +26,6 @@ const LemaHeader = () => {
         <Link to="/" className="lm-chip">
           <img src="/logo-hey.png" alt="HEY Digital" style={{ height: 24, width: 'auto' }} />
         </Link>
-        <span className="lm-chip lm-clock">{clock} · נתניה</span>
         <nav aria-label="ניווט ראשי">
           {LINKS.map((link) => (
             <Link key={link.href} to={link.href} className="lm-chip">{link.label}</Link>

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 interface ChatChoiceModalProps {
@@ -8,15 +8,15 @@ interface ChatChoiceModalProps {
   onChooseWhatsApp: () => void;
 }
 
-// A small floating bubble beside the chat button: no backdrop, the page stays usable.
+// A round floating bubble beside the chat button: no backdrop, the page stays usable.
 const ChatChoiceModal = ({ isOpen, onClose, onChooseBot, onChooseWhatsApp }: ChatChoiceModalProps) => {
   const reduceMotion = useReducedMotion();
 
   if (!isOpen) return null;
 
   const options = [
-    { label: 'לדבר עם נציג', note: 'תשובה מהירה ואישית', icon: '/whatsapp-icon.png', onClick: onChooseWhatsApp },
-    { label: 'לדבר עם הבוט שלנו', note: 'שאלות ותשובות מיידיות', icon: '/bot-icon.png', onClick: onChooseBot },
+    { label: 'נציג', note: 'תשובה מהירה ואישית', icon: null, onClick: onChooseWhatsApp },
+    { label: 'הבוט שלנו', note: 'שאלות ותשובות מיידיות', icon: '/bot-icon.png', onClick: onChooseBot },
   ];
 
   return (
@@ -24,34 +24,41 @@ const ChatChoiceModal = ({ isOpen, onClose, onChooseBot, onChooseWhatsApp }: Cha
       dir="rtl"
       role="complementary"
       aria-label="איך תרצה להתקדם?"
-      className="fixed bottom-24 right-6 z-[9998] w-[260px] max-w-[calc(100vw-48px)]"
-      initial={{ opacity: 0, x: 40 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed bottom-24 right-5 z-[9998]"
+      initial={{ opacity: 0, scale: 0.4 }}
+      animate={{ opacity: 1, scale: 1 }}
+      style={{ transformOrigin: 'bottom right' }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
-        className="rounded-2xl border border-border bg-background p-3 shadow-xl"
-        animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative flex h-[210px] w-[210px] flex-col items-center justify-center gap-3 rounded-full text-center"
+        style={{
+          background: 'radial-gradient(circle at 30% 24%, #ffffff 0 7%, rgba(255,255,255,.96) 16%, rgba(214,246,241,.95) 62%, rgba(120,224,212,.95) 100%)',
+          boxShadow: 'inset -10px -12px 28px rgba(24,198,181,.35), 0 16px 34px rgba(3,40,36,.22)',
+          border: '1px solid rgba(24,198,181,.45)',
+        }}
+        animate={reduceMotion ? undefined : { y: [0, -12, 0], x: [0, -4, 0] }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <p className="text-sm font-semibold text-foreground">איך תרצה להתקדם?</p>
-          <button onClick={onClose} className="p-1 rounded-full hover:bg-muted transition-colors" aria-label="סגור">
-            <X className="w-4 h-4 text-muted-foreground" />
-          </button>
-        </div>
-        <div className="space-y-2">
+        <button
+          onClick={onClose}
+          className="absolute -top-1 right-3 grid h-7 w-7 place-items-center rounded-full border border-border bg-background shadow"
+          aria-label="סגור"
+        >
+          <X className="w-4 h-4 text-muted-foreground" />
+        </button>
+        <p className="m-0 max-w-[150px] text-base font-semibold leading-tight" style={{ color: '#032824' }}>איך תרצה להתקדם?</p>
+        <div className="flex gap-4">
           {options.map((option) => (
-            <button
-              key={option.label}
-              onClick={option.onClick}
-              className="w-full flex items-center gap-3 p-2 rounded-xl border border-border bg-card hover:bg-muted/50 transition-colors text-right"
-            >
-              <img src={option.icon} alt="" className="w-9 h-9 flex-shrink-0 rounded-lg object-cover" />
-              <span>
-                <span className="block text-sm font-medium text-foreground">{option.label}</span>
-                <span className="block text-xs text-muted-foreground">{option.note}</span>
-              </span>
+            <button key={option.label} onClick={option.onClick} title={option.note} className="flex w-[70px] flex-col items-center gap-1 transition-transform hover:scale-110 active:scale-95">
+              {option.icon ? (
+                <img src={option.icon} alt="" className="h-12 w-12 rounded-full object-cover shadow-md" />
+              ) : (
+                <span className="grid h-12 w-12 place-items-center rounded-full shadow-md" style={{ background: '#25d366', color: '#ffffff' }}>
+                  <MessageCircle className="h-6 w-6" />
+                </span>
+              )}
+              <span className="text-xs font-medium" style={{ color: '#032824' }}>{option.label}</span>
             </button>
           ))}
         </div>
