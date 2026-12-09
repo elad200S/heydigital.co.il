@@ -1,19 +1,13 @@
 import { lazy, Suspense } from 'react';
 import { SEOHead, OrganizationSchema } from '@/lib/seo';
-import ParticleField from '@/components/ParticleField';
-import ScrollOrb from '@/components/ScrollOrb';
 import HeroSection from '@/components/sections/HeroSection';
-import ProblemSection from '@/components/sections/ProblemSection';
+import { WEBSITE_CASES, CRM_CASES, SOCIAL_CASES } from '@/data/caseStudies';
 
-const ProcessSection = lazy(() => import('@/components/sections/ProcessSection'));
-const AutomationShowcaseSection = lazy(() => import('@/components/sections/AutomationShowcaseSection'));
-const ToolsSection = lazy(() => import('@/components/sections/ToolsSection'));
-const SolutionsOverviewSection = lazy(() => import('@/components/sections/SolutionsOverviewSection'));
-const CaseStudiesSection = lazy(() => import('@/components/sections/CaseStudiesSection'));
-const AboutSection = lazy(() => import('@/components/sections/AboutSection'));
-const FAQSection = lazy(() => import('@/components/sections/FAQSection'));
-const ContactSection = lazy(() => import('@/components/sections/ContactSection'));
-const ClockCtaSection = lazy(() => import('@/components/sections/ClockCtaSection'));
+const LogoWallSection = lazy(() => import('@/components/sections/LogoWallSection'));
+const CaseStudyReel = lazy(() => import('@/components/sections/CaseStudyReel'));
+const ServicesCarouselSection = lazy(() => import('@/components/sections/ServicesCarouselSection'));
+const TestimonialsCarouselSection = lazy(() => import('@/components/sections/TestimonialsCarouselSection'));
+const OrangeCtaSection = lazy(() => import('@/components/sections/OrangeCtaSection'));
 const Footer = lazy(() => import('@/components/sections/Footer'));
 
 const Index = () => {
@@ -26,44 +20,44 @@ const Index = () => {
       />
       <OrganizationSchema />
 
-      <ParticleField />
-      <ScrollOrb />
       <main className="relative z-10 bg-transparent min-h-screen">
 
-        {/* Hero — has its own entrance animation */}
+        {/* Hero — has its own one-time entrance animation, no scroll-linked motion */}
         <HeroSection />
 
-        {/* Every section below renders its own <Section> wrapper, which already
-            owns a scroll-scrubbed GSAP entrance + exit (see Section.tsx). This
-            used to also be wrapped in <CinematicReveal>, a second, independent
-            Framer Motion viewport-triggered fade/slide/blur on the same content.
-            Two animation engines racing each other — one continuously tied to
-            scroll position, the other a one-shot tween fired at 8% into view —
-            is what made consecutive sections feel like separate, disconnected
-            blocks instead of one continuous scroll. Removed; Section.tsx's own
-            animation is the only one now, so entrance/exit stays perfectly
-            scroll-synced across every section. */}
-        <ProblemSection />
-
-        {/* Reordered so the narrative doesn't repeat "watch an automation run" three
-            times in a row (DemoVideo, AutomationShowcase and the now-removed
-            AutomationAnimation all showed the same beat back-to-back). Arc is now:
-            pain (Problem) -> proof it works on your own site (DemoVideo) -> how we
-            build it for you (Process) -> breadth of real examples (AutomationShowcase)
-            -> compatibility (Tools) -> explore the three offerings (SolutionsOverview).
-            AutomationAnimation's "form -> webhook -> Make -> sub-actions" diagram was
-            the most redundant of the three (same message, generic/abstract, and least
-            distinctive visually) and was cut rather than merged. */}
         <Suspense fallback={null}>
-          <ProcessSection />
-          <AutomationShowcaseSection />
-          <ToolsSection />
-          <SolutionsOverviewSection />
-          <CaseStudiesSection />
-          <AboutSection />
-          <FAQSection />
-          <ContactSection />
-          <ClockCtaSection />
+          <LogoWallSection />
+          <CaseStudyReel
+            id="case-studies-websites"
+            badge="01"
+            tag="· אתרים ·"
+            heading="אתרים שעובדים בשבילכם"
+            description="כל אתר בנוי למטרה אחת — להפוך מבקר באתר ללקוח, בלי מאמץ מצדכם."
+            projects={WEBSITE_CASES}
+            tint="default"
+          />
+          <CaseStudyReel
+            id="case-studies-crm"
+            badge="02"
+            tag="· CRM וסדר בעסק ·"
+            heading="סדר בעסק, לא בראש שלכם"
+            description="כל פנייה נכנסת למקום אחד, מסווגת ומשובצת אוטומטית — בלי אקסלים ובלי לידים שנעלמים."
+            projects={CRM_CASES}
+            tint="primary"
+            reverse
+          />
+          <CaseStudyReel
+            id="case-studies-social"
+            badge="03"
+            tag="· סושיאל וסרטוני AI ·"
+            heading="תוכן שיוצא לבד, כל שבוע"
+            description="סרטונים ותמונות שנוצרים ב-AI ועולים לפי לוח קבוע — בלי צלם, בלי עריכה, בלי לשבת ולהעלות כל יום."
+            projects={SOCIAL_CASES}
+            tint="accent"
+          />
+          <ServicesCarouselSection />
+          <TestimonialsCarouselSection />
+          <OrangeCtaSection />
           <Footer />
         </Suspense>
 

@@ -4,7 +4,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
-import { motion } from 'framer-motion';
 
 interface NavChild {
   label: string;
@@ -238,7 +237,7 @@ const MobileMenuPortal = ({
                 onClose();
                 onOpenPopup();
               }}
-              className="mt-2 rounded-full bg-primary px-4 py-4 text-base font-medium text-primary-foreground transition-transform active:scale-[0.97]"
+              className="mt-2 rounded-xl bg-primary px-4 py-4 text-base font-medium text-primary-foreground transition-transform active:scale-[0.97]"
             >
               שיחת אסטרטגיה →
             </button>
@@ -317,27 +316,22 @@ const Navbar = () => {
         ref={navRef}
         style={{ transform: 'none' }}
         className={cn(
-          // Fixed + backdrop-blur behind it means the blur re-samples whatever's
-          // scrolling underneath on every frame — this runs on every page, so a
-          // heavy blur here is a sitewide scroll cost, not a one-section one.
-          // Lighter blur (and a more opaque background to compensate) on mobile;
-          // the heavier blur is desktop-only. `transition-all` is also replaced
-          // with only the properties that actually change, so the browser isn't
-          // watching every property for a transition on each scroll-triggered update.
-          'fixed top-3 right-4 left-4 rounded-2xl border transition-[background-color,border-color,box-shadow,transform,opacity] duration-500',
+          // Flush full-width bar (not a floating pill): shortscut-style — sits flat
+          // against the top edge, background fades in once the page scrolls past it.
+          'fixed top-0 right-0 left-0 border-b transition-[background-color,border-color,transform,opacity] duration-500',
           scrolled
-            ? 'bg-background/90 backdrop-blur-md sm:bg-background/75 sm:backdrop-blur-2xl border-white/[0.08] shadow-[0_8px_40px_-8px_hsl(var(--primary)/0.22),0_1px_0_0_rgba(255,255,255,0.05)_inset]'
-            : 'bg-transparent border-transparent',
-          hidden && !mobileOpen ? '-translate-y-[calc(100%+1rem)] opacity-0' : 'translate-y-0 opacity-100',
+            ? 'bg-background/95 backdrop-blur-md border-border'
+            : 'bg-background/0 border-transparent',
+          hidden && !mobileOpen ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100',
           mobileOpen ? 'z-[10040]' : 'z-50'
         )}
       >
-        <div className="container flex h-12 lg:h-16 items-center justify-between px-6">
+        <div className="container flex h-16 lg:h-[72px] items-center justify-between px-6">
           <Link to="/" className="flex items-center">
-            <img src="/logo-hey.png" alt="HEY Digital" className="h-10 w-auto block" fetchpriority="high" />
+            <img src="/logo-hey.png" alt="HEY Digital" className="h-9 w-auto block" fetchpriority="high" />
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             {navItems.map((item) =>
               item.children ? (
                 <DesktopDropdownItem key={item.href} item={item} pathname={location.pathname} />
@@ -346,8 +340,8 @@ const Navbar = () => {
                   key={item.href}
                   to={item.href}
                   className={cn(
-                    'relative text-sm transition-colors duration-200 after:absolute after:bottom-0 after:right-0 after:h-px after:w-0 after:bg-primary after:transition-[width] after:duration-200 hover:after:w-full',
-                    location.pathname === item.href ? 'font-medium text-primary after:w-full' : 'text-muted-foreground hover:text-foreground'
+                    'relative text-sm font-medium transition-colors duration-200 after:absolute after:bottom-0 after:right-0 after:h-px after:w-0 after:bg-foreground after:transition-[width] after:duration-200 hover:after:w-full',
+                    location.pathname === item.href ? 'text-foreground after:w-full' : 'text-foreground-muted hover:text-foreground'
                   )}
                 >
                   {item.label}
@@ -357,35 +351,20 @@ const Navbar = () => {
 
             <Link
               to="/login"
-              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="flex items-center gap-1.5 text-sm text-foreground-muted hover:text-foreground transition-colors"
             >
               <User className="h-4 w-4" />
               כניסת לקוחות
             </Link>
 
-            <motion.div
-              className="relative mr-2"
-              whileHover="hover"
-              initial="rest"
-              animate="rest"
+            <button
+              type="button"
+              onClick={openPopup}
+              className="flex items-center gap-2 rounded-xl border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5 active:scale-[0.97]"
             >
-              <motion.div
-                className="absolute inset-0 rounded-full bg-primary blur-[18px]"
-                variants={{ rest: { opacity: 0 }, hover: { opacity: 0.4 } }}
-                transition={{ duration: 0.25 }}
-              />
-              <motion.button
-                type="button"
-                onClick={openPopup}
-                className="relative flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground shadow-md shadow-primary/25"
-                variants={{ rest: { y: 0, scale: 1 }, hover: { y: -2, scale: 1.03 } }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-              >
-                שיחת אסטרטגיה
-                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-primary-foreground/80" />
-              </motion.button>
-            </motion.div>
+              שיחת אסטרטגיה
+              <span className="h-2 w-2 flex-shrink-0 rounded-full bg-accent" />
+            </button>
           </div>
 
           <button

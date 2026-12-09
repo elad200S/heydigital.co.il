@@ -41,12 +41,13 @@
 
     /* Primary - Base turquoise, darkened from the brand book's #18C6B5 (174 78% 43%) to
        174 78% 25% so it clears WCAG AA (4.5:1) as text/icon color on the light background —
-       the original value measured only ~2:1. Same hue/saturation, just darker. Glow/tint
-       tokens below keep the original brighter value since they're decorative, not text. */
-    --primary: 174 78% 25%;
+       the original value measured only ~2:1. Same hue, saturation softened for a calmer feel
+       (2026-12-07). Glow/tint tokens below keep the original brighter value since they're
+       decorative, not text. */
+    --primary: 174 55% 24%;
     --primary-foreground: 43 28% 95%;
-    --primary-glow: 174 78% 43% / 0.15;
-    --primary-light: 174 40% 92%;
+    --primary-glow: 174 55% 40% / 0.15;
+    --primary-light: 174 28% 92%;
 
     /* Secondary - Dark forest green (#032824), used as a secondary dark surface */
     --secondary: 174 86% 8%;
@@ -54,10 +55,12 @@
     --secondary-light: 174 30% 90%;
 
     /* Accent - Orange, darkened from the brand book's #FF861F (28 100% 56%) to 28 100% 34%
-       for the same reason — the original measured ~2.2:1 as text/icon color on light bg. */
-    --accent: 28 100% 34%;
+       for the same reason — the original measured ~2.2:1 as text/icon color on light bg.
+       Saturation softened from 100% to a muted terracotta (2026-12-07) — full saturation
+       read as glaring against the warm off-white background. */
+    --accent: 24 68% 36%;
     --accent-foreground: 43 28% 95%;
-    --accent-light: 28 60% 93%;
+    --accent-light: 24 40% 92%;
 
     /* Emphasis - Vivid teal (#00DED9), for emphasized words on dark-green backgrounds only */
     --emphasis-teal: 179 100% 44%;
@@ -141,7 +144,6 @@
     overflow-x: clip;
     overflow-wrap: break-word;
     word-break: break-word;
-    background-image: radial-gradient(ellipse 100% 55% at 50% -5%, hsl(var(--primary) / 0.07), transparent);
   }
 
   img, video, iframe {
@@ -264,7 +266,7 @@
 
   /* CTA solid button with glow */
   .cta-gradient {
-    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-medium text-lg;
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-lg;
     @apply hover:-translate-y-0.5 active:scale-[0.97];
     transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease-out, box-shadow 200ms ease-out;
     background: hsl(var(--primary));
@@ -273,13 +275,12 @@
   }
 
   .cta-gradient:hover {
-    background: hsl(var(--primary));
-    box-shadow: 0 0 32px hsl(var(--primary) / 0.35), 0 6px 20px hsl(var(--primary) / 0.2);
+    background: hsl(var(--primary) / 0.9);
   }
 
   /* Outline button */
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-4 font-medium rounded-full;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-4 font-medium rounded-xl;
     @apply border border-border;
     @apply hover:border-primary/30 hover:bg-muted/50 hover:-translate-y-0.5 active:scale-[0.97];
     transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -409,6 +410,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   .float-glow-card { animation: none; transform: rotate(var(--rot, 0deg)); }
+}
+
+/* Logo wall marquee (LogoWallSection.tsx) */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.333%); }
+}
+
+.animate-logo-marquee {
+  animation: logo-marquee 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee { animation: none; }
 }
 
 /* AI Energy Core animations */

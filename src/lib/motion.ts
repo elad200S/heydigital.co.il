@@ -1,29 +1,11 @@
-// Shared motion tokens — all animation values come from here
-
-export const duration = {
-  instant:  0.15,
-  fast:     0.35,
-  base:     0.65,
-  slow:     1.0,
-  reveal:   1.2,
-  entrance: 1.8,
-} as const;
-
-export const ease = {
-  out:      'power2.out',
-  outStrong:'power3.out',
-  inOut:    'power2.inOut',
-  spring:   'back.out(1.3)',
-  smooth:   [0.16, 1, 0.3, 1] as [number,number,number,number],
-} as const;
-
-export const stagger = {
-  tight:  0.04,
-  base:   0.08,
-  loose:  0.15,
-} as const;
-
-export const scrub = {
-  default: 1.2,
-  tight:   0.6,
+// Shared entrance family for every section below the hero — same duration,
+// ease, rise and trigger point everywhere, so the page reads as one rhythm
+// instead of each section inventing its own timing (was: 65%/70%/75%/85%
+// thresholds and 0.5-0.8s durations scattered across sections, plus the
+// Footer on an entirely different scrub-reversible mechanic).
+export const REVEAL = {
+  start: 'top 78%',
+  duration: 0.6,
+  ease: 'power3.out',
+  y: 24,
 } as const;

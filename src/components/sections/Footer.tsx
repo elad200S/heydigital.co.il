@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ArrowLeft } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useSectionReveal } from '@/hooks/useSectionReveal';
 
 const NEWSLETTER_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzKNGnoiCqfq7qBFTS1QvNbbSxROFKEjFtfX-aZ-qaudOa34Ov0PUwgw5asEa1yUWUoyg/exec';
 
@@ -70,14 +70,24 @@ const socialLinks = [
   },
 ];
 
+function formatClock(date: Date): string {
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mo = String(date.getMonth() + 1).padStart(2, '0');
+  return `${hh}:${mm} · ${dd}/${mo}/${date.getFullYear()}`;
+}
+
 const Footer = () => {
   const { openPopup } = useContactPopup();
-  const { ref, style } = useScrollReveal(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  useSectionReveal(sectionRef);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showAnim, setShowAnim] = useState(false);
+  const [clock, setClock] = useState(() => formatClock(new Date()));
 
   useEffect(() => {
     if (submitted) {
@@ -85,6 +95,11 @@ const Footer = () => {
       return () => clearTimeout(t);
     }
   }, [submitted]);
+
+  useEffect(() => {
+    const id = setInterval(() => setClock(formatClock(new Date())), 1000 * 30);
+    return () => clearInterval(id);
+  }, []);
 
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +120,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-background/10" style={{ background: 'hsl(var(--background-secondary))' }}>
+    <footer ref={sectionRef} className="relative overflow-hidden border-t border-background/10" style={{ background: 'hsl(var(--background-secondary))' }}>
       {/* Ambient hue-cycle — the LE:MA "footer shifts color" signature,
           kept subtle (low opacity, overlay blend) so body text contrast
           against the dark footer background is never affected. */}
@@ -130,8 +145,8 @@ const Footer = () => {
         style={{ background: 'linear-gradient(to bottom, hsl(var(--background)), transparent)' }}
       />
 
-      <div ref={ref} style={style} className="container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-8">
+      <div className="container py-12">
+        <div data-reveal data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="inline-flex items-center rounded-xl bg-background px-3 py-2">
@@ -257,7 +272,7 @@ const Footer = () => {
           </p>
           <button
             onClick={openPopup}
-            className="px-5 py-2.5 text-sm font-medium rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+            className="px-5 py-2.5 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
           >
             שיחת אסטרטגיה →
           </button>
@@ -271,6 +286,8 @@ const Footer = () => {
           <div className="flex items-center gap-4 text-sm text-background/65">
             <Link to="/privacy" className="hover:text-primary transition-colors">מדיניות פרטיות</Link>
             <Link to="/cookies" className="hover:text-primary transition-colors">מדיניות Cookies</Link>
+            <span className="hidden sm:inline text-background/45">תמונות לדוגמה: Wikimedia Commons / Flickr (CC)</span>
+            <span dir="ltr" className="hidden sm:inline text-background/45">{clock} · נתניה</span>
           </div>
         </div>
       </div>
