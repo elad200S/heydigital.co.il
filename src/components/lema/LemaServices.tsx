@@ -15,22 +15,37 @@ const SERVICES = [
   { title: 'סרטוני AI וסושיאל', text: 'תוכן שנוצר ועולה לפי לוח קבוע, בלי צלם.', href: '/solutions/ai-video-social', fill: 'linear-gradient(200deg,#ff5c3a,#7a2bff 55%,#06131f)', radius: '30%' },
 ];
 
+/** Seconds between neighbouring cards in a row. */
+const STAGGER = 1.5;
+
 const LemaServices = () => {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.lm-service').forEach((card, i) => {
-        // Columns arrive at different speeds, so the grid settles as you scroll.
-        gsap.fromTo(card, { y: 60 + (i % 4) * 45 }, {
-          y: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: card.parentElement, start: 'top bottom', end: 'center center', scrub: 0.4 },
-        });
+    const mm = gsap.matchMedia(ref);
+    // Cards unroll from the top, one after another; each row waits for its own scroll position.
+    const reveal = (cells: HTMLElement[], gap: number) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: cells[0], start: 'top 75%', once: true } });
+      cells.forEach((cell, i) => {
+        const at = i * gap;
+        tl.fromTo(cell, { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.9, ease: 'power3.out' }, at)
+          .fromTo(cell.children, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.2, ease: 'power1.out' }, at + 0.25);
       });
-    }, ref);
-    return () => ctx.revert();
+    };
+
+    mm.add('(min-width: 901px)', () => {
+      const [intro, ...cards] = gsap.utils.toArray<HTMLElement>('.lm-grid > *');
+      // The intro note comes in together with the first card of row one.
+      reveal([intro], 0);
+      reveal(cards.slice(0, 3), STAGGER);
+      reveal(cards.slice(3), STAGGER);
+    });
+    // On phones the grid wraps, so every card reveals as it reaches the screen.
+    mm.add('(max-width: 900px)', () => {
+      gsap.utils.toArray<HTMLElement>('.lm-grid > *').forEach((cell) => reveal([cell], 0));
+    });
+    return () => mm.revert();
   }, []);
 
   return (
