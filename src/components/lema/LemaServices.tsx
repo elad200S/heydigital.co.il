@@ -16,7 +16,7 @@ const SERVICES = [
 ];
 
 /** Seconds between neighbouring cards in a row. */
-const STAGGER = 1.5;
+const STAGGER = 0.5;
 
 const LemaServices = () => {
   const ref = useRef<HTMLElement>(null);
