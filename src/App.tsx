@@ -181,7 +181,8 @@ const ADMIN_ROUTES = ['/login', '/portal', '/dashboard', '/auth'];
 
 const NavbarWrapper = () => {
   const { pathname } = useLocation();
-  if (ADMIN_ROUTES.some(r => pathname.startsWith(r))) return null;
+  // The home page renders its own header (components/lema/LemaHeader).
+  if (pathname === '/' || ADMIN_ROUTES.some(r => pathname.startsWith(r))) return null;
   return <Navbar />;
 };
 
