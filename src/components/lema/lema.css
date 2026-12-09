@@ -64,6 +64,11 @@
 .lm-statement p { font-size: clamp(1.5rem, 3vw, 2.8rem); line-height: 1.2; max-width: 20em; }
 .lm-burst { position: absolute; left: 50%; top: 50%; font-size: clamp(.75rem, 1.2vw, 1rem); padding: 3px 10px; white-space: nowrap; }
 
+/* Pictures drifting around the value statements */
+.lm-float { position: absolute; width: clamp(96px, 15vw, 230px); aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 18px 40px rgba(3,40,36,.18); animation: lm-float 5s ease-in-out infinite alternate; }
+.lm-statement > :not(.lm-float) { position: relative; z-index: 1; }
+@keyframes lm-float { to { translate: 0 -18px; } }
+
 /* FAQ */
 .lm-lilac { background: var(--lm-lilac); padding: 16px; min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: var(--lm-ink); }
 .lm-q { border-top: 1px solid rgba(20,20,20,.14); }
@@ -113,7 +118,7 @@
   .lm-corner { display: none; }
   .lm-values-stage { height: auto; }
   .lm-statement { position: relative; padding-block: 60px; }
-  .lm-burst { display: none; }
+  .lm-burst, .lm-float { display: none; }
 }
 
 /* The toast <section> picks up the global section padding and would push the hero down. */
