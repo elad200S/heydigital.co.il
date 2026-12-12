@@ -10,6 +10,14 @@ const FAQS = [
   { question: 'מה העלות?', answer: 'כל פרויקט שונה, לכן מתחילים משיחת אפיון קצרה (בחינם) כדי להבין מה הכי נכון עבורך ולתת הצעה מדויקת.' },
 ];
 
+// The screen itself, cropped from each 1000px mockup: [x, y, width] in %.
+const CROPS: [number, number, number][] = [
+  [4, 33.8, 64], [4, 33.8, 64], [4, 33.8, 64], // sites
+  [8, 38, 40], // bot
+  [3, 18, 58], // CRM
+  [17, 9, 66], // Make
+];
+
 const LemaFaq = () => {
   const [open, setOpen] = useState(0);
 
@@ -35,10 +43,20 @@ const LemaFaq = () => {
         </div>
         <a href="#work" className="lm-lilac">
           <p style={{ fontSize: '1.05rem', lineHeight: 1.4 }}>רוצים לראות שוב את הדוגמאות?<br />שווה מבט שני. ↰</p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-            {WORK.filter((c) => c.url).map((c) => (
-              <img key={c.name} src={c.image as string} alt={c.name} loading="lazy" style={{ aspectRatio: '3 / 4', objectFit: 'cover', width: '100%' }} />
-            ))}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            {WORK.map((c, i) => {
+              const [x, y, w] = CROPS[i];
+              return (
+                <figure key={c.name} className="lm-shot" style={{ aspectRatio: '1.9' }}>
+                  <img
+                    src={c.image as string}
+                    alt={c.name}
+                    loading="lazy"
+                    style={{ width: `${10000 / w}%`, left: `${(-x * 100) / w}%`, top: `${(-y * 100) / (w / 1.9)}%` }}
+                  />
+                </figure>
+              );
+            })}
           </div>
         </a>
       </div>
