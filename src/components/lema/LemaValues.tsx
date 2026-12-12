@@ -17,32 +17,32 @@ const STATEMENTS = [
 type Float = { src: string; w: number; ratio: number; crop: [number, number, number]; rot: number; at: React.CSSProperties };
 const [PRACHEI, PARQUETOP, ANTON, BOT, CRM, AUTOMATION] = WORK.map((w) => w.image as string);
 
-const SITE = { ratio: 2.1, crop: [4, 33.8, 64] as [number, number, number] };
-const LEADS = { src: CRM, ratio: 2.4, crop: [25, 40, 70] as [number, number, number] };
-const DASH = { src: CRM, ratio: 1.9, crop: [3, 11, 70] as [number, number, number] };
-const MAKE = { src: AUTOMATION, ratio: 1.7, crop: [17, 9, 66] as [number, number, number] };
+const SITE = { ratio: 1.9, crop: [4, 33.8, 64] as [number, number, number] };
+const LEADS = { src: CRM, ratio: 1.6, crop: [55, 46, 40] as [number, number, number] };
+const DASH = { src: CRM, ratio: 1.9, crop: [3, 18, 58] as [number, number, number] };
+const MAKE = { src: AUTOMATION, ratio: 1.35, crop: [17, 9, 66] as [number, number, number] };
 const CHAT = { src: BOT, ratio: 0.86, crop: [9.5, 33.5, 34] as [number, number, number] };
 
 const FLOATS: Float[][] = [
   // systems that bring customers and work for you
   [
-    { ...LEADS, w: 20.3, rot: -3, at: { left: '5%', top: '13%' } },
-    { ...CHAT, w: 11.6, rot: 4, at: { right: '9%', top: '15%' } },
-    { ...MAKE, w: 17.4, rot: 3, at: { left: '20%', bottom: '8%' } },
-    { ...DASH, w: 17.4, rot: -2, at: { right: '18%', bottom: '11%' } },
+    { ...LEADS, w: 21, rot: -3, at: { left: '3%', top: '8%' } },
+    { ...CHAT, w: 12, rot: 4, at: { right: '5%', top: '9%' } },
+    { ...MAKE, w: 18, rot: 3, at: { left: '5%', bottom: '5%' } },
+    { ...DASH, w: 22, rot: -2, at: { right: '3%', bottom: '5%' } },
   ],
   // understand the business first: the sites we built
   [
-    { src: ANTON, ...SITE, w: 20.3, rot: 3, at: { right: '5%', top: '14%' } },
-    { src: PRACHEI, ...SITE, w: 18.85, rot: -4, at: { left: '8%', top: '22%' } },
-    { src: PARQUETOP, ...SITE, w: 17.4, rot: 2, at: { right: '21%', bottom: '9%' } },
-    { ...CHAT, w: 10.875, rot: -5, at: { left: '17%', bottom: '10%' } },
+    { src: ANTON, ...SITE, w: 22, rot: 3, at: { right: '3%', top: '8%' } },
+    { src: PRACHEI, ...SITE, w: 21, rot: -4, at: { left: '3%', top: '9%' } },
+    { src: PARQUETOP, ...SITE, w: 22, rot: 2, at: { right: '5%', bottom: '5%' } },
+    { ...CHAT, w: 12, rot: -5, at: { left: '8%', bottom: '6%' } },
   ],
   // measured and improved after launch
   [
-    { ...DASH, w: 20.3, rot: -3, at: { left: '5%', bottom: '15%' } },
-    { ...LEADS, w: 18.85, rot: 3, at: { right: '6%', bottom: '19%' } },
-    { ...MAKE, w: 15.95, rot: -2, at: { left: '40%', bottom: '4%' } },
+    { ...DASH, w: 23, rot: -3, at: { left: '3%', bottom: '5%' } },
+    { ...LEADS, w: 21, rot: 3, at: { right: '3%', bottom: '6%' } },
+    { ...MAKE, w: 17, rot: -2, at: { left: '41%', bottom: '3%' } },
   ],
 ];
 
