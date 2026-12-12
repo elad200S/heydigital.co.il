@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WORK_IMAGES } from '@/data/lemaWork';
+import { WORK } from '@/data/lemaWork';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,24 +11,28 @@ const STATEMENTS = [
   { tag: 'ותמיד', color: 'var(--lm-pink)', ink: '#141414', text: 'מה שבנינו ממשיך להימדד ולהשתפר גם אחרי שעלה לאוויר.' },
 ];
 
-// Pictures that drift around each statement. The last screen keeps them low, under the tag arc.
-const FLOATS: { src: string; at: React.CSSProperties }[][] = [
+// Pictures that drift around each statement. Each one is a tight crop of a mockup (cx, cy, cw in % of the 1000px source),
+// with its own size, shape and tilt. The last screen keeps them low, under the tag arc.
+type Float = { src: string; w: number; ratio: number; crop: [number, number, number]; rot: number; at: React.CSSProperties };
+const [PRACHEI, PARQUETOP, ANTON, BOT, CRM, AUTOMATION] = WORK.map((w) => w.image as string);
+
+const FLOATS: Float[][] = [
   [
-    { src: WORK_IMAGES[0], at: { left: '6%', top: '14%' } },
-    { src: WORK_IMAGES[1], at: { right: '7%', top: '18%' } },
-    { src: WORK_IMAGES[2], at: { left: '20%', bottom: '8%' } },
-    { src: WORK_IMAGES[0], at: { right: '17%', bottom: '11%' } },
+    { src: ANTON, w: 17, ratio: 1.65, crop: [0, 31, 73], rot: -4, at: { left: '5%', top: '13%' } },
+    { src: BOT, w: 9.5, ratio: 0.88, crop: [8, 32, 38], rot: 5, at: { right: '9%', top: '16%' } },
+    { src: CRM, w: 14, ratio: 1.5, crop: [24, 39, 72], rot: 3, at: { left: '21%', bottom: '7%' } },
+    { src: PARQUETOP, w: 11, ratio: 1.9, crop: [4, 33, 65], rot: -3, at: { right: '19%', bottom: '12%' } },
   ],
   [
-    { src: WORK_IMAGES[1], at: { right: '5%', top: '13%' } },
-    { src: WORK_IMAGES[2], at: { left: '9%', top: '22%' } },
-    { src: WORK_IMAGES[0], at: { right: '22%', bottom: '7%' } },
-    { src: WORK_IMAGES[1], at: { left: '15%', bottom: '12%' } },
+    { src: AUTOMATION, w: 13, ratio: 1.3, crop: [17, 9, 66], rot: 4, at: { right: '5%', top: '12%' } },
+    { src: PRACHEI, w: 15, ratio: 1.5, crop: [0, 31, 73], rot: -5, at: { left: '8%', top: '21%' } },
+    { src: BOT, w: 8, ratio: 0.88, crop: [8, 32, 38], rot: -6, at: { right: '23%', bottom: '8%' } },
+    { src: ANTON, w: 10, ratio: 1.9, crop: [4, 33, 65], rot: 3, at: { left: '17%', bottom: '12%' } },
   ],
   [
-    { src: WORK_IMAGES[2], at: { left: '5%', bottom: '16%' } },
-    { src: WORK_IMAGES[0], at: { right: '6%', bottom: '19%' } },
-    { src: WORK_IMAGES[1], at: { left: '41%', bottom: '5%' } },
+    { src: CRM, w: 15, ratio: 1.5, crop: [24, 39, 72], rot: -3, at: { left: '5%', bottom: '15%' } },
+    { src: PRACHEI, w: 10.5, ratio: 1.9, crop: [4, 33, 65], rot: 4, at: { right: '6%', bottom: '19%' } },
+    { src: PARQUETOP, w: 12.5, ratio: 1.65, crop: [0, 31, 73], rot: -2, at: { left: '39%', bottom: '4%' } },
   ],
 ];
 
@@ -84,14 +88,18 @@ const LemaValues = () => {
             <span className="lm-tag" style={{ background: statement.color, color: statement.ink }}>{statement.tag}</span>
             <p>{statement.text}</p>
             {FLOATS[i].map((float, n) => (
-              <img
-                key={float.src}
-                src={float.src}
-                alt=""
-                loading="lazy"
+              <figure
+                key={n}
                 className="lm-float"
-                style={{ ...float.at, animationDelay: `${n * -1.6}s` }}
-              />
+                style={{ ...float.at, width: `clamp(84px, ${float.w}vw, ${float.w * 15}px)`, aspectRatio: String(float.ratio), rotate: `${float.rot}deg`, animationDelay: `${n * -1.6}s` }}
+              >
+                <img
+                  src={float.src}
+                  alt=""
+                  loading="lazy"
+                  style={{ width: `${10000 / float.crop[2]}%`, left: `${(-float.crop[0] * 100) / float.crop[2]}%`, top: `${(-float.crop[1] * 100) / (float.crop[2] / float.ratio)}%` }}
+                />
+              </figure>
             ))}
           </div>
         ))}
