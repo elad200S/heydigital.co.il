@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useContactPopup } from '@/contexts/ContactPopupContext';
+import RoundContact from './RoundContact';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,7 +41,6 @@ const SOCIAL = [
 ];
 
 const LemaFooter = () => {
-  const { openPopup } = useContactPopup();
   const footerRef = useRef<HTMLElement>(null);
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -75,10 +74,7 @@ const LemaFooter = () => {
     <>
       <section className="lm-dial lm-wrap">
         <p className="lm-lead">יש לכם רעיון<br />או כאב ראש בעסק?</p>
-        <button type="button" className="lm-cta-round" onClick={openPopup}>
-          <span>דברו איתנו</span>
-          <i aria-hidden="true">←</i>
-        </button>
+        <RoundContact />
         <p className="lm-lead">שיחת אפיון קצרה,<br />בחינם.</p>
       </section>
 

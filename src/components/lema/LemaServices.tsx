@@ -2,23 +2,25 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import sitePhoto from '@/assets/services/service-site.jpg';
 import seoPhoto from '@/assets/services/service-seo.jpg';
-import crmPhoto from '@/assets/services/service-crm.jpg';
-import agentPhoto from '@/assets/services/service-agent.jpg';
 import whatsappPhoto from '@/assets/services/service-whatsapp.jpg';
-import flowPhoto from '@/assets/services/service-flow.jpg';
 import videoPhoto from '@/assets/services/service-video.jpg';
+
+import { WORK } from '@/data/lemaWork';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SERVICES = [
-  { title: 'אתרים ודפי נחיתה', text: 'אתר בנוי להמיר, מהביקור הראשון ועד קביעת הפגישה.', href: '/solutions/web-development', photo: sitePhoto },
+const [PRACHEI, , , BOT, CRM, AUTOMATION] = WORK.map((w) => w.image as string);
+// Our own work where we have it: the screen cropped from the 1000px mockup, [x, y, width] in % at a 4:3 frame.
+type Shot = { src: string; crop: [number, number, number] };
+
+const SERVICES: { title: string; text: string; href: string; shot?: Shot; photo?: string }[] = [
+  { title: 'אתרים ודפי נחיתה', text: 'אתר בנוי להמיר, מהביקור הראשון ועד קביעת הפגישה.', href: '/solutions/web-development', shot: { src: PRACHEI, crop: [28, 33.8, 40] } },
   { title: 'קידום בגוגל', text: 'SEO ו-GEO, כדי שימצאו אתכם גם בגוגל וגם בתשובות של AI.', href: '/solutions/seo-marketing', photo: seoPhoto },
-  { title: 'אוטומציית CRM', text: 'כל פנייה נכנסת למקום אחד, מסווגת ומקבלת מעקב.', href: '/solutions/crm-automation', photo: crmPhoto },
-  { title: 'סוכני AI', text: 'סוכן שעונה, מסנן ומתאם גם כשאתם לא זמינים.', href: '/solutions/ai-agents', photo: agentPhoto },
+  { title: 'אוטומציית CRM', text: 'כל פנייה נכנסת למקום אחד, מסווגת ומקבלת מעקב.', href: '/solutions/crm-automation', shot: { src: CRM, crop: [3, 17, 44] } },
+  { title: 'סוכני AI', text: 'סוכן שעונה, מסנן ומתאם גם כשאתם לא זמינים.', href: '/solutions/ai-agents', shot: { src: BOT, crop: [9, 40, 34] } },
   { title: 'אוטומציית WhatsApp', text: 'מענה, תזכורות ותיאום תורים ישר בוואטסאפ.', href: '/solutions/whatsapp-automation', photo: whatsappPhoto },
-  { title: 'תהליכי עבודה', text: 'חיבור בין המערכות שלכם, בלי להעתיק נתונים ביד.', href: '/solutions/workflow-automation', photo: flowPhoto },
+  { title: 'תהליכי עבודה', text: 'חיבור בין המערכות שלכם, בלי להעתיק נתונים ביד.', href: '/solutions/workflow-automation', shot: { src: AUTOMATION, crop: [17, 9, 66] } },
   { title: 'סרטוני AI וסושיאל', text: 'תוכן שנוצר ועולה לפי לוח קבוע, בלי צלם.', href: '/solutions/ai-video-social', photo: videoPhoto },
 ];
 
@@ -76,7 +78,20 @@ const LemaServices = () => {
                 <h3>{service.title}</h3>
                 <span className="lm-small">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <img className="lm-photo" src={service.photo} alt="" loading="lazy" />
+              {service.shot ? (
+                <figure className="lm-photo lm-shot-frame">
+                  <img
+                    src={service.shot.src}
+                    alt=""
+                    loading="lazy"
+                    style={{ width: `${10000 / service.shot.crop[2]}%`, left: `${(-service.shot.crop[0] * 100) / service.shot.crop[2]}%`, top: `${(-service.shot.crop[1] * 100) / (service.shot.crop[2] / (4 / 3))}%` }}
+                  />
+                </figure>
+              ) : (
+                <figure className="lm-photo lm-duo">
+                  <img src={service.photo} alt="" loading="lazy" />
+                </figure>
+              )}
               <p className="lm-small">{service.text}</p>
             </Link>
           ))}
