@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState, KeyboardEvent, useCallback } from 'react';
+import { getAttribution } from '@/lib/attribution';
 import { X, Send, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -125,7 +126,7 @@ const ChatWindow = ({ messages, isLoading, onSendMessage, onClose, maxInputLengt
     fetch('https://app.hey-digital-crm.co.il/api/lead-capture', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ full_name: name, phone: phone.replace(/-/g, ''), company_name: 'בוט אתר' }),
+      body: JSON.stringify({ full_name: name, phone: phone.replace(/-/g, ''), company_name: 'בוט אתר', ...getAttribution() }),
     }).catch((e) => console.error('CRM lead-capture failed (chatbot):', e));
 
     trackLead('chatbot');

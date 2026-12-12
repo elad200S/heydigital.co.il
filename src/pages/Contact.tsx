@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { ArrowLeft, CheckCircle2, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/lib/supabase";
@@ -98,6 +99,7 @@ const Contact = () => {
           phone: normalizedPhone,
           email: trimmedEmail || undefined,
           company_name: trimmedBusiness || undefined,
+          ...getAttribution(),
         }),
       }).catch((e) => console.error('CRM lead-capture failed:', e));
 
