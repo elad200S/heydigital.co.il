@@ -9,6 +9,14 @@ const data: SolutionPageData = {
     headline: 'CRM שעובד בשבילך, לא נגדך',
     subtext: 'בנייה והטמעה של תהליכי CRM אוטומטיים שמוודאים שאף ליד לא נופל בין הכיסאות, והצוות שלך תמיד יודע מה הצעד הבא.',
     heroImage: '/crm-automation-hero.webp',
+    scene: {
+      ratio: 0.95,
+      layers: [
+        { src: '/showcase/crm-dashboard.webp', width: 1600, height: 739, alt: 'דשבורד מערכת ה-CRM', left: 6, top: 2, w: 90, depth: 6, delay: 0 },
+        { src: '/showcase/crm-leads.webp', width: 1600, height: 610, alt: 'רשימת לידים (פרטים מטושטשים)', left: 0, top: 56, w: 64, rotate: -3, depth: 16, delay: 0.3 },
+        { src: '/showcase/crm-finance.webp', width: 1600, height: 874, alt: 'הכנסות והוצאות', left: 46, top: 40, w: 54, rotate: 3, depth: 24, delay: 0.55 },
+      ],
+    },
     heroBackMessages: [
       'הידעת? בעל עסק מפספס בממוצע 10 לידים בשבוע רק בגלל חוסר מעקב',
       'הידעת? 80% מהמכירות דורשות לפחות 5 נגיעות — רוב העסקים מוותרים אחרי 2',
@@ -40,6 +48,16 @@ const data: SolutionPageData = {
       { title: 'משפך מכירות אוטומטי', description: 'ליד נכנס → מסווג אוטומטית → מוקצה לאיש מכירות → מקבל מייל ראשוני → תזכורת למעקב אחרי 48 שעות.' },
       { title: 'דוחות ביצועים אוטומטיים', description: 'דוח שבועי עם כמות לידים, שיעור המרה, ערך עסקאות – נשלח אוטומטית למנהל.' },
       { title: 'אוטומציית חידוש לקוחות', description: 'לקוח שהחוזה שלו עומד לפוג מקבל תזכורת אוטומטית והצעת חידוש מותאמת.' },
+    ],
+  },
+  showcase: {
+    title: 'ככה זה נראה בפועל',
+    items: [
+      { src: '/showcase/crm-dashboard.webp', width: 1600, height: 739, alt: 'דשבורד מערכת ה-CRM עם הכנסות, עסקאות ולקוחות', caption: 'דשבורד: הכנסות, עסקאות ולקוחות פעילים במבט אחד' },
+      { src: '/showcase/crm-leads.webp', width: 1600, height: 610, alt: 'רשימת לידים עם סטטוס ומקור (פרטים מטושטשים)', caption: 'לידים: סטטוס, מקור ומעקב לכל פנייה (פרטים מטושטשים)' },
+      { src: '/showcase/crm-client.webp', width: 1600, height: 812, alt: 'כרטיס לקוח במערכת (פרטים מטושטשים)', caption: 'כרטיס לקוח: מסמכים, משימות ושיחות במקום אחד (פרטים מטושטשים)' },
+      { src: '/showcase/crm-finance.webp', width: 1600, height: 874, alt: 'מסך הכנסות והוצאות עם גרף חודשי', caption: 'הכנסות והוצאות: תמונת מצב כספית וגרף לפי חודש' },
+      { src: '/showcase/crm-calendar.webp', width: 1600, height: 898, alt: 'יומן ומשימות', caption: 'יומן ומשימות: מה צריך לטפל בו ומתי' },
     ],
   },
   whatWeDeliver: {

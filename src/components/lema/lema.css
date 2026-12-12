@@ -27,7 +27,7 @@
 .lm-reel-stage h1 { color: inherit; }
 .lm-reel-stage h1 { background-color: #141414 !important; }
 @media (hover: hover) { .lm-card:hover { translate: 0 -24px !important; } }
-.lm-card { transition: translate .35s cubic-bezier(.23,1,.32,1); position: absolute; top: 50%; left: 50%; width: min(600px, 80vw); aspect-ratio: 16 / 10; margin-left: calc(min(600px, 80vw) / -2); margin-top: calc(min(600px, 80vw) * -0.3125); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -8px 30px rgba(0,0,0,.28); will-change: transform; color: var(--lm-ink); text-align: right; }
+.lm-card { transition: translate .35s cubic-bezier(.23,1,.32,1), filter .35s ease; position: absolute; top: 50%; left: 50%; width: min(600px, 80vw); aspect-ratio: 16 / 10; margin-left: calc(min(600px, 80vw) / -2); margin-top: calc(min(600px, 80vw) * -0.3125); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -8px 30px rgba(0,0,0,.28); will-change: transform; color: var(--lm-ink); text-align: right; }
 .lm-card-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; font-size: .72rem; flex-shrink: 0; }
 .lm-card-body { flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; min-height: 0; }
 .lm-card-empty { display: grid; place-items: center; border: 1.5px dashed currentColor; margin: 14px; opacity: .45; font-size: .8rem; text-align: center; }
@@ -135,3 +135,19 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 
 .lm-social { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #032824; color: #18c6b5; transition: background-color .2s, color .2s; }
 @media (hover: hover) { .lm-social:hover { background: #18c6b5; color: #032824; } }
+
+/* Hover: the other cards step back and an arrow slides in next to the name */
+@media (hover: hover) {
+  .lm-reel-stage:has(.lm-card:hover) .lm-card:not(:hover) { filter: brightness(.55) saturate(.75); }
+  .lm-grid:has(.lm-service:hover) .lm-service:not(:hover) { opacity: .5; }
+}
+.lm-service { transition: opacity .3s ease; }
+.lm-arrow { display: inline-block; font-style: normal; width: 0; opacity: 0; overflow: hidden; vertical-align: bottom; transform: translateX(10px); transition: width .3s cubic-bezier(.23,1,.32,1), opacity .3s, transform .3s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) { .lm-card:hover .lm-arrow { width: 1.3em; opacity: 1; transform: none; } }
+
+/* Ribbon that draws itself down the page */
+.lm-after { position: relative; overflow-x: clip; }
+.lm-line { position: absolute; top: 0; left: 0; width: 100%; z-index: 5; pointer-events: none; mix-blend-mode: multiply; }
+.lm-line path { stroke-width: clamp(18px, 3.2vw, 46px); }
+@media (max-width: 900px) { .lm-line path { stroke-width: 16px; } }
+@media (prefers-reduced-motion: reduce) { .lm-line { display: none; } }

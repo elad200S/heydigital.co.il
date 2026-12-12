@@ -10,6 +10,8 @@ import antonScreen from '@/assets/work/anton-screen.webp';
 import bot from '@/assets/work/bot.webp';
 import botPhone from '@/assets/work/bot-phone.webp';
 import botScreen from '@/assets/work/bot-screen.webp';
+import crm from '@/assets/work/crm.webp';
+import automation from '@/assets/work/automation.webp';
 
 export interface LemaWork {
   name: string;
@@ -46,9 +48,16 @@ export const WORK: LemaWork[] = [
     info: ['עונה מיד ומציע כפתורי תשובה', 'מזהה את התהליך שמבזבז זמן בעסק', 'קישור ישיר לוואטסאפ מתוך השיחה'],
     domain: 'heydigital.co.il', url: null, path: '/solutions/ai-agents', image: bot, phone: botPhone, screen: botScreen,
   },
-  ...['CRM', 'אוטומציה'].map((name) => ({
-    name, group: 'בקרוב', description: 'תמונה תתווסף בקרוב', location: '', info: [] as string[], domain: '', url: null, path: null, image: null, phone: null, screen: null,
-  })),
+  {
+    name: 'מערכת CRM', group: 'CRM מותאם', description: 'ניהול לידים, לקוחות ותשלומים במקום אחד', location: '',
+    info: ['דשבורד עם הכנסות, עסקאות ולקוחות פעילים', 'רשימת לידים עם סטטוס, מקור ומעקב', 'יומן ומשימות, הכנסות והוצאות'],
+    domain: 'HEY CRM', url: null, path: '/solutions/crm-automation', image: crm, phone: null, screen: null,
+  },
+  {
+    name: 'אוטומציות Make', group: 'אוטומציה', description: 'תרחישים שמחברים בין המערכות של העסק', location: '',
+    info: ['חיבור בין CRM, אתרים, טלגרם ו-Gmail', 'ניוזלטר שבועי שיוצא לבד', 'אוטומציית שיווק ופוסטים'],
+    domain: 'Make', url: null, path: '/solutions/workflow-automation', image: automation, phone: null, screen: null,
+  },
 ];
 
 export const WORK_IMAGES = WORK.filter((w) => w.url).map((w) => w.image as string);

@@ -9,6 +9,13 @@ const data: SolutionPageData = {
     headline: 'סוכני AI שעובדים בשבילך סביב השעון',
     subtext: 'ב-3 בלילה, ליד שואל שאלה. הוא מקבל תשובה מדויקת, ממשיך לתהליך, ומשאיר פרטים. בבוקר אתה מתעורר עם ליד מוכן לסגירה.',
     heroImage: '/ai-agents-hero.webp',
+    scene: {
+      ratio: 0.82,
+      layers: [
+        { src: '/showcase/bot-chat-options.webp', width: 700, height: 826, alt: 'הבוט מציע מסלולים לבחירה', left: 2, top: 4, w: 49, rotate: -5, depth: 12, delay: 0, kind: 'phone' },
+        { src: '/showcase/bot-chat-reply.webp', width: 700, height: 826, alt: 'הבוט עונה ומציע אוטומציה', left: 49, top: 14, w: 49, rotate: 4, depth: 24, delay: 0.3, kind: 'phone' },
+      ],
+    },
     heroBackMessages: [
       'הידעת? ליד שמקבל מענה תוך 5 דקות — פי 21 יותר סיכוי לסגירה מליד שמחכה שעה',
       'הידעת? 60% מהפניות לעסקים הן אותן 5 שאלות בדיוק — סוכן AI מטפל בהן אוטומטית',
@@ -40,6 +47,13 @@ const data: SolutionPageData = {
       { title: 'בוט מענה ללקוחות', description: 'סוכן AI שעונה על שאלות נפוצות, מספק מידע על שירותים ומפנה לצוות האנושי רק כשצריך.' },
       { title: 'סינון וסיווג לידים', description: 'הסוכן שואל שאלות מכוונות, מסווג את הליד לפי פוטנציאל ומעביר רק לידים רלוונטיים לצוות.' },
       { title: 'אונבורדינג אוטומטי', description: 'מלווה לקוחות חדשים בתהליך ההצטרפות, אוסף מסמכים ומוודא שהכל מוכן לפני התחלת העבודה.' },
+    ],
+  },
+  showcase: {
+    title: 'ככה זה נראה בפועל',
+    items: [
+      { src: '/showcase/bot-chat-options.webp', width: 700, height: 826, alt: 'הבוט באתר מציע מסלולים לבחירה', caption: 'הבוט שואל מה הכי מפריע ומציע מסלולים: הכנסת נתונים, מעקב אחרי לידים, עדכונים ללקוחות' },
+      { src: '/showcase/bot-chat-reply.webp', width: 700, height: 826, alt: 'הבוט עונה לשאלה בצ׳אט', caption: 'ואז עונה על הצורך ומציע לאטמט אותו, בשיחה אחת באתר' },
     ],
   },
   whatWeDeliver: {

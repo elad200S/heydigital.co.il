@@ -9,6 +9,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/sections/Footer';
 import Section from '@/components/Section';
+import HeroScene, { SceneLayer } from '@/components/HeroScene';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 
 export interface SolutionPageData {
@@ -21,6 +22,8 @@ export interface SolutionPageData {
     subtext: string;
     heroImage?: string;
     heroBackMessages?: string[];
+    /** Layered real screenshots that replace the flip card in the hero. */
+    scene?: { layers: SceneLayer[]; ratio?: number };
   };
   whoIsItFor: {
     title: string;
@@ -34,6 +37,11 @@ export interface SolutionPageData {
   useCases: {
     title: string;
     cases: { title: string; description: string }[];
+  };
+  /** Optional real screenshots of systems we built, shown after the use cases. */
+  showcase?: {
+    title: string;
+    items: { src: string; width: number; height: number; alt: string; caption: string }[];
   };
   whatWeDeliver: {
     title: string;
@@ -205,7 +213,12 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
                   </div>
                 )}
               </div>
-              {data.hero.heroImage && (
+              {data.hero.scene && (
+                <div className="flex-1 flex items-center justify-center mt-8 md:mt-0 w-full">
+                  <HeroScene layers={data.hero.scene.layers} ratio={data.hero.scene.ratio} />
+                </div>
+              )}
+              {!data.hero.scene && data.hero.heroImage && (
                 <div className="flex-1 flex items-center justify-center mt-8 md:mt-0" ref={heroImageRef}>
                   <div className="hero-3d-scene w-full max-w-[460px]">
                     <div className={`hero-3d-card${isSpinning ? ' is-spinning' : ''}`}>
@@ -322,6 +335,24 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
             </div>
           </div>
         </Section>
+
+        {/* Real screenshots */}
+        {data.showcase && (
+          <Section id="showcase">
+            <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-8">{data.showcase.title}</h2>
+            <div className={cn('grid gap-6', data.showcase.items.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl')}>
+              {data.showcase.items.map((item, i) => (
+                <figure
+                  key={item.src}
+                  className={cn('bg-background rounded-xl border border-border overflow-hidden shadow-sm', data.showcase!.items.length % 2 === 1 && data.showcase!.items.length > 1 && i === 0 && 'md:col-span-2')}
+                >
+                  <img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" className="w-full h-auto block" />
+                  <figcaption className="px-4 py-3 text-sm text-muted-foreground border-t border-border">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Section>
+        )}
 
         {/* What we deliver */}
         <Section id="deliverables" className="bg-muted/30">

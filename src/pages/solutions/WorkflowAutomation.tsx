@@ -9,6 +9,12 @@ const data: SolutionPageData = {
     headline: 'תהליכי עבודה שרצים לבד',
     subtext: 'כשהצוות שלך מבלה שעות על משימות שחוזרות כל שבוע — כסף יוצא וצמיחה נעצרת. אנחנו בונים את המערכות שמריצות הכל בלי שתצטרך לזכור, לתזכר, או לעקוב.',
     heroImage: '/workflow-automation-hero.webp',
+    scene: {
+      ratio: 0.95,
+      layers: [
+        { src: '/showcase/make-scenarios.webp', width: 818, height: 892, alt: 'תרחישי אוטומציה ב-Make', left: 16, top: 2, w: 68, rotate: -2, depth: 14, delay: 0 },
+      ],
+    },
     heroBackMessages: [
       'הידעת? 45% מפעולות העבודה הנפוצות ניתנות לאוטומציה מלאה כבר היום',
       'הידעת? צוותים עם תהליכים אוטומטיים מספיקים לבצע פי 3 יותר משימות באותו זמן',
@@ -40,6 +46,12 @@ const data: SolutionPageData = {
       { title: 'מערכת אישורים אוטומטית', description: 'בקשה מוגשת → מגיעה למאשר הנכון → תזכורת אם לא טופלה → עדכון אוטומטי למבקש.' },
       { title: 'דוחות שבועיים אוטומטיים', description: 'נתונים נאספים ממספר מקורות → מעובדים → נשלחים כדוח מסודר למנהלים.' },
       { title: 'אונבורדינג עובדים', description: 'עובד חדש → נוצרות משימות הכנה → נשלחים מסמכים → תזכורות לממונים → מעקב השלמה.' },
+    ],
+  },
+  showcase: {
+    title: 'ככה זה נראה בפועל',
+    items: [
+      { src: '/showcase/make-scenarios.webp', width: 818, height: 892, alt: 'רשימת תרחישי אוטומציה ב-Make', caption: 'תרחישי Make שרצים בפועל: חיבור בין אתרים, CRM, טלגרם, Gmail וניוזלטר שבועי' },
     ],
   },
   whatWeDeliver: {

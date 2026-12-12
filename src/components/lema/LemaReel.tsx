@@ -14,7 +14,7 @@ const THEMES = [
   { bg: '#0b0b0b', fg: '#cdf51b' },
   { bg: '#14504b', fg: '#e9fbf6' },
   { bg: '#0f2a2a', fg: '#9ff5e4' },
-  { bg: '#ff6a13', fg: '#141414' },
+  { bg: '#4c1d95', fg: '#f3ecff' },
   { bg: '#bfe0ea', fg: '#0e3350' },
   { bg: '#8a4b12', fg: '#ffffff' },
   { bg: '#e8231d', fg: '#ffffff' },
@@ -23,6 +23,7 @@ const THEMES = [
 const clamp = gsap.utils.clamp;
 
 // Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
+const SHADOW = 'drop-shadow(0 20px 30px rgba(0,0,0,.35))';
 const preloaded = new Set<string>();
 const preload = (src: string | null) => {
   if (!src || preloaded.has(src)) return;
@@ -30,16 +31,49 @@ const preload = (src: string | null) => {
   new Image().src = src;
 };
 
-const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }, navigate: (path: string) => void) => {
+// Cards without a phone: the card picture itself grows to fill the screen.
+const growImage = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }, go: () => void) => {
+  const media = el.querySelector<HTMLImageElement>('.lm-card-bg');
+  if (!media) { go(); return; }
+  const r = media.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  const back = document.createElement('div');
+  back.style.cssText = `position:fixed;inset:0;z-index:10060;background:${theme.bg};pointer-events:none;clip-path:circle(0px at ${cx}px ${cy}px)`;
+  const clone = media.cloneNode() as HTMLImageElement;
+  clone.className = '';
+  clone.style.cssText = `position:fixed;z-index:10061;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:cover;pointer-events:none;filter:${SHADOW} blur(0px)`;
+  document.body.append(back, clone);
+  const cleanup = () => { back.remove(); clone.remove(); };
+  gsap.timeline({ onComplete: () => { go(); gsap.to([back, clone], { opacity: 0, duration: 0.5, delay: 0.2, onComplete: cleanup }); } })
+    .to(back, { clipPath: `circle(${Math.hypot(vw, vh)}px at ${cx}px ${cy}px)`, duration: 0.65, ease: 'power2.inOut' }, 0)
+    .to(clone, { scale: 1.06, y: -14, duration: 0.2, ease: 'power2.out' }, 0)
+    .to(clone, { x: vw / 2 - cx, y: vh / 2 - cy, scale: Math.max(vw / r.width, vh / r.height), duration: 0.8, ease: 'power3.inOut' }, 0.2)
+    // Motion blur at peak speed, and a cloth-like wobble that settles as it lands.
+    .to(clone, { filter: `${SHADOW} blur(7px)`, duration: 0.35, ease: 'power1.in' }, 0.3)
+    .to(clone, { filter: `${SHADOW} blur(0px)`, duration: 0.35, ease: 'power1.out' }, 0.65)
+    .to(clone, { skewX: -7, skewY: 2, duration: 0.3, ease: 'power2.out' }, 0.2)
+    .to(clone, { skewX: 0, skewY: 0, duration: 0.6, ease: 'elastic.out(1,.45)' }, 0.5);
+};
+
+const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }, navigate: (path: string, opts?: { state: { fromReel: boolean } }) => void) => {
   if (!card.url && !card.path) return;
   const go = () => {
-    if (card.path) { navigate(card.path); return; }
+    if (card.path) {
+      sessionStorage.setItem('lm-reel-scroll', String(window.scrollY));
+      navigate(card.path, { state: { fromReel: true } });
+      return;
+    }
     const w = window.open(card.url!, '_blank');
     if (w) w.opener = null;
     else window.location.assign(card.url!);
   };
   const phone = el.querySelector<HTMLImageElement>('.lm-card-phone');
-  if (!phone || !card.screen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { go(); return; }
+  if (!phone || !card.screen) { growImage(card, el, theme, go); return; }
 
   // The phone image is 412 wide with a 56px margin around the screen (300 wide).
   const frameH = phone.naturalHeight * (412 / phone.naturalWidth);
@@ -53,7 +87,7 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
   const back = document.createElement('div');
   back.style.cssText = `position:fixed;inset:0;z-index:10060;background:${theme.bg};pointer-events:none;clip-path:circle(0px at ${cx}px ${cy}px)`;
   const wrap = document.createElement('div');
-  wrap.style.cssText = `position:fixed;z-index:10061;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));transform-origin:50% ${56 * k}px`;
+  wrap.style.cssText = `position:fixed;z-index:10061;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;filter:${SHADOW} blur(0px);transform-origin:50% ${56 * k}px`;
   const frame = phone.cloneNode() as HTMLImageElement;
   frame.className = '';
   frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
@@ -78,7 +112,9 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
   tl.to(back, { clipPath: `circle(${Math.hypot(vw, vh)}px at ${cx}px ${cy}px)`, duration: 0.65, ease: 'power2.inOut' }, 0)
     .to(wrap, { scale: 1.1, rotation: -4, y: -22, duration: 0.22, ease: 'power2.out' }, 0)
     .to(wrap, { x: vw / 2 - cx, y: -(r.top + 56 * k) + vh * 0.04, scale: 1.35, rotation: 0, duration: 0.5, ease: 'power3.inOut' }, 0.22)
-    .to(wrap, { y: -(r.top + 56 * k), scale: diveScale, duration: 0.6, ease: 'power3.in' }, 0.74);
+    .to(wrap, { y: -(r.top + 56 * k), scale: diveScale, duration: 0.6, ease: 'power3.in' }, 0.74)
+    .to(wrap, { filter: `${SHADOW} blur(6px)`, duration: 0.25, ease: 'power1.in' }, 0.8)
+    .to(wrap, { filter: `${SHADOW} blur(0px)`, duration: 0.3, ease: 'power1.out' }, 1.04);
 };
 
 const LemaReel = () => {
@@ -156,7 +192,7 @@ const LemaReel = () => {
             onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i], navigate); }}
           >
             <div className="lm-card-bar">
-              <strong>{card.name}</strong>
+              <strong>{(card.url || card.path) && <i className="lm-arrow" aria-hidden="true">←</i>}{card.name}</strong>
               <span dir="ltr">{card.domain ? `${card.domain} ↗` : ''}</span>
             </div>
             <div className="lm-card-body">

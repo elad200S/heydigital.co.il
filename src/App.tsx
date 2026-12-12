@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "@/components/ScrollToTop";
+import ReelBackButton from "@/components/lema/ReelBackButton";
 import { ContactPopupProvider } from "@/contexts/ContactPopupContext";
 import { EngagementProvider } from "@/contexts/EngagementContext";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -314,6 +315,7 @@ const AppInner = () => {
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollToTop />
+      <ReelBackButton />
       <ErrorBoundary
         fallback={
           <div dir="rtl" className="min-h-screen flex items-center justify-center bg-background px-6">
