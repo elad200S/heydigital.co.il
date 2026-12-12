@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WORK } from '@/data/lemaWork';
@@ -12,7 +12,7 @@ const THEMES = [
   { bg: '#7a1c2e', fg: '#ffffff' },
   { bg: '#5b3a29', fg: '#f4e9df' },
   { bg: '#0b0b0b', fg: '#cdf51b' },
-  { bg: '#f4f1ea', fg: '#141c4a' },
+  { bg: '#14504b', fg: '#e9fbf6' },
   { bg: '#0f2a2a', fg: '#9ff5e4' },
   { bg: '#ff6a13', fg: '#141414' },
   { bg: '#bfe0ea', fg: '#0e3350' },
@@ -30,9 +30,10 @@ const preload = (src: string | null) => {
   new Image().src = src;
 };
 
-const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }) => {
-  if (!card.url) return;
+const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }, navigate: (path: string) => void) => {
+  if (!card.url && !card.path) return;
   const go = () => {
+    if (card.path) { navigate(card.path); return; }
     const w = window.open(card.url!, '_blank');
     if (w) w.opener = null;
     else window.location.assign(card.url!);
@@ -40,7 +41,8 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
   const phone = el.querySelector<HTMLImageElement>('.lm-card-phone');
   if (!phone || !card.screen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
 
-  // The phone image is 412 x 652 with a 56px margin around the screen (300 x 540).
+  // The phone image is 412 wide with a 56px margin around the screen (300 wide).
+  const frameH = phone.naturalHeight * (412 / phone.naturalWidth);
   const r = phone.getBoundingClientRect();
   const k = r.width / 412;
   const vw = window.innerWidth;
@@ -58,7 +60,7 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
   const screen = document.createElement('img');
   screen.src = card.screen;
   screen.alt = '';
-  screen.style.cssText = `position:absolute;left:${(56 / 412) * 100}%;top:${(56 / 652) * 100}%;width:${(300 / 412) * 100}%;height:${(540 / 652) * 100}%;object-fit:cover;border-radius:${32 * k}px`;
+  screen.style.cssText = `position:absolute;left:${(56 / 412) * 100}%;top:${(56 / frameH) * 100}%;width:${(300 / 412) * 100}%;height:${((frameH - 112) / frameH) * 100}%;object-fit:cover;border-radius:${32 * k}px`;
   wrap.append(frame, screen);
   document.body.append(back, wrap);
   phone.style.visibility = 'hidden';
@@ -67,8 +69,9 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
   const tl = gsap.timeline({
     onComplete: () => {
       go();
-      // Plays back when the visitor returns to this tab.
-      gsap.delayedCall(0.5, () => tl.timeScale(1.7).reverse());
+      // An external site opens in a new tab: play back when the visitor returns. An internal page just replaces this one.
+      if (card.path) gsap.to([back, wrap], { opacity: 0, duration: 0.5, delay: 0.2, onComplete: () => { back.remove(); wrap.remove(); } });
+      else gsap.delayedCall(0.5, () => tl.timeScale(1.7).reverse());
     },
     onReverseComplete: () => { back.remove(); wrap.remove(); phone.style.visibility = ''; },
   });
@@ -79,6 +82,7 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
 };
 
 const LemaReel = () => {
+  const navigate = useNavigate();
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -144,12 +148,12 @@ const LemaReel = () => {
             key={card.name}
             className="lm-card"
             style={{ background: THEMES[i].bg, color: THEMES[i].fg }}
-            role={card.url ? 'link' : undefined}
-            tabIndex={card.url ? 0 : undefined}
-            aria-label={card.url ? `פתיחת האתר ${card.name}` : undefined}
+            role={card.url || card.path ? 'link' : undefined}
+            tabIndex={card.url || card.path ? 0 : undefined}
+            aria-label={card.url || card.path ? `פתיחת ${card.name}` : undefined}
             onPointerEnter={() => preload(card.screen)}
-            onClick={(e) => { if (e.currentTarget.dataset.active) openSite(card, e.currentTarget, THEMES[i]); }}
-            onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i]); }}
+            onClick={(e) => { if (e.currentTarget.dataset.active) openSite(card, e.currentTarget, THEMES[i], navigate); }}
+            onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i], navigate); }}
           >
             <div className="lm-card-bar">
               <strong>{card.name}</strong>
