@@ -38,7 +38,7 @@ const ChatChoiceModal = ({ isOpen, onClose, onChooseBot, onChooseWhatsApp }: Cha
       dir="rtl"
       role="complementary"
       aria-label="יצירת קשר"
-      className="pointer-events-none fixed bottom-24 right-4 z-[9998] flex flex-col items-end gap-3"
+      className="pointer-events-none fixed bottom-24 right-4 z-[9998] flex flex-col items-end gap-3 origin-bottom-right max-md:scale-[.72]"
     >
       <button
         onClick={onClose}

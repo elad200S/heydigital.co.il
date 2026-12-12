@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
@@ -39,15 +40,16 @@ const LemaHeader = () => {
         </div>
       </header>
 
-      {open && (
-        <div className="lm-menu">
+      {open && createPortal(
+        <div className="lm"><div className="lm-menu">
           <button type="button" className="lm-btn" style={{ alignSelf: 'flex-end' }} onClick={() => setOpen(false)} aria-label="סגירת תפריט">
             <X size={16} />
           </button>
           {LINKS.map((link) => (
             <Link key={link.href} to={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
           ))}
-        </div>
+        </div></div>,
+        document.body
       )}
     </>
   );

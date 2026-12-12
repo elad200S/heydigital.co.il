@@ -156,12 +156,14 @@ const ChatBot = () => {
       )}
 
       {proactiveBubble && !isOpen && !showChoiceModal && (
-        <ProactiveBubble
-          message={proactiveBubble.message}
-          quickReplies={proactiveBubble.quickReplies}
-          onQuickReply={handleProactiveReply}
-          onDismiss={handleProactiveDismiss}
-        />
+        <div className="hidden md:block">
+          <ProactiveBubble
+            message={proactiveBubble.message}
+            quickReplies={proactiveBubble.quickReplies}
+            onQuickReply={handleProactiveReply}
+            onDismiss={handleProactiveDismiss}
+          />
+        </div>
       )}
 
       <ChatChoiceModal
