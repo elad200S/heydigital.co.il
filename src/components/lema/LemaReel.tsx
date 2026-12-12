@@ -22,7 +22,14 @@ const THEMES = [
 
 const clamp = gsap.utils.clamp;
 
-// The phone pops out of the card, grows to the centre of the screen, then the site opens.
+// Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
+const preloaded = new Set<string>();
+const preload = (src: string | null) => {
+  if (!src || preloaded.has(src)) return;
+  preloaded.add(src);
+  new Image().src = src;
+};
+
 const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: string }) => {
   if (!card.url) return;
   const go = () => {
@@ -31,30 +38,44 @@ const openSite = (card: (typeof CARDS)[number], el: HTMLElement, theme: { bg: st
     else window.location.assign(card.url!);
   };
   const phone = el.querySelector<HTMLImageElement>('.lm-card-phone');
-  if (!phone || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+  if (!phone || !card.screen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
 
+  // The phone image is 412 x 652 with a 56px margin around the screen (300 x 540).
   const r = phone.getBoundingClientRect();
+  const k = r.width / 412;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+
   const back = document.createElement('div');
-  back.style.cssText = `position:fixed;inset:0;z-index:10060;background:${theme.bg};opacity:0;pointer-events:none`;
-  const clone = phone.cloneNode() as HTMLImageElement;
-  clone.className = '';
-  clone.style.cssText = `position:fixed;z-index:10061;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;transform:none;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))`;
-  document.body.append(back, clone);
+  back.style.cssText = `position:fixed;inset:0;z-index:10060;background:${theme.bg};pointer-events:none;clip-path:circle(0px at ${cx}px ${cy}px)`;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `position:fixed;z-index:10061;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));transform-origin:50% ${56 * k}px`;
+  const frame = phone.cloneNode() as HTMLImageElement;
+  frame.className = '';
+  frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+  const screen = document.createElement('img');
+  screen.src = card.screen;
+  screen.alt = '';
+  screen.style.cssText = `position:absolute;left:${(56 / 412) * 100}%;top:${(56 / 652) * 100}%;width:${(300 / 412) * 100}%;height:${(540 / 652) * 100}%;object-fit:cover;border-radius:${32 * k}px`;
+  wrap.append(frame, screen);
+  document.body.append(back, wrap);
   phone.style.visibility = 'hidden';
 
-  const dx = window.innerWidth / 2 - (r.left + r.width / 2);
-  const dy = window.innerHeight / 2 - (r.top + r.height / 2);
-  const scale = Math.min((window.innerHeight * 0.86) / r.height, (window.innerWidth * 0.8) / r.width);
+  const diveScale = vw / (300 * k);
   const tl = gsap.timeline({
     onComplete: () => {
       go();
-      gsap.to([back, clone], { opacity: 0, duration: 0.5, delay: 0.5, onComplete: () => { back.remove(); clone.remove(); phone.style.visibility = ''; } });
+      // Plays back when the visitor returns to this tab.
+      gsap.delayedCall(0.5, () => tl.timeScale(1.7).reverse());
     },
+    onReverseComplete: () => { back.remove(); wrap.remove(); phone.style.visibility = ''; },
   });
-  tl.to(back, { opacity: 0.94, duration: 0.45, ease: 'power2.out' }, 0)
-    .to(clone, { scale: 1.18, rotation: -5, y: -26, duration: 0.18, ease: 'power2.out' }, 0)
-    .to(clone, { x: dx, y: dy, scale, rotation: 0, duration: 0.7, ease: 'back.out(1.25)' }, 0.18)
-    .to({}, { duration: 0.25 });
+  tl.to(back, { clipPath: `circle(${Math.hypot(vw, vh)}px at ${cx}px ${cy}px)`, duration: 0.65, ease: 'power2.inOut' }, 0)
+    .to(wrap, { scale: 1.1, rotation: -4, y: -22, duration: 0.22, ease: 'power2.out' }, 0)
+    .to(wrap, { x: vw / 2 - cx, y: -(r.top + 56 * k) + vh * 0.04, scale: 1.35, rotation: 0, duration: 0.5, ease: 'power3.inOut' }, 0.22)
+    .to(wrap, { y: -(r.top + 56 * k), scale: diveScale, duration: 0.6, ease: 'power3.in' }, 0.74);
 };
 
 const LemaReel = () => {
@@ -126,6 +147,7 @@ const LemaReel = () => {
             role={card.url ? 'link' : undefined}
             tabIndex={card.url ? 0 : undefined}
             aria-label={card.url ? `פתיחת האתר ${card.name}` : undefined}
+            onPointerEnter={() => preload(card.screen)}
             onClick={(e) => { if (e.currentTarget.dataset.active) openSite(card, e.currentTarget, THEMES[i]); }}
             onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i]); }}
           >
