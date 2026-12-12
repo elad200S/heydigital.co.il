@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WEBSITE_CASES, CRM_CASES, SOCIAL_CASES } from '@/data/caseStudies';
+import { WORK_IMAGES } from '@/data/lemaWork';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,21 +14,21 @@ const STATEMENTS = [
 // Pictures that drift around each statement. The last screen keeps them low, under the tag arc.
 const FLOATS: { src: string; at: React.CSSProperties }[][] = [
   [
-    { src: WEBSITE_CASES[0].image, at: { left: '6%', top: '14%' } },
-    { src: WEBSITE_CASES[1].image, at: { right: '7%', top: '18%' } },
-    { src: WEBSITE_CASES[2].image, at: { left: '20%', bottom: '8%' } },
-    { src: SOCIAL_CASES[0].image, at: { right: '17%', bottom: '11%' } },
+    { src: WORK_IMAGES[0], at: { left: '6%', top: '14%' } },
+    { src: WORK_IMAGES[1], at: { right: '7%', top: '18%' } },
+    { src: WORK_IMAGES[2], at: { left: '20%', bottom: '8%' } },
+    { src: WORK_IMAGES[0], at: { right: '17%', bottom: '11%' } },
   ],
   [
-    { src: CRM_CASES[0].image, at: { right: '5%', top: '13%' } },
-    { src: CRM_CASES[1].image, at: { left: '9%', top: '22%' } },
-    { src: CRM_CASES[2].image, at: { right: '22%', bottom: '7%' } },
-    { src: SOCIAL_CASES[1].image, at: { left: '15%', bottom: '12%' } },
+    { src: WORK_IMAGES[1], at: { right: '5%', top: '13%' } },
+    { src: WORK_IMAGES[2], at: { left: '9%', top: '22%' } },
+    { src: WORK_IMAGES[0], at: { right: '22%', bottom: '7%' } },
+    { src: WORK_IMAGES[1], at: { left: '15%', bottom: '12%' } },
   ],
   [
-    { src: SOCIAL_CASES[2].image, at: { left: '5%', bottom: '16%' } },
-    { src: SOCIAL_CASES[1].image, at: { right: '6%', bottom: '19%' } },
-    { src: WEBSITE_CASES[0].image, at: { left: '41%', bottom: '5%' } },
+    { src: WORK_IMAGES[2], at: { left: '5%', bottom: '16%' } },
+    { src: WORK_IMAGES[0], at: { right: '6%', bottom: '19%' } },
+    { src: WORK_IMAGES[1], at: { left: '41%', bottom: '5%' } },
   ],
 ];
 

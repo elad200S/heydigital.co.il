@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FAQSchema } from '@/lib/seo';
-import { WEBSITE_CASES } from '@/data/caseStudies';
+import { WORK } from '@/data/lemaWork';
 
 const FAQS = [
   { question: 'למי זה מתאים?', answer: 'לכל עסק שמטפל בלידים, פניות או לקוחות ורוצה לעבוד בצורה מסודרת ויעילה יותר. בין אם אתה עצמאי, חברת שירותים או עסק עם צוות.' },
@@ -36,8 +36,8 @@ const LemaFaq = () => {
         <a href="#work" className="lm-lilac">
           <p style={{ fontSize: '1.05rem', lineHeight: 1.4 }}>רוצים לראות שוב את הדוגמאות?<br />שווה מבט שני. ↰</p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6 }}>
-            {WEBSITE_CASES.map((c) => (
-              <img key={c.name} src={c.image} alt="" loading="lazy" style={{ aspectRatio: '3 / 4', objectFit: 'cover', width: '100%' }} />
+            {WORK.filter((c) => c.image).map((c) => (
+              <img key={c.name} src={c.image as string} alt={c.name} loading="lazy" style={{ aspectRatio: '3 / 4', objectFit: 'cover', width: '100%' }} />
             ))}
           </div>
         </a>

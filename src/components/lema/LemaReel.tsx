@@ -2,17 +2,11 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WEBSITE_CASES, CRM_CASES, SOCIAL_CASES } from '@/data/caseStudies';
+import { WORK } from '@/data/lemaWork';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Illustrative examples only — not real clients, so no performance figures are shown.
-const GROUPS = [
-  { label: 'אתרים', items: WEBSITE_CASES },
-  { label: 'CRM', items: CRM_CASES },
-  { label: 'סושיאל ו-AI', items: SOCIAL_CASES },
-];
-const CARDS = GROUPS.flatMap((g) => g.items.map((p) => ({ ...p, group: g.label })));
+const CARDS = WORK;
 
 const THEMES = [
   { bg: '#cdb6f5', fg: '#2a1650' },
@@ -79,7 +73,7 @@ const LemaReel = () => {
   }, []);
 
   return (
-    <section ref={trackRef} id="work" className="lm-reel" aria-label="דוגמאות להמחשה">
+    <section ref={trackRef} id="work" className="lm-reel" aria-label="עבודות נבחרות">
       <div ref={stageRef} className="lm-reel-stage">
         <h1
           className="lm-corner"
@@ -92,14 +86,14 @@ const LemaReel = () => {
           <article key={card.name} className="lm-card" style={{ background: THEMES[i].bg, color: THEMES[i].fg }}>
             <div className="lm-card-bar">
               <strong>{card.name}</strong>
-              <span>דוגמה להמחשה</span>
+              <span dir="ltr">{card.domain}</span>
             </div>
             <div className="lm-card-body">
               <div className="lm-card-copy">
                 <strong>{card.group}</strong>
-                <p style={{ fontSize: '.78rem', lineHeight: 1.45 }}>{card.description.split(' — ')[0]}</p>
+                <p style={{ fontSize: '.78rem', lineHeight: 1.45 }}>{card.description}</p>
               </div>
-              <img src={card.image} alt="" decoding="async" />
+              {card.image ? <img src={card.image} alt={card.name} decoding="async" /> : <div className="lm-card-empty">תמונה תתווסף בקרוב</div>}
             </div>
           </article>
         ))}

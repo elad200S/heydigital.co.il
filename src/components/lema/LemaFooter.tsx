@@ -122,7 +122,7 @@ const LemaFooter = () => {
             </div>
           </div>
           <div>
-            <p className="lm-small" style={{ marginBottom: 16 }}>© {new Date().getFullYear()} HEY Digital. כל הזכויות שמורות. תמונות לדוגמה: Wikimedia Commons / Flickr (CC).</p>
+            <p className="lm-small" style={{ marginBottom: 16 }}>© {new Date().getFullYear()} HEY Digital. כל הזכויות שמורות.</p>
             <div className="lm-wordmark" aria-hidden="true">HEY DIGITAL</div>
           </div>
         </div>
