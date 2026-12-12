@@ -22,7 +22,7 @@
 .lm-menu a { font-size: 2rem; padding: 10px 0; border-bottom: 1px solid rgba(20,20,20,.12); }
 
 /* Hero reel */
-.lm-reel { position: relative; height: 520vh; }
+.lm-reel { position: relative; height: 640vh; }
 .lm-reel-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1300px; background: #141414; color: #fff; transition: background-color .6s, color .6s; }
 .lm-reel-stage h1 { color: inherit; }
 .lm-reel-stage h1 { background-color: #141414 !important; }
@@ -151,3 +151,19 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-line path { stroke-width: clamp(18px, 3.2vw, 46px); }
 @media (max-width: 900px) { .lm-line path { stroke-width: 16px; } }
 @media (prefers-reduced-motion: reduce) { .lm-line { display: none; } }
+
+/* Pointer ribbon over the hero */
+/* Wet colour stroke that follows the pointer through the page; multiply keeps text readable underneath */
+.lm-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 45; pointer-events: none; mix-blend-mode: multiply; opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .lm-ink { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lm-intro, .lm-intro-hint, .lm-ghost { display: none; } }
+
+/* Giant outlined words behind the cards, filled with colour near the pointer */
+.lm-ghost { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.lm-ghost canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Opening headline of the hero */
+.lm-intro { position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .04em; padding-inline: 16px; pointer-events: none; font-size: clamp(2.6rem, 8.2vw, 8rem); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; color: #fff; text-align: center; }
+.lm-intro-line { display: flex; gap: .28em; }
+.lm-intro-word { display: inline-block; will-change: transform, opacity; }
+.lm-intro-hint { position: absolute; z-index: 130; left: 50%; bottom: 28px; translate: -50% 0; font-size: .8rem; letter-spacing: .08em; color: #fff; opacity: 1; pointer-events: none; }

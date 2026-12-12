@@ -9,6 +9,7 @@ import LemaBeforeAfter from '@/components/lema/LemaBeforeAfter';
 import LemaFaq from '@/components/lema/LemaFaq';
 import LemaFooter from '@/components/lema/LemaFooter';
 import LemaLine from '@/components/lema/LemaLine';
+import LemaInk from '@/components/lema/LemaInk';
 import { useReveal } from '@/components/lema/useReveal';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import '@/components/lema/lema.css';
@@ -39,6 +40,7 @@ const Index = () => {
 
       <div className="lm relative z-10" dir="rtl">
         <LemaHeader />
+        <LemaInk />
         <main>
           <LemaReel />
           <div className="lm-after">

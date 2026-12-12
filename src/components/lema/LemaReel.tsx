@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WORK } from '@/data/lemaWork';
+import ReelGhost from './ReelGhost';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,13 @@ const THEMES = [
 ];
 
 const clamp = gsap.utils.clamp;
+
+// Opening headline: its words drift apart, then fly past the camera as the visitor starts to scroll.
+const INTRO_LINES = [['בניית', 'אתרים,'], ['אוטומציה'], ['וסוכני', 'AI', 'לעסקים']];
+/** Share of the reel's scroll used by the opening headline. */
+const INTRO_END = 0.2;
+/** The cards start to fold into the rolodex a little before the headline has fully gone. */
+const CARDS_START = 0.12;
 
 // Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
 const SHADOW = 'drop-shadow(0 20px 30px rgba(0,0,0,.35))';
@@ -127,15 +135,45 @@ const LemaReel = () => {
     const stage = stageRef.current!;
     const cards = Array.from(stage.querySelectorAll<HTMLElement>('.lm-card'));
     const last = cards.length - 1;
+    const words = Array.from(stage.querySelectorAll<HTMLElement>('.lm-intro-word'));
+    const hint = stage.querySelector<HTMLElement>('.lm-intro-hint');
+    const title = stage.querySelector<HTMLElement>('h1');
+    // Each word's offset from the middle of the screen decides which way it flies.
+    let base: { dx: number; dy: number }[] = [];
+    const measure = () => {
+      gsap.set(words, { clearProps: 'transform,opacity' });
+      const sr = stage.getBoundingClientRect();
+      base = words.map((w) => {
+        const r = w.getBoundingClientRect();
+        return { dx: r.left + r.width / 2 - (sr.left + sr.width / 2), dy: r.top + r.height / 2 - (sr.top + sr.height / 2) };
+      });
+    };
+    measure();
 
     // Two layouts blended by scroll: an even stack of strips, then a rolodex
     // where one card stands upright and its neighbours fold away.
     const render = (progress: number) => {
       const vh = stage.clientHeight;
       const cardH = cards[0].offsetHeight;
-      const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, progress / 0.18));
+      const cp = clamp(0, 1, (progress - CARDS_START) / (1 - CARDS_START));
+      const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, cp / 0.18));
+      const t = clamp(0, 1, progress / INTRO_END);
+      // The headline holds still for a moment so it can be read, then flies.
+      const fly = gsap.parseEase('power2.in')(clamp(0, 1, (t - 0.15) / 0.85));
+      const arrive = gsap.parseEase('power2.out')(clamp(0, 1, (t - 0.45) / 0.55));
+      words.forEach((w, i) => {
+        const b = base[i];
+        gsap.set(w, {
+          x: b.dx * fly * 2.6,
+          y: b.dy * fly * 2.6,
+          scale: 1 + fly * fly * 9,
+          opacity: 1 - clamp(0, 1, (t - 0.55) / 0.4),
+        });
+      });
+      if (hint) hint.style.opacity = String(1 - clamp(0, 1, t / 0.3));
+      if (title) title.style.opacity = String(clamp(0, 1, (t - 0.7) / 0.3));
       // Linear, so cards glide continuously instead of stopping and jumping.
-      const focus = clamp(0, 1, (progress - 0.16) / 0.8) * last;
+      const focus = clamp(0, 1, (cp - 0.16) / 0.8) * last;
 
       cards.forEach((card, i) => {
         const d = i - focus;
@@ -145,8 +183,9 @@ const LemaReel = () => {
         const focusY = turn * cardH * (d > 0 ? 0.74 : 0.56) + d * vh * 0.028;
         card.dataset.active = blend > 0.9 && Math.abs(d) < 0.5 ? '1' : '';
         gsap.set(card, {
-          y: gsap.utils.interpolate(stackY, focusY, blend),
-          scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend),
+          y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.35,
+          scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.9 + 0.1 * arrive),
+          opacity: arrive,
           rotationX: gsap.utils.interpolate(-14, -turn * 60, blend),
           zIndex: i,
         });
@@ -159,7 +198,7 @@ const LemaReel = () => {
     const tween = gsap.to(state, {
       progress: 1,
       ease: 'none',
-      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => render(state.progress) },
+      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => { measure(); render(state.progress); } },
       onUpdate: () => render(state.progress),
     });
     render(state.progress);
@@ -178,6 +217,17 @@ const LemaReel = () => {
         >
           בניית אתרים, אוטומציה וסוכני AI לעסקים
         </h1>
+
+        <ReelGhost />
+
+        <div className="lm-intro" aria-hidden="true">
+          {INTRO_LINES.map((line) => (
+            <div key={line.join(' ')} className="lm-intro-line">
+              {line.map((word) => <span key={word} className="lm-intro-word">{word}</span>)}
+            </div>
+          ))}
+        </div>
+        <div className="lm-intro-hint" aria-hidden="true">גללו ↓</div>
 
         {CARDS.map((card, i) => (
           <article
