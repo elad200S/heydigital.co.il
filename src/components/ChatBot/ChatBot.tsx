@@ -122,6 +122,19 @@ const ChatBot = () => {
     window.open('https://wa.link/kw53y2', '_blank');
   };
 
+  // The round button opens the choice bubbles (WhatsApp / bot) instead of the chat itself.
+  const handleButtonClick = () => {
+    if (isOpen) {
+      toggleOpen();
+      return;
+    }
+    markInteracted();
+    markShown(POPUP_ID_CHOICE);
+    setProactiveBubble(null);
+    unregisterPopup(POPUP_ID_PROACTIVE);
+    setShowChoiceModal((open) => !open);
+  };
+
   const handleProactiveDismiss = useCallback(() => {
     setProactiveBubble(null);
     unregisterPopup(POPUP_ID_PROACTIVE);
@@ -178,7 +191,7 @@ const ChatBot = () => {
       />
 
       <button
-        onClick={toggleOpen}
+        onClick={handleButtonClick}
         className={`
           fixed bottom-6 right-6 w-14 h-14
           z-[9998] transition-all duration-300
