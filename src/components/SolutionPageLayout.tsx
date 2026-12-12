@@ -11,6 +11,8 @@ import Footer from '@/components/sections/Footer';
 import Section from '@/components/Section';
 import HeroScene, { SceneLayer } from '@/components/HeroScene';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
+import LemaInk from '@/components/lema/LemaInk';
+import { usePageMotion } from '@/components/lema/usePageMotion';
 
 export interface SolutionPageData {
   slug: string;
@@ -143,6 +145,8 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
   const backMessages = data.hero.heroBackMessages ?? [];
   const [isSpinning, setIsSpinning] = useState(false);
   const heroImageRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  usePageMotion(mainRef);
 
   useEffect(() => {
     const el = heroImageRef.current;
@@ -176,8 +180,9 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
       <ServiceSchema name={data.hero.headline} description={data.metaDescription} path={`/${data.slug}`} />
 
       <Navbar />
+      <LemaInk />
 
-      <main className="bg-background min-h-screen pt-16">
+      <main ref={mainRef} className="bg-background min-h-screen pt-16">
         {/* Hero */}
         <section className="min-h-[50vh] flex items-center relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background py-20 md:py-28">
           <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />

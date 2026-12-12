@@ -1,0 +1,2 @@
+.lm-ink { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 45; pointer-events: none; mix-blend-mode: multiply; opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .lm-ink { display: none; } }

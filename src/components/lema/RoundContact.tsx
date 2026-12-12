@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { getAttribution } from '@/lib/attribution';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/lib/supabase';
+import { useContactPopup } from '@/contexts/ContactPopupContext';
 
 const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj';
 const CRM_LEAD_CAPTURE_URL = 'https://app.hey-digital-crm.co.il/api/lead-capture';
@@ -27,23 +28,19 @@ const validate = (key: keyof Values, value: string): string => {
 
 const RING = 2 * Math.PI * 49;
 
-/** Round call-to-action that follows the pointer, and opens a round, one-question-at-a-time form. */
+// Where the last press happened: the round form spreads out from there.
+let lastPoint = { x: 0, y: 0 };
+if (typeof window !== 'undefined') {
+  lastPoint = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  window.addEventListener('pointerdown', (e) => { lastPoint = { x: e.clientX, y: e.clientY }; }, true);
+}
+
+/** Round call-to-action that follows the pointer; opens the site-wide round form. */
 const RoundContact = () => {
-  const { toast } = useToast();
+  const { openPopup } = useContactPopup();
   const btnRef = useRef<HTMLButtonElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const discRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const origin = useRef({ x: 0, y: 0 });
-
-  const [open, setOpen] = useState(false);
-  const [step, setStep] = useState(0);
-  const [values, setValues] = useState<Values>({ name: '', phone: '', business: '' });
-  const [error, setError] = useState('');
-  const [honeypot, setHoneypot] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
 
   // Hover: the circle leans towards the pointer, the label moves further, and a dark drop grows from where the pointer entered.
   useEffect(() => {
@@ -86,14 +83,36 @@ const RoundContact = () => {
     };
   }, []);
 
-  const openForm = () => {
-    const r = btnRef.current!.getBoundingClientRect();
-    origin.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  return (
+    <button ref={btnRef} type="button" className="lm-cta-round" onClick={openPopup}>
+      <span ref={fillRef} className="lm-cta-fill" aria-hidden="true" />
+      <span ref={labelRef} className="lm-cta-label">דברו איתנו</span>
+    </button>
+  );
+};
+
+/** The round, one-question-at-a-time contact form. Rendered once in App; every "contact" button opens it. */
+export const RoundForm = () => {
+  const { isOpen, closePopup } = useContactPopup();
+  const open = isOpen;
+  const { toast } = useToast();
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const discRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const origin = useRef({ x: 0, y: 0 });
+  const [step, setStep] = useState(0);
+  const [values, setValues] = useState<Values>({ name: '', phone: '', business: '' });
+  const [error, setError] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    origin.current = lastPoint;
     setStep(0);
     setError('');
     setState('idle');
-    setOpen(true);
-  };
+  }, [open]);
 
   // The teal circle of the button spreads over the page, then the round form rises out of it.
   useLayoutEffect(() => {
@@ -113,7 +132,7 @@ const RoundContact = () => {
 
   const close = () => {
     const { x, y } = origin.current;
-    gsap.timeline({ onComplete: () => setOpen(false) })
+    gsap.timeline({ onComplete: () => closePopup() })
       .to(discRef.current, { scale: 0.5, opacity: 0, duration: 0.3, ease: 'power2.in' })
       .to(overlayRef.current, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.6, ease: 'power3.inOut' }, 0.1);
   };
@@ -150,7 +169,7 @@ const RoundContact = () => {
     fetch(MAKE_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ full_name: data.name.trim(), phone, form_type: 'round_form', _token: 'eh-auto-2024', business_type: data.business.trim(), automation_type: 'custom' }),
+      body: JSON.stringify({ full_name: data.name.trim(), phone, form_type: 'popup_form', _token: 'eh-auto-2024', business_type: data.business.trim(), automation_type: 'custom' }),
     }).catch((err) => console.error('Make webhook error:', err));
     fetch(CRM_LEAD_CAPTURE_URL, {
       method: 'POST',
@@ -178,13 +197,10 @@ const RoundContact = () => {
   const current = STEPS[step];
   const progress = state === 'done' ? 1 : step / STEPS.length;
 
+  if (!open) return null;
+
   return (
     <>
-      <button ref={btnRef} type="button" className="lm-cta-round" onClick={openForm}>
-        <span ref={fillRef} className="lm-cta-fill" aria-hidden="true" />
-        <span ref={labelRef} className="lm-cta-label">דברו איתנו</span>
-      </button>
-
       {open && createPortal(
         <div ref={overlayRef} className="lm-rc" role="dialog" aria-modal="true" aria-label="שיחת היכרות">
           <button type="button" className="lm-rc-close" onClick={close} aria-label="סגירה">×</button>

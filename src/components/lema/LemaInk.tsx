@@ -1,3 +1,4 @@
+import './inkCanvas.css';
 import { useEffect, useRef } from 'react';
 import { mk, makeOil } from './oil';
 

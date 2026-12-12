@@ -1,0 +1,3 @@
+/* Shared interactive language for inner pages: pills that lean to the pointer and fill with a drop from where it entered. */
+[data-magnet] { position: relative; overflow: hidden; isolation: isolate; will-change: transform; border-radius: 999px; }
+[data-magnet] .pm-drop { position: absolute; z-index: -1; width: 240%; aspect-ratio: 1; border-radius: 50%; transform: scale(0); pointer-events: none; }
