@@ -79,7 +79,7 @@
 @keyframes lm-float { to { translate: 0 -18px; } }
 
 /* FAQ */
-.lm-lilac { background: var(--lm-lilac); padding: 16px; min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: var(--lm-ink); }
+.lm-lilac { background: #032824; padding: 16px; min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: #fff; }
 .lm-shot { position: relative; margin: 0; overflow: hidden; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,20,.1); box-shadow: 0 12px 28px rgba(20,20,20,.12); }
 .lm-shot img { position: absolute; max-width: none; height: auto; }
 .lm-q { border-top: 1px solid rgba(20,20,20,.14); }
