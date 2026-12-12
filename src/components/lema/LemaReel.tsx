@@ -159,6 +159,7 @@ const LemaReel = () => {
               <div className="lm-card-copy">
                 <strong>{card.group}</strong>
                 <p style={{ fontSize: '.78rem', lineHeight: 1.45 }}>{card.description}</p>
+                {card.location && <p className="lm-card-loc">{card.location}</p>}
                 {card.info.length > 0 && (
                   <ul className="lm-card-info">
                     {card.info.map((line) => <li key={line}>{line}</li>)}

@@ -36,6 +36,7 @@
 .lm-card-media .lm-card-bg { position: absolute; inset: 0; }
 .lm-card-media .lm-card-phone { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: auto; height: 74%; object-fit: contain; }
 .lm-card[data-active="1"][role="link"] { cursor: pointer; }
+.lm-card-loc { font-size: .72rem; font-weight: 500; opacity: .75; }
 .lm-card-info { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .7rem; line-height: 1.35; opacity: .85; }
 .lm-card-info li::before { content: '• '; }
 .lm-card-copy { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
@@ -111,6 +112,7 @@
   .lm-service { min-height: 240px; }
   .lm-card-body { grid-template-columns: 1fr 1fr; }
   .lm-card-copy p, .lm-card-info { display: none; }
+  .lm-card-copy .lm-card-loc { display: block; }
   .lm-cols { grid-template-columns: 1fr 1fr; }
   .lm-dial { grid-template-columns: 1fr; justify-items: center; min-height: 70vh; }
 }
