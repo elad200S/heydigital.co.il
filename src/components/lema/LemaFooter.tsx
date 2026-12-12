@@ -50,7 +50,7 @@ const LemaFooter = () => {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      // Orange, then purple, rise over the cyan footer as the page runs out.
+      // Teal, then dark green, rise over the cyan footer as the page runs out.
       gsap.timeline({ scrollTrigger: { trigger: footerRef.current, start: 'top 40%', end: 'bottom bottom', scrub: 0.4 } })
         .to('.lm-layer-orange', { yPercent: -50, ease: 'none' })
         .to('.lm-layer-purple', { yPercent: -28, ease: 'none' });
@@ -75,16 +75,16 @@ const LemaFooter = () => {
     <>
       <section className="lm-dial lm-wrap">
         <p className="lm-lead">יש לכם רעיון<br />או כאב ראש בעסק?</p>
-        <div className="lm-disc">
-          <span className="lm-disc-shine" aria-hidden="true" />
-          <button type="button" onClick={openPopup} style={{ position: 'relative' }}>דברו איתנו</button>
-        </div>
+        <button type="button" className="lm-cta-round" onClick={openPopup}>
+          <span>דברו איתנו</span>
+          <i aria-hidden="true">←</i>
+        </button>
         <p className="lm-lead">שיחת אפיון קצרה,<br />בחינם.</p>
       </section>
 
       <footer ref={footerRef} className="lm-footer">
-        <div className="lm-layer lm-layer-orange" style={{ background: 'var(--lm-orange)' }} aria-hidden="true" />
-        <div className="lm-layer lm-layer-purple" style={{ background: 'var(--lm-purple)' }} aria-hidden="true" />
+        <div className="lm-layer lm-layer-orange" style={{ background: '#18c6b5' }} aria-hidden="true" />
+        <div className="lm-layer lm-layer-purple" style={{ background: '#032824' }} aria-hidden="true" />
         <div className="lm-footer-content lm-wrap">
           <div className="lm-cols">
             <ul>
@@ -122,7 +122,7 @@ const LemaFooter = () => {
             </div>
           </div>
           <div>
-            <p className="lm-small" style={{ marginBottom: 16 }}>© {new Date().getFullYear()} HEY Digital. כל הזכויות שמורות.</p>
+            <p className="lm-small" style={{ marginBottom: 16, color: "#fff" }}>© {new Date().getFullYear()} HEY Digital. כל הזכויות שמורות.</p>
             <div className="lm-wordmark" aria-hidden="true">HEY DIGITAL</div>
           </div>
         </div>

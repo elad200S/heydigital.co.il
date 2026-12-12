@@ -91,13 +91,12 @@
 
 /* Dial + footer */
 .lm-dial { min-height: 90vh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; text-align: center; }
-.lm-disc { width: clamp(150px, 20vw, 280px); aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #141414 0 6px, #232323 6px 7px); display: grid; place-items: center; position: relative; }
-/* The whole record turns, label included. */
-.lm-disc { animation: lm-spin 8s linear infinite; }
-.lm-disc-shine { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: conic-gradient(transparent 0 60deg, rgba(255,255,255,.16) 100deg, transparent 140deg 240deg, rgba(255,255,255,.1) 280deg, transparent 320deg); }
-@keyframes lm-spin { to { transform: rotate(360deg); } }
-.lm-disc button { width: 38%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--lm-ink); font-size: .8rem; transition: transform .16s cubic-bezier(.23,1,.32,1); }
-.lm-disc button:active { transform: scale(.97); }
+.lm-cta-round { width: clamp(170px, 18vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #18c6b5; color: #032824; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: 1.15rem; font-weight: 600; position: relative; transition: transform .25s cubic-bezier(.23,1,.32,1), background-color .2s; }
+.lm-cta-round i { font-style: normal; font-size: 1.6rem; transition: transform .25s cubic-bezier(.23,1,.32,1); }
+.lm-cta-round::after { content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid #18c6b5; opacity: .5; animation: lm-ring 2.6s ease-out infinite; pointer-events: none; }
+@keyframes lm-ring { from { transform: scale(.92); opacity: .6; } to { transform: scale(1.18); opacity: 0; } }
+@media (hover: hover) { .lm-cta-round:hover { transform: scale(1.05); background: #7fe3d4; } .lm-cta-round:hover i { transform: translateX(-6px); } }
+.lm-cta-round:active { transform: scale(.97); }
 .lm-footer { position: relative; min-height: 100vh; overflow: hidden; background: var(--lm-cyan); }
 .lm-layer { position: absolute; inset: 0; transform: translateY(100%); }
 .lm-footer-content { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: 80px; }
@@ -105,7 +104,7 @@
 .lm-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .lm-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(20,20,20,.45); padding: 7px 0; font-size: .85rem; color: var(--lm-ink); }
 .lm-input::placeholder { color: rgba(20,20,20,.65); }
-.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; opacity: .14; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
+.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; color: #18c6b5; opacity: .45; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
 
 @media (max-width: 900px) {
   .lm-header nav { display: none; }
@@ -121,7 +120,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lm * { transition: none !important; }
-  .lm-disc, .lm-marquee-track { animation: none; }
+  .lm-cta-round::after, .lm-marquee-track { animation: none; }
   .lm-marquee { overflow-x: auto; }
   .lm-reel, .lm-values { height: auto; }
   .lm-reel-stage, .lm-values-stage { position: relative; }
