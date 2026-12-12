@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getAttribution } from '@/lib/attribution';
 import Section from '@/components/Section';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -103,6 +104,7 @@ const ContactSection = () => {
           phone: normalizedPhone,
           email: trimmedEmail || undefined,
           company_name: business,
+          ...getAttribution(),
         }),
       }).catch((err) => console.error('CRM lead-capture failed:', err));
 

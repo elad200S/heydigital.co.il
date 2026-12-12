@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getAttribution } from '@/lib/attribution';
 import { X, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { useToast } from '@/hooks/use-toast';
@@ -115,6 +116,7 @@ const ContactPopup = () => {
           phone: normalizedPhone,
           email: trimmedEmail || undefined,
           company_name: formData.business.trim() || undefined,
+          ...getAttribution(),
         }),
       }).catch((err) => console.error('CRM lead-capture failed:', err));
 
