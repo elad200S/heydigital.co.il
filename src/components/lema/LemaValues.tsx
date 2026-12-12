@@ -11,28 +11,38 @@ const STATEMENTS = [
   { tag: 'ותמיד', color: 'var(--lm-pink)', ink: '#141414', text: 'מה שבנינו ממשיך להימדד ולהשתפר גם אחרי שעלה לאוויר.' },
 ];
 
-// Pictures that drift around each statement. Each one is a tight crop of a mockup (cx, cy, cw in % of the 1000px source),
-// with its own size, shape and tilt. The last screen keeps them low, under the tag arc.
+// Pictures that drift around each statement. Every one is the screen itself (no coloured backdrop) in the same frame,
+// at a similar size, and each statement gets the work that matches what it says.
+// crop = [x, y, width] in % of the 1000px source.
 type Float = { src: string; w: number; ratio: number; crop: [number, number, number]; rot: number; at: React.CSSProperties };
 const [PRACHEI, PARQUETOP, ANTON, BOT, CRM, AUTOMATION] = WORK.map((w) => w.image as string);
 
+const SITE = { ratio: 2.1, crop: [4, 33.8, 64] as [number, number, number] };
+const LEADS = { src: CRM, ratio: 2.4, crop: [25, 40, 70] as [number, number, number] };
+const DASH = { src: CRM, ratio: 1.9, crop: [3, 11, 70] as [number, number, number] };
+const MAKE = { src: AUTOMATION, ratio: 1.7, crop: [17, 9, 66] as [number, number, number] };
+const CHAT = { src: BOT, ratio: 0.86, crop: [9.5, 33.5, 34] as [number, number, number] };
+
 const FLOATS: Float[][] = [
+  // systems that bring customers and work for you
   [
-    { src: ANTON, w: 17, ratio: 1.65, crop: [0, 31, 73], rot: -4, at: { left: '5%', top: '13%' } },
-    { src: BOT, w: 9.5, ratio: 0.88, crop: [8, 32, 38], rot: 5, at: { right: '9%', top: '16%' } },
-    { src: CRM, w: 14, ratio: 1.5, crop: [24, 39, 72], rot: 3, at: { left: '21%', bottom: '7%' } },
-    { src: PARQUETOP, w: 11, ratio: 1.9, crop: [4, 33, 65], rot: -3, at: { right: '19%', bottom: '12%' } },
+    { ...LEADS, w: 20.3, rot: -3, at: { left: '5%', top: '13%' } },
+    { ...CHAT, w: 11.6, rot: 4, at: { right: '9%', top: '15%' } },
+    { ...MAKE, w: 17.4, rot: 3, at: { left: '20%', bottom: '8%' } },
+    { ...DASH, w: 17.4, rot: -2, at: { right: '18%', bottom: '11%' } },
   ],
+  // understand the business first: the sites we built
   [
-    { src: AUTOMATION, w: 13, ratio: 1.3, crop: [17, 9, 66], rot: 4, at: { right: '5%', top: '12%' } },
-    { src: PRACHEI, w: 15, ratio: 1.5, crop: [0, 31, 73], rot: -5, at: { left: '8%', top: '21%' } },
-    { src: BOT, w: 8, ratio: 0.88, crop: [8, 32, 38], rot: -6, at: { right: '23%', bottom: '8%' } },
-    { src: ANTON, w: 10, ratio: 1.9, crop: [4, 33, 65], rot: 3, at: { left: '17%', bottom: '12%' } },
+    { src: ANTON, ...SITE, w: 20.3, rot: 3, at: { right: '5%', top: '14%' } },
+    { src: PRACHEI, ...SITE, w: 18.85, rot: -4, at: { left: '8%', top: '22%' } },
+    { src: PARQUETOP, ...SITE, w: 17.4, rot: 2, at: { right: '21%', bottom: '9%' } },
+    { ...CHAT, w: 10.875, rot: -5, at: { left: '17%', bottom: '10%' } },
   ],
+  // measured and improved after launch
   [
-    { src: CRM, w: 15, ratio: 1.5, crop: [24, 39, 72], rot: -3, at: { left: '5%', bottom: '15%' } },
-    { src: PRACHEI, w: 10.5, ratio: 1.9, crop: [4, 33, 65], rot: 4, at: { right: '6%', bottom: '19%' } },
-    { src: PARQUETOP, w: 12.5, ratio: 1.65, crop: [0, 31, 73], rot: -2, at: { left: '39%', bottom: '4%' } },
+    { ...DASH, w: 20.3, rot: -3, at: { left: '5%', bottom: '15%' } },
+    { ...LEADS, w: 18.85, rot: 3, at: { right: '6%', bottom: '19%' } },
+    { ...MAKE, w: 15.95, rot: -2, at: { left: '40%', bottom: '4%' } },
   ],
 ];
 
@@ -91,7 +101,7 @@ const LemaValues = () => {
               <figure
                 key={n}
                 className="lm-float"
-                style={{ ...float.at, width: `clamp(84px, ${float.w}vw, ${float.w * 15}px)`, aspectRatio: String(float.ratio), rotate: `${float.rot}deg`, animationDelay: `${n * -1.6}s` }}
+                style={{ ...float.at, width: `clamp(84px, ${float.w}vw, ${float.w * 17}px)`, aspectRatio: String(float.ratio), rotate: `${float.rot}deg`, animationDelay: `${n * -1.6}s` }}
               >
                 <img
                   src={float.src}

@@ -73,7 +73,7 @@
 .lm-burst { position: absolute; left: 50%; top: 50%; font-size: clamp(.75rem, 1.2vw, 1rem); padding: 3px 10px; white-space: nowrap; }
 
 /* Pictures drifting around the value statements */
-.lm-float { position: absolute; margin: 0; overflow: hidden; border-radius: 6px; box-shadow: 0 18px 40px rgba(3,40,36,.18); animation: lm-float 5s ease-in-out infinite alternate; }
+.lm-float { position: absolute; margin: 0; overflow: hidden; border-radius: 10px; background: #fff; border: 1px solid rgba(20,20,20,.1); box-shadow: 0 18px 40px rgba(20,20,20,.14); animation: lm-float 5s ease-in-out infinite alternate; }
 .lm-statement > :not(.lm-float) { position: relative; z-index: 1; }
 .lm-float img { position: absolute; max-width: none; height: auto; }
 @keyframes lm-float { to { translate: 0 -18px; } }
