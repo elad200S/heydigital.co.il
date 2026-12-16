@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getAttribution } from "@/lib/attribution";
 import { ArrowLeft, CheckCircle2, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -15,11 +15,15 @@ const DB_AUTOMATION_TYPES = new Set(['leads', 'quotes', 'scheduling', 'data', 'c
 const toDbAutomationType = (value: string) => (DB_AUTOMATION_TYPES.has(value) ? value : 'custom');
 
 import { SEOHead, LocalBusinessSchema } from "@/lib/seo";
+import LemaInk from "@/components/lema/LemaInk";
+import { usePageMotion } from "@/components/lema/usePageMotion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
 import Section from "@/components/Section";
 
 const Contact = () => {
+  const mainRef = useRef<HTMLElement>(null);
+  usePageMotion(mainRef);
   const { toast } = useToast();
   const [formData, setFormData] = useState({ name: "", phone: "", email: "", business: "", automationType: "" });
   const [honeypot, setHoneypot] = useState("");
@@ -140,8 +144,9 @@ const Contact = () => {
       <LocalBusinessSchema />
 
       <Navbar />
+      <LemaInk />
 
-      <main className="bg-background min-h-screen pt-16">
+      <main ref={mainRef} className="bg-background min-h-screen pt-16">
         <section className="py-16 md:py-24 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
           <div className="container relative z-10">
             <div className="max-w-3xl">

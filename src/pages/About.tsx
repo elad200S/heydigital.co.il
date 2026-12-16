@@ -3,6 +3,8 @@ import { useLayoutEffect, useRef } from 'react';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { SEOHead, BreadcrumbSchema, PersonSchema } from '@/lib/seo';
+import LemaInk from '@/components/lema/LemaInk';
+import { usePageMotion } from '@/components/lema/usePageMotion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/sections/Footer';
 import gsap from 'gsap';
@@ -51,6 +53,8 @@ const highlights = [
 const About = () => {
   const { openPopup } = useContactPopup();
 
+  const mainRef = useRef<HTMLElement>(null);
+  usePageMotion(mainRef, { reveals: false });
   const heroRef = useRef<HTMLElement>(null);
   const founderRef = useRef<HTMLElement>(null);
   const brandRef = useRef<HTMLElement>(null);
@@ -153,8 +157,9 @@ const About = () => {
       <PersonSchema />
 
       <Navbar />
+      <LemaInk />
 
-      <main className="bg-background min-h-screen pt-16">
+      <main ref={mainRef} className="bg-background min-h-screen pt-16">
         <section ref={heroRef} className="pt-16 pb-20 md:pt-24 md:pb-28 bg-background" dir="rtl">
           <div className="container">
             <div className="max-w-3xl">

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useRef } from 'react';
 import { ArrowLeft, Building2, Users, GraduationCap, Home, ShoppingCart } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { SEOHead, BreadcrumbSchema } from '@/lib/seo';
+import LemaInk from '@/components/lema/LemaInk';
+import { usePageMotion } from '@/components/lema/usePageMotion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/sections/Footer';
 import Section from '@/components/Section';
@@ -45,6 +48,8 @@ const industries = [
 ];
 
 const Industries = () => {
+  const mainRef = useRef<HTMLElement>(null);
+  usePageMotion(mainRef);
   const { openPopup } = useContactPopup();
   return (
     <>
@@ -59,8 +64,9 @@ const Industries = () => {
       ]} />
 
       <Navbar />
+      <LemaInk />
 
-      <main className="bg-background min-h-screen pt-16">
+      <main ref={mainRef} className="bg-background min-h-screen pt-16">
         <section className="pt-8 pb-20 md:py-28 relative overflow-hidden bg-gradient-to-b from-primary-light/50 to-background">
           <div className="container relative z-10">
             <div className="max-w-3xl">

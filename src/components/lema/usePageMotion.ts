@@ -9,7 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
  * The home page's motion, for inner pages: headings and card grids blur in as they arrive,
  * and the call-to-action pills lean to the pointer and fill with a drop of colour.
  */
-export const usePageMotion = (root: RefObject<HTMLElement>) => {
+export const usePageMotion = (root: RefObject<HTMLElement>, opts: { reveals?: boolean } = {}) => {
+  const reveals = opts.reveals !== false;
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -17,7 +18,7 @@ export const usePageMotion = (root: RefObject<HTMLElement>) => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const cleanups: (() => void)[] = [];
     const ctx = gsap.context(() => {
-      if (!reduce) {
+      if (!reduce && reveals) {
         gsap.utils.toArray<HTMLElement>('h2, h3', el).forEach((h) => {
           gsap.fromTo(h, { opacity: 0, y: 28, filter: 'blur(10px)' }, {
             opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out',
@@ -36,6 +37,7 @@ export const usePageMotion = (root: RefObject<HTMLElement>) => {
 
       if (reduce || !fine) return;
       gsap.utils.toArray<HTMLElement>('.cta-gradient, .btn-outline', el).forEach((btn) => {
+        if (btn.classList.contains('w-full')) return;
         btn.setAttribute('data-magnet', '');
         const light = btn.classList.contains('cta-gradient');
         const drop = document.createElement('span');
@@ -76,5 +78,5 @@ export const usePageMotion = (root: RefObject<HTMLElement>) => {
       cleanups.forEach((fn) => fn());
       ctx.revert();
     };
-  }, [root]);
+  }, [root, reveals]);
 };
