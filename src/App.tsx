@@ -5,7 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import ChatBot from "@/components/ChatBot/ChatBot";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import CookieConsent from "@/components/CookieConsent";
-import Navbar from "@/components/Navbar";
+import LemaHeader from "@/components/lema/LemaHeader";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, useEffect, lazy, Suspense } from "react";
@@ -184,7 +184,7 @@ const NavbarWrapper = () => {
   const { pathname } = useLocation();
   // The home page renders its own header (components/lema/LemaHeader).
   if (pathname === '/' || ADMIN_ROUTES.some(r => pathname.startsWith(r))) return null;
-  return <Navbar />;
+  return <div className="lm lm-inner" dir="rtl"><LemaHeader /></div>;
 };
 
 const RoutesWithTransition = () => {

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
+import './lema.css';
 
 const LINKS = [
   { label: 'פתרונות', href: '/solutions' },

@@ -17,6 +17,8 @@ export const usePageMotion = (root: RefObject<HTMLElement>, opts: { reveals?: bo
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const cleanups: (() => void)[] = [];
+    el.classList.add('pm-root');
+    cleanups.push(() => el.classList.remove('pm-root'));
     const ctx = gsap.context(() => {
       if (!reduce && reveals) {
         gsap.utils.toArray<HTMLElement>('h2, h3', el).forEach((h) => {
