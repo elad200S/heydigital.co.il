@@ -42,11 +42,11 @@ const ReelGhost = () => {
       const top = (H - lh * LINES.length) / 2;
       const draw = (c: HTMLCanvasElement, mode: 'outline' | 'fill' | 'edge') => {
         const x = c.getContext('2d')!;
-        x.font = `600 ${size}px Heebo, sans-serif`;
+        x.font = `400 ${size}px "Rubik Marker Hatch", Heebo, sans-serif`;
         x.direction = 'rtl';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
-        (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.04 * size}px`;
+        (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.01 * size}px`;
         if (mode === 'outline') {
           const g = x.createLinearGradient(0, 0, W, 0);
           g.addColorStop(0, 'rgba(120,160,255,.17)');
@@ -145,7 +145,7 @@ const ReelGhost = () => {
     const onLeave = () => { last = null; };
 
     build();
-    document.fonts?.ready.then(() => { if (!disposed) build(); });
+    Promise.all([document.fonts?.load('400 100px "Rubik Marker Hatch"', 'אוטומציה'), document.fonts?.ready]).then(() => { if (!disposed) build(); });
     const ro = new ResizeObserver(build);
     ro.observe(stage);
     if (fine) {
