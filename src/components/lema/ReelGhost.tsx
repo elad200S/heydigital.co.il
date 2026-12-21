@@ -37,7 +37,11 @@ const ReelGhost = () => {
       H = Math.round(stage.clientHeight * dpr);
       if (!W || !H) return;
       [canvas, comp, brush, outline, textMask, edge, haze, rim].forEach((c) => { c.width = W; c.height = H; });
-      const size = H * 0.29;
+      // Size by height, but never wider than the screen (phones are tall and narrow).
+      const probe = outline.getContext('2d')!;
+      probe.font = '400 100px "Rubik Marker Hatch", Heebo, sans-serif';
+      const widest = Math.max(...LINES.map((l) => probe.measureText(l).width)) || 1;
+      const size = Math.min(H * 0.29, (W * 0.92 / widest) * 100);
       const lh = size * 0.86;
       const top = (H - lh * LINES.length) / 2;
       const draw = (c: HTMLCanvasElement, mode: 'outline' | 'fill' | 'edge') => {
