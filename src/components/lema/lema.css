@@ -241,13 +241,12 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 /* Hand-drawn wobble: each letter flips between a few slightly different poses. */
 .lm-ch { display: inline-block; animation: lm-boil .66s steps(1) infinite; }
 @keyframes lm-boil { 0% { rotate: -.6deg; translate: 0 .5px; } 33% { rotate: .5deg; translate: .5px -.5px; } 66% { rotate: -.3deg; translate: -.5px .4px; } }
-@media (max-width: 640px) { .lm-intro { font-size: 12.4vw; } .lm-intro-line { flex-wrap: wrap; justify-content: center; row-gap: .04em; } }
 .lm-intro-hint { position: absolute; z-index: 130; left: 50%; bottom: 28px; translate: -50% 0; font-size: .8rem; letter-spacing: .08em; color: #fff; opacity: 1; pointer-events: none; }
 
 .lm-burst-group { display: contents; }
 @media (max-width: 600px) {
-  .lm-intro { font-size: min(9.6vw, 2.6rem); line-height: 1.12; gap: .08em; }
-  .lm-intro-line { justify-content: center; gap: .22em; white-space: nowrap; }
+  .lm-intro { font-size: 12.4vw; line-height: 1.12; gap: .08em; }
+  .lm-intro-line { justify-content: center; flex-wrap: wrap; gap: .04em .22em; }
   .lm-intro-word { flex: none; overflow-wrap: normal; }
 
   /* Preserve the desktop arc order. Fade each tag in at its own point. */
