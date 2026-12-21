@@ -208,6 +208,64 @@ const LemaReel = () => {
     };
   }, []);
 
+  // Letters of the opening headline are pushed away by the pointer and settle back.
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const chars = Array.from(stage.querySelectorAll<HTMLElement>('.lm-ch'));
+    const move = chars.map((c) => ({
+      x: gsap.quickTo(c, 'x', { duration: 0.55, ease: 'power3.out' }),
+      y: gsap.quickTo(c, 'y', { duration: 0.55, ease: 'power3.out' }),
+    }));
+    const RADIUS = 170;
+    const PUSH = 34;
+    let px = 0;
+    let py = 0;
+    let inside = false;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      chars.forEach((c, i) => {
+        // Measure from where the letter rests, so its own push doesn't feed back into the distance.
+        const r = c.getBoundingClientRect();
+        const cx = r.left + r.width / 2 - Number(gsap.getProperty(c, 'x'));
+        const cy = r.top + r.height / 2 - Number(gsap.getProperty(c, 'y'));
+        const dx = cx - px;
+        const dy = cy - py;
+        const d = Math.hypot(dx, dy);
+        if (inside && d > 0 && d < RADIUS) {
+          const f = (1 - d / RADIUS) ** 2 * PUSH;
+          move[i].x((dx / d) * f);
+          move[i].y((dy / d) * f);
+        } else {
+          move[i].x(0);
+          move[i].y(0);
+        }
+      });
+    };
+    const onMove = (e: PointerEvent) => {
+      px = e.clientX;
+      py = e.clientY;
+      inside = true;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    const onLeave = () => {
+      inside = false;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    stage.addEventListener('pointermove', onMove, { passive: true });
+    stage.addEventListener('pointerleave', onLeave);
+    return () => {
+      stage.removeEventListener('pointermove', onMove);
+      stage.removeEventListener('pointerleave', onLeave);
+      if (raf) cancelAnimationFrame(raf);
+      gsap.killTweensOf(chars);
+      gsap.set(chars, { clearProps: 'x,y' });
+    };
+  }, []);
+
   return (
     <section ref={trackRef} id="work" className="lm-reel" aria-label="עבודות נבחרות">
       <div ref={stageRef} className="lm-reel-stage">
@@ -223,7 +281,13 @@ const LemaReel = () => {
         <div className="lm-intro" aria-hidden="true">
           {INTRO_LINES.map((line) => (
             <div key={line.join(' ')} className="lm-intro-line">
-              {line.map((word) => <span key={word} className="lm-intro-word">{word}</span>)}
+              {line.map((word) => (
+                <span key={word} className="lm-intro-word">
+                  {Array.from(word).map((ch, i) => (
+                    <span key={i} className="lm-ch" style={{ animationDelay: `-${((i * 7 + word.length * 3) % 10) / 14}s` }}>{ch}</span>
+                  ))}
+                </span>
+              ))}
             </div>
           ))}
         </div>
