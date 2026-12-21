@@ -40,17 +40,20 @@ const ReelGhost = () => {
       // Size by height, but never wider than the screen (phones are tall and narrow).
       const probe = outline.getContext('2d')!;
       probe.font = '400 100px "Rubik Marker Hatch", Heebo, sans-serif';
-      const widest = Math.max(...LINES.map((l) => probe.measureText(l).width)) || 1;
-      const size = Math.min(H * 0.29, (W * 0.92 / widest) * 100);
-      const lh = size * 0.86;
-      const top = (H - lh * LINES.length) / 2;
+      const widths = LINES.map((l) => probe.measureText(l).width || 1);
+      const portrait = W < H * 0.9;
+      const dSize = Math.min(H * 0.29, (W * 0.92 / Math.max(...widths)) * 100);
+      const dLh = dSize * 0.86;
+      const dTop = (H - dLh * LINES.length) / 2;
+      // Phones: every word is stretched to the full width and the three words share the full height.
+      const layout = LINES.map((l, i) => portrait
+        ? { l, size: Math.min((W * 0.94 / widths[i]) * 100, (H / LINES.length) * 1.05), y: (i + 0.5) * (H / LINES.length) }
+        : { l, size: dSize, y: dTop + (i + 0.5) * dLh });
       const draw = (c: HTMLCanvasElement, mode: 'outline' | 'fill' | 'edge') => {
         const x = c.getContext('2d')!;
-        x.font = `400 ${size}px "Rubik Marker Hatch", Heebo, sans-serif`;
         x.direction = 'rtl';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
-        (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.01 * size}px`;
         if (mode === 'outline') {
           const g = x.createLinearGradient(0, 0, W, 0);
           g.addColorStop(0, 'rgba(120,160,255,.17)');
@@ -66,8 +69,9 @@ const ReelGhost = () => {
           x.lineWidth = 2.6 * dpr;
         }
         if (mode === 'fill') x.fillStyle = '#fff';
-        LINES.forEach((l, i) => {
-          const y = top + (i + 0.5) * lh;
+        layout.forEach(({ l, size, y }) => {
+          x.font = `400 ${size}px "Rubik Marker Hatch", Heebo, sans-serif`;
+          (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.01 * size}px`;
           if (mode === 'fill') x.fillText(l, W / 2, y);
           else x.strokeText(l, W / 2, y);
         });
