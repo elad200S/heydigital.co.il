@@ -113,9 +113,11 @@ const LemaValues = () => {
             ))}
           </div>
         ))}
-        {TAGS.map((tag) => (
-          <span key={tag.label} className="lm-burst" style={{ background: tag.color, opacity: 0 }} aria-hidden="true">{tag.label}</span>
-        ))}
+        <div className="lm-burst-group">
+          {TAGS.map((tag) => (
+            <span key={tag.label} className="lm-burst" style={{ background: tag.color, opacity: 0 }} aria-hidden="true">{tag.label}</span>
+          ))}
+        </div>
       </div>
     </section>
   );

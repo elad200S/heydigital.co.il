@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from 'react';
+import { type CSSProperties, useLayoutEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -135,12 +136,17 @@ const LemaReel = () => {
     const stage = stageRef.current!;
     const cards = Array.from(stage.querySelectorAll<HTMLElement>('.lm-card'));
     const last = cards.length - 1;
+    const copy = cards.map(card => card.querySelector<HTMLElement>('.lm-card-copy')!);
     const words = Array.from(stage.querySelectorAll<HTMLElement>('.lm-intro-word'));
     const hint = stage.querySelector<HTMLElement>('.lm-intro-hint');
     const title = stage.querySelector<HTMLElement>('h1');
     // Each word's offset from the middle of the screen decides which way it flies.
     let base: { dx: number; dy: number }[] = [];
+    let vh: number;
+    let cardH: number;
     const measure = () => {
+      vh = stage.clientHeight;
+      cardH = cards[0].offsetHeight;
       gsap.set(words, { clearProps: 'transform,opacity' });
       const sr = stage.getBoundingClientRect();
       base = words.map((w) => {
@@ -153,8 +159,6 @@ const LemaReel = () => {
     // Two layouts blended by scroll: an even stack of strips, then a rolodex
     // where one card stands upright and its neighbours fold away.
     const render = (progress: number) => {
-      const vh = stage.clientHeight;
-      const cardH = cards[0].offsetHeight;
       const cp = clamp(0, 1, (progress - CARDS_START) / (1 - CARDS_START));
       const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, cp / 0.18));
       const t = clamp(0, 1, progress / INTRO_END);
@@ -172,21 +176,33 @@ const LemaReel = () => {
       });
       if (hint) hint.style.opacity = String(1 - clamp(0, 1, t / 0.3));
       if (title) title.style.opacity = String(clamp(0, 1, (t - 0.7) / 0.3));
-      // Linear, so cards glide continuously instead of stopping and jumping.
-      const focus = clamp(0, 1, (cp - 0.16) / 0.8) * last;
+      // Slow near each upright project without snapping or overriding scroll.
+      const position = clamp(0, 1, (cp - 0.16) / 0.8) * last;
+      const cycle = 2 * Math.PI;
+      const focus = position - 0.62 * Math.sin(position * cycle) / cycle;
 
       cards.forEach((card, i) => {
         const d = i - focus;
-        const turn = clamp(-1, 1, d);
+        // The departing card recedes first. Its successor lifts over it
+        // and settles flat. Both poses follow scroll, including in reverse.
+        const distance = Math.min(1, Math.abs(d));
+        const tilt = distance * distance * (3 - 2 * distance);
+        const lift = 4 * tilt * (1 - tilt);
+        const incoming = d > 0;
         const stackY = (i / last - 0.5) * vh * 0.68 + cardH * 0.32;
-        // Cards still to come sit fully below the upright one, so layering never has to swap.
-        const focusY = turn * cardH * (d > 0 ? 0.74 : 0.56) + d * vh * 0.028;
-        card.dataset.active = blend > 0.9 && Math.abs(d) < 0.5 ? '1' : '';
+        const focusY = cardH * (incoming ? 0.78 * tilt - 0.14 * lift : -0.58 * tilt + 0.13 * lift)
+          + d * vh * 0.028;
+        const depth = incoming ? 0.12 * lift : -0.32 * tilt - 0.18 * lift;
+        const reveal = incoming ? tilt * blend : 0;
+        gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
+        card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
         gsap.set(card, {
           y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.35,
+          z: depth * cardH * blend,
           scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.9 + 0.1 * arrive),
-          opacity: arrive,
-          rotationX: gsap.utils.interpolate(-14, -turn * 60, blend),
+          opacity: arrive * (incoming ? 1 : 1 - 0.48 * tilt * blend),
+          rotationX: gsap.utils.interpolate(-14, (incoming ? -60 : 60) * tilt, blend),
+          rotationY: (incoming ? -6 : 7) * lift * blend,
           zIndex: i,
         });
       });
@@ -198,7 +214,7 @@ const LemaReel = () => {
     const tween = gsap.to(state, {
       progress: 1,
       ease: 'none',
-      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => { measure(); render(state.progress); } },
+      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.55, onRefresh: () => { measure(); render(state.progress); } },
       onUpdate: () => render(state.progress),
     });
     render(state.progress);
@@ -233,7 +249,7 @@ const LemaReel = () => {
           <article
             key={card.name}
             className="lm-card"
-            style={{ background: THEMES[i].bg, color: THEMES[i].fg }}
+            style={{ '--card-color': THEMES[i].bg, color: THEMES[i].fg } as CSSProperties}
             role={card.url || card.path ? 'link' : undefined}
             tabIndex={card.url || card.path ? 0 : undefined}
             aria-label={card.url || card.path ? `פתיחת ${card.name}` : undefined}
@@ -243,7 +259,10 @@ const LemaReel = () => {
           >
             <div className="lm-card-bar">
               <strong>{(card.url || card.path) && <i className="lm-arrow" aria-hidden="true">←</i>}{card.name}</strong>
-              <span dir="ltr">{card.domain ? `${card.domain} ↗` : ''}</span>
+              <span dir="ltr" className="inline-flex items-center gap-1">
+                {card.domain}
+                {card.domain && <ArrowUpRight size="1em" aria-hidden="true" />}
+              </span>
             </div>
             <div className="lm-card-body">
               <div className="lm-card-copy">
