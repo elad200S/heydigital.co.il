@@ -39,7 +39,7 @@ const ReelGhost = () => {
       [canvas, comp, brush, outline, textMask, edge, haze, rim].forEach((c) => { c.width = W; c.height = H; });
       // Size by height, but never wider than the screen (phones are tall and narrow).
       const probe = outline.getContext('2d')!;
-      probe.font = '400 100px "Rubik Marker Hatch", Heebo, sans-serif';
+      probe.font = '900 100px Heebo, sans-serif';
       const widths = LINES.map((l) => probe.measureText(l).width || 1);
       const portrait = W < H * 0.9;
       const dSize = Math.min(H * 0.29, (W * 0.92 / Math.max(...widths)) * 100);
@@ -56,8 +56,8 @@ const ReelGhost = () => {
         x.textBaseline = 'middle';
         if (mode === 'outline') {
           const g = x.createLinearGradient(0, 0, W, 0);
-          g.addColorStop(0, 'rgba(120,160,255,.17)');
-          g.addColorStop(1, 'rgba(255,150,120,.17)');
+          g.addColorStop(0, 'rgba(0,240,248,.2)');
+          g.addColorStop(1, 'rgba(120,160,255,.16)');
           x.strokeStyle = g;
           x.lineWidth = 1.5 * dpr;
         }
@@ -70,7 +70,7 @@ const ReelGhost = () => {
         }
         if (mode === 'fill') x.fillStyle = '#fff';
         layout.forEach(({ l, size, y }) => {
-          x.font = `400 ${size}px "Rubik Marker Hatch", Heebo, sans-serif`;
+          x.font = `900 ${size}px Heebo, sans-serif`;
           (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.01 * size}px`;
           if (mode === 'fill') x.fillText(l, W / 2, y);
           else x.strokeText(l, W / 2, y);
@@ -153,7 +153,7 @@ const ReelGhost = () => {
     const onLeave = () => { last = null; };
 
     build();
-    Promise.all([document.fonts?.load('400 100px "Rubik Marker Hatch"', 'אוטומציה'), document.fonts?.ready]).then(() => { if (!disposed) build(); });
+    Promise.all([document.fonts?.load('900 100px Heebo', 'אוטומציה'), document.fonts?.ready]).then(() => { if (!disposed) build(); });
     const ro = new ResizeObserver(build);
     ro.observe(stage);
     if (fine) {
