@@ -25,8 +25,8 @@ const LemaHeader = () => {
   return (
     <>
       <header className="lm-header lm-wrap">
-        <Link to="/" className="lm-chip">
-          <img src="/logo-hey.png" alt="HEY Digital" style={{ height: 24, width: 'auto' }} />
+        <Link to="/" className="lm-chip lm-logo-chip">
+          <img src="/logo-hey-new.png" alt="HEY Digital" width={296} height={108} />
         </Link>
         <nav aria-label="ניווט ראשי">
           {LINKS.map((link) => (

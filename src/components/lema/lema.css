@@ -18,6 +18,8 @@
 .lm-header { position: fixed; inset: 0 0 auto 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .lm-header nav { display: flex; gap: 6px; }
 .lm-chip { background: #fff; color: var(--lm-ink); border: 1px solid rgba(20,20,20,.1); font-size: .76rem; padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
+.lm-chip.lm-logo-chip { padding: 0; border: 0; background: #020a12; border-radius: 8px; overflow: hidden; line-height: 0; }
+.lm-logo-chip img { height: 40px; width: auto; display: block; }
 .lm-menu { position: fixed; inset: 0; z-index: 10050; background: var(--lm-paper); display: flex; flex-direction: column; padding: 16px; overflow-y: auto; }
 .lm-menu a { font-size: 2rem; padding: 10px 0; border-bottom: 1px solid rgba(20,20,20,.12); }
 
