@@ -15,6 +15,7 @@ import { useScrollSkew } from '@/hooks/useScrollSkew';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import { useState, useEffect, useRef } from 'react';
 import type { SolutionPageData } from '@/components/SolutionPageLayout';
+import HeroSpinCard from '@/components/HeroSpinCard';
 
 /**
  * Editorial / portfolio treatment for the "Websites" pillar (web-development,
@@ -200,6 +201,7 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
               </div>
 
               <div ref={heroRef} className="flex-1 w-full max-w-md md:mt-6">
+                <HeroSpinCard messages={data.hero.heroBackMessages ?? []}>
                 <BrowserFrame url={`heydigital.co.il`}>
                   {data.hero.heroImage ? (
                     <img
@@ -221,11 +223,7 @@ const WebsiteShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
                     </div>
                   )}
                 </BrowserFrame>
-                {data.hero.heroBackMessages?.[0] && (
-                  <p className="text-xs text-muted-foreground mt-4 leading-relaxed text-center">
-                    ✦ {data.hero.heroBackMessages[0]}
-                  </p>
-                )}
+                </HeroSpinCard>
               </div>
             </div>
           </div>

@@ -12,6 +12,7 @@ import RevealText from '@/components/RevealText';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import type { SolutionPageData } from '@/components/SolutionPageLayout';
+import HeroSpinCard from '@/components/HeroSpinCard';
 
 /**
  * Video/social treatment for the "AI videos & social" pillar — its own
@@ -179,12 +180,9 @@ const VideoSocialShowcaseLayout = ({ data }: { data: SolutionPageData }) => {
               </div>
 
               <div className="flex-1 w-full max-w-[280px] mx-auto">
-                <PhoneFrame gradient={['hsl(160,55%,82%)', 'hsl(195,60%,64%)']} caption="" index={0} />
-                {data.hero.heroBackMessages?.[0] && (
-                  <p className="text-xs text-muted-foreground mt-4 leading-relaxed text-center">
-                    ✦ {data.hero.heroBackMessages[0]}
-                  </p>
-                )}
+                <HeroSpinCard messages={data.hero.heroBackMessages ?? []}>
+                  <PhoneFrame gradient={['hsl(160,55%,82%)', 'hsl(195,60%,64%)']} caption="" index={0} />
+                </HeroSpinCard>
               </div>
             </div>
           </div>
