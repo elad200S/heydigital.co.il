@@ -1,8 +1,8 @@
 /* Home page — LE:MA-style layout. Everything is scoped under .lm */
-.lm { --lm-ink: #141414; --lm-paper: #fdfdfc; --lm-grey: #f1f1ef; --lm-lilac: #d3ccfb; --lm-cyan: #cdf1ee; --lm-orange: #ff7a1a; --lm-purple: #b88ad9; --lm-pink: #ff7bc1; --lm-green: #a8f29a; --lm-sky: #66d0f4; --lm-yellow: #ffe14d;
+.lm { --lm-ink: #04121c; --lm-paper: #fdfdfc; --lm-grey: #f1f1ef; --lm-lilac: #d3ccfb; --lm-cyan: #cdf1ee; --lm-orange: #ff7a1a; --lm-purple: #b88ad9; --lm-pink: #ff7bc1; --lm-green: #a8f29a; --lm-sky: #66d0f4; --lm-yellow: #ffe14d;
   background: var(--lm-paper); color: var(--lm-ink); font-family: 'Heebo', 'Assistant', sans-serif; }
 .lm section { padding: 0; }
-.lm h1, .lm h2, .lm h3 { font-family: 'Heebo', sans-serif; font-weight: 500; letter-spacing: -0.025em; color: var(--lm-ink); margin: 0; }
+.lm h1, .lm h2, .lm h3 { font-family: 'Heebo', sans-serif; font-weight: 800; letter-spacing: -0.025em; color: var(--lm-ink); margin: 0; }
 .lm p { margin: 0; font-family: 'Heebo', sans-serif; }
 .lm button { font-family: 'Heebo', sans-serif; font-weight: 500; }
 .lm .lm-wrap { padding-inline: clamp(16px, 2.2vw, 36px); }
@@ -11,13 +11,17 @@
 .lm-small { font-size: .8rem; line-height: 1.5; opacity: .7; }
 .lm-tag { display: inline-block; background: var(--lm-ink); color: #fff; font-size: .68rem; padding: 3px 8px; }
 .lm-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(20,20,20,.18); background: #fff; color: var(--lm-ink); font-size: .78rem; padding: 7px 14px; border-radius: 2px; transition: background-color .2s, color .2s, transform .16s cubic-bezier(.23,1,.32,1); }
-@media (hover: hover) { .lm-btn:hover { background: var(--lm-ink); color: #fff; } }
+@media (hover: hover) { .lm-btn:hover { background: var(--lm-ink); color: #00f0f8; } }
 .lm-btn:active { transform: scale(.97); }
 
 /* Header */
 .lm-header { position: fixed; inset: 0 0 auto 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .lm-header nav { display: flex; gap: 6px; }
 .lm-chip { background: #fff; color: var(--lm-ink); border: 1px solid rgba(20,20,20,.1); font-size: .76rem; padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
+/* Header + hero buttons: dark navy glass with a thin cyan edge, to sit with the logo */
+.lm-header .lm-chip:not(.lm-logo-chip), .lm-header .lm-btn, .lm-reel-stage .lm-btn { background: rgba(2,10,18,.9); color: #fff; border: 1px solid rgba(0,240,248,.32); border-radius: 8px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .2s, color .2s, background-color .2s, transform .16s cubic-bezier(.23,1,.32,1); }
+.lm-header .lm-chip.lm-logo-chip { border: 1px solid rgba(0,240,248,.32); }
+@media (hover: hover) { .lm-header .lm-chip:not(.lm-logo-chip):hover, .lm-header .lm-btn:hover, .lm-reel-stage .lm-btn:hover { background: #020a12; color: #00f0f8; border-color: #00f0f8; } }
 .lm-chip.lm-logo-chip { padding: 0; border: 0; background: #020a12; border-radius: 8px; overflow: hidden; line-height: 0; }
 .lm-logo-chip img { height: 40px; width: auto; display: block; }
 .lm-menu { position: fixed; inset: 0; z-index: 10050; background: var(--lm-paper); display: flex; flex-direction: column; padding: 16px; overflow-y: auto; }
@@ -177,7 +181,7 @@
 .lm-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .lm-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(20,20,20,.45); padding: 7px 0; font-size: .85rem; color: var(--lm-ink); }
 .lm-input::placeholder { color: rgba(20,20,20,.65); }
-.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; color: #18c6b5; opacity: .45; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
+.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; color: #00d6de; opacity: .45; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
 
 @media (max-width: 900px) {
   .lm-header nav { display: none; }
