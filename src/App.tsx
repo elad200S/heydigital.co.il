@@ -13,6 +13,7 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import BlogArticleFrame from "@/components/lema/BlogArticleFrame";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "@/components/ScrollToTop";
 import ReelBackButton from "@/components/lema/ReelBackButton";
@@ -205,6 +206,7 @@ const RoutesWithTransition = () => {
           <Route path="/solutions/seo-marketing" element={<SeoMarketing />} />
           <Route path="/solutions/ai-video-social" element={<AIVideoSocial />} />
           <Route path="/blog" element={<Blog />} />
+          <Route element={<BlogArticleFrame />}>
           <Route path="/blog/5-automation-processes" element={<AutomationProcesses />} />
           <Route path="/blog/ai-agent-for-business" element={<AIAgentForBusiness />} />
           <Route path="/blog/how-to-choose-crm" element={<HowToChooseCRM />} />
@@ -282,6 +284,7 @@ const RoutesWithTransition = () => {
           <Route path="/blog/email-marketing-israel-guide" element={<BlogEmailMarketingIsraelGuide />} />
           <Route path="/blog/digital-transformation-guide" element={<BlogDigitalTransformationGuide />} />
           <Route path="/blog/small-business-website-cost" element={<BlogSmallBusinessWebsiteCost />} />
+          </Route>
           <Route path="/industries" element={<Industries />} />
           <Route path="/industries/agencies" element={<IndustryAgencies />} />
           <Route path="/industries/coaches" element={<IndustryCoaches />} />

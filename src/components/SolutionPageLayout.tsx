@@ -143,6 +143,8 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
   const faqItems = data?.faq?.items ?? [];
   const hasFaq = faqItems.length > 0;
   const backMessages = data.hero.heroBackMessages ?? [];
+  const [msgIndex, setMsgIndex] = useState(0);
+  const [msgVisible, setMsgVisible] = useState(true);
   const [isSpinning, setIsSpinning] = useState(false);
   const heroImageRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -163,6 +165,20 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Back of the hero card: the "did you know" facts rotate every few seconds.
+  useEffect(() => {
+    if (backMessages.length < 2) return;
+    let swap: ReturnType<typeof setTimeout>;
+    const interval = setInterval(() => {
+      setMsgVisible(false);
+      swap = setTimeout(() => {
+        setMsgIndex((i) => (i + 1) % backMessages.length);
+        setMsgVisible(true);
+      }, 400);
+    }, 6000);
+    return () => { clearInterval(interval); clearTimeout(swap); };
+  }, [backMessages.length]);
 
   return (
     <>
@@ -241,7 +257,16 @@ const SolutionPageLayout = ({ data }: { data: SolutionPageData }) => {
                           text card — reinforces "this is a running system", built from
                           the page's own deliverables so it's real content, not invented. */}
                       <div className="hero-3d-back flex items-center justify-center p-5">
-                        <TerminalReadout items={data.whatWeDeliver.items.slice(0, 4)} active={isSpinning} />
+                        {backMessages.length > 0 ? (
+                          <p
+                            className="text-center text-lg font-semibold leading-relaxed transition-opacity duration-400"
+                            style={{ color: 'hsl(160 84% 55%)', opacity: msgVisible ? 1 : 0, direction: 'rtl' }}
+                          >
+                            {backMessages[msgIndex]}
+                          </p>
+                        ) : (
+                          <TerminalReadout items={data.whatWeDeliver.items.slice(0, 4)} active={isSpinning} />
+                        )}
                       </div>
                     </div>
                   </div>
