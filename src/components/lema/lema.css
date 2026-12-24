@@ -264,6 +264,7 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 /* Opening headline of the hero */
 .lm-intro { font-family: 'Heebo', sans-serif; position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .04em; padding-inline: 16px; pointer-events: none; font-size: clamp(2.6rem, 8.2vw, 8rem); font-weight: 900; line-height: 1.08; letter-spacing: -.01em; color: #fff; text-align: center; }
 .lm-intro-line { display: flex; gap: .28em; }
+.lm-intro-accent { color: #00EDEB; }
 .lm-intro-word { display: inline-block; will-change: transform, opacity; }
 /* Hand-drawn wobble: each letter flips between a few slightly different poses. */
 .lm-ch { display: inline-block; animation: lm-boil .66s steps(1) infinite; }

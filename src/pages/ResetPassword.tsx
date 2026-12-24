@@ -56,7 +56,7 @@ const ResetPassword = () => {
 
         <div className="text-center mb-10">
           <Link to="/">
-            <img src="/logo-hey.png" alt="HEY Digital" className="h-12 mx-auto mb-4" />
+            <img src="/logo-hey-new.png" alt="HEY Digital" className="h-12 mx-auto mb-4 rounded-lg" />
           </Link>
           <h1 className="text-2xl font-bold text-foreground">איפוס סיסמה</h1>
           <p className="text-muted-foreground text-sm mt-2">בחר סיסמה חדשה לחשבון שלך</p>

@@ -167,7 +167,7 @@ const DemoVideoSection = ({ embedded = false }: { embedded?: boolean }) => {
               }}
             >
               {/* Logo */}
-              <img src="/logo-hey.png" alt="HEY Digital" style={{ height: 26, width: 'auto', objectFit: 'contain' }} />
+              <img src="/logo-hey-new.png" alt="HEY Digital" style={{ borderRadius: 6, height: 26, width: 'auto', objectFit: 'contain' }} />
 
               {/* Nav links */}
               <div className="flex gap-4 text-[10px]" style={{ color: 'hsl(215,20%,50%)' }}>

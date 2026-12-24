@@ -29,18 +29,18 @@ const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
   return (
     <motion.div
       className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ background: 'hsl(174 86% 8%)' }}
+      style={{ background: '#000B10' }}
       animate={{ opacity: phase === 'exit' ? 0 : 1 }}
       transition={{ duration: 0.4, ease: 'easeInOut' }}
     >
       <div className="flex flex-col items-center gap-5">
         <motion.div
-          className="inline-flex items-center rounded-xl bg-background px-3 py-2"
+          className="inline-flex items-center rounded-xl"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: phase !== 'loading' ? 1 : 0, scale: phase !== 'loading' ? 1 : 0.92 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img src="/logo-hey.png" alt="HEY Digital" className="h-9 w-auto" fetchPriority="high" />
+          <img src="/logo-hey-new.png" alt="HEY Digital" className="h-9 w-auto rounded-md" fetchPriority="high" />
         </motion.div>
 
         <motion.div
@@ -51,7 +51,7 @@ const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
         >
           <motion.div
             className="h-full w-1/3 rounded-full"
-            style={{ background: 'hsl(174 78% 43%)' }}
+            style={{ background: '#00EDEB' }}
             animate={{ x: ['-120%', '220%'] }}
             transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
           />

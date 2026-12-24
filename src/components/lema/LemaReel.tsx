@@ -295,8 +295,8 @@ const LemaReel = () => {
         <ReelGhost />
 
         <div className="lm-intro" aria-hidden="true">
-          {INTRO_LINES.map((line) => (
-            <div key={line.join(' ')} className="lm-intro-line">
+          {INTRO_LINES.map((line, li) => (
+            <div key={line.join(' ')} className={li === INTRO_LINES.length - 1 ? 'lm-intro-line lm-intro-accent' : 'lm-intro-line'}>
               {line.map((word) => (
                 <span key={word} className="lm-intro-word">
                   {Array.from(word).map((ch, i) => (
