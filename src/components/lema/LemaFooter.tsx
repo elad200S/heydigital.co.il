@@ -74,9 +74,9 @@ const LemaFooter = () => {
   return (
     <>
       <section className="lm-dial lm-wrap">
-        <p className="lm-lead">יש לכם רעיון<br />או כאב ראש בעסק?</p>
+        <p className="lm-lead">כל פנייה צריכה להגיע ללקוח.<br />בואו נבדוק איפה היא נתקעת.</p>
         <RoundContact />
-        <p className="lm-lead">שיחת אפיון קצרה,<br />בחינם.</p>
+        <p className="lm-lead">שיחה קצרה,<br />בלי עלות.</p>
       </section>
 
       <footer ref={footerRef} className="lm-footer">

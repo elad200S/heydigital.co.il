@@ -17,7 +17,7 @@ type Shot = { src: string; crop: [number, number, number] };
 const SERVICES: { title: string; text: string; href: string; shot?: Shot; photo?: string }[] = [
   { title: 'אתרים ודפי נחיתה', text: 'אתר בנוי להמיר, מהביקור הראשון ועד קביעת הפגישה.', href: '/solutions/web-development', shot: { src: PRACHEI, crop: [28, 33.8, 40] } },
   { title: 'קידום בגוגל', text: 'SEO ו-GEO, כדי שימצאו אתכם גם בגוגל וגם בתשובות של AI.', href: '/solutions/seo-marketing', photo: seoPhoto },
-  { title: 'אוטומציית CRM', text: 'כל פנייה נכנסת למקום אחד, מסווגת ומקבלת מעקב.', href: '/solutions/crm-automation', shot: { src: CRM, crop: [3, 17, 44] } },
+  { title: 'אוטומציית CRM', text: 'כל פנייה מהאתר מגיעה ישר לרשימת הלקוחות שלכם.', href: '/solutions/crm-automation', shot: { src: CRM, crop: [3, 17, 44] } },
   { title: 'סוכני AI', text: 'סוכן שעונה, מסנן ומתאם גם כשאתם לא זמינים.', href: '/solutions/ai-agents', shot: { src: BOT, crop: [9, 40, 34] } },
   { title: 'אוטומציית WhatsApp', text: 'מענה, תזכורות ותיאום תורים ישר בוואטסאפ.', href: '/solutions/whatsapp-automation', photo: whatsappPhoto },
   { title: 'תהליכי עבודה', text: 'חיבור בין המערכות שלכם, בלי להעתיק נתונים ביד.', href: '/solutions/workflow-automation', shot: { src: AUTOMATION, crop: [17, 9, 66] } },
@@ -61,10 +61,10 @@ const LemaServices = () => {
     <section ref={ref} id="services" className="lm-wrap">
       <div style={{ paddingBlock: '110px 90px' }}>
         <div className="lm-split">
-          <h2 className="lm-h">שותף דיגיטלי<br />מקצה לקצה</h2>
+          <h2 className="lm-h">מהקליק הראשון<br />ועד לשיחה עם הלקוח</h2>
           <div>
-            <p className="lm-lead">שינוי אמיתי קורה כשמחברים כוחות. יש פרויקטים שדורשים חיבור עמוק וזמן, ויש כאלה שדורשים את הפתרון הנכון ברגע הנכון.</p>
-            <p className="lm-lead" style={{ marginTop: 20 }}>אתר אחד או מערכת שלמה, HEY Digital מתאימה את עצמה לאתגר שלכם.</p>
+            <p className="lm-lead">יש עסקים שצריכים אתר שמביא פניות, ויש כאלה שצריכים שכל פנייה תגיע ישר ללקוח. אנחנו בונים את החלק שחסר לכם.</p>
+            <p className="lm-lead" style={{ marginTop: 20 }}>אתר אחד או מערכת שלמה: אנחנו בונים את מה שהעסק שלכם צריך, לא יותר ולא פחות.</p>
           </div>
         </div>
         <div className="lm-grid">

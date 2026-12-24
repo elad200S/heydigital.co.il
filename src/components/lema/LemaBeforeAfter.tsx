@@ -8,7 +8,7 @@ const ROWS = [
 
 const LemaBeforeAfter = () => (
   <section id="before-after" className="lm-wrap" style={{ paddingBlock: 90 }}>
-    <h2 className="lm-h">לפני ואחרי</h2>
+    <h2 className="lm-h">ככה זה נראה בעסק</h2>
     <div className="lm-ba">
       <div style={{ background: 'var(--lm-grey)' }}>
         <span className="lm-tag" style={{ background: '#6b6b6b' }}>לפני</span>

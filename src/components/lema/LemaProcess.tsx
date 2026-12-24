@@ -9,9 +9,9 @@ const STEPS = [
 const LemaProcess = () => (
   <section id="process" className="lm-process">
     <div className="lm-split lm-wrap">
-      <h2 className="lm-h">איך אנחנו<br />עובדים יחד</h2>
+      <h2 className="lm-h">מה קורה<br />אחרי הקליק?</h2>
       <div>
-        <p className="lm-lead">חמישה שלבים ברורים, מההבנה הראשונית ועד מעקב מתמשך. בכל שלב אתם יודעים בדיוק מה קורה.</p>
+        <p className="lm-lead">חמישה שלבים, מהשיחה הראשונה ועד שהמערכת עובדת בשבילכם. בכל שלב אתם יודעים מה קורה.</p>
         <p className="lm-small hidden md:block" style={{ marginTop: 18, maxWidth: 420 }}>לא מבטיחים קסמים. מבטיחים עבודה מדידה ומסודרת שמשתפרת עם הזמן.</p>
       </div>
     </div>
