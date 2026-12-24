@@ -116,6 +116,7 @@ const BlogBusinessUpgradeWithoutHiring = lazy(() => import("./pages/blog/Busines
 const BlogMondayAutomationsGuide = lazy(() => import("./pages/blog/MondayAutomationsGuide"));
 const BlogSpaWellnessWebsite = lazy(() => import("./pages/blog/SpaWellnessWebsite"));
 const BlogSocialMediaAutomation = lazy(() => import("./pages/blog/SocialMediaAutomation"));
+const BlogFashionEcommerceGuide = lazy(() => import("./pages/blog/FashionEcommerceGuide"));
 // Industries
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryAgencies = lazy(() => import("./pages/industries/Agencies"));
@@ -295,6 +296,7 @@ const RoutesWithTransition = () => {
           <Route path="/blog/monday-automations-guide" element={<BlogMondayAutomationsGuide />} />
           <Route path="/blog/spa-wellness-website" element={<BlogSpaWellnessWebsite />} />
           <Route path="/blog/social-media-automation" element={<BlogSocialMediaAutomation />} />
+          <Route path="/blog/fashion-ecommerce-guide" element={<BlogFashionEcommerceGuide />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/industries/agencies" element={<IndustryAgencies />} />
           <Route path="/industries/coaches" element={<IndustryCoaches />} />
