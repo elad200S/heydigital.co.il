@@ -34,63 +34,63 @@
 @layer base {
   :root {
     /* Light theme palette — HEY Digital brand book (2026-10-31) */
-    --background: 43 28% 95%;          /* warm off-white #F6F4EF */
-    --background-secondary: 174 86% 8%; /* dark forest green #032824 — dark section blocks only */
-    --foreground: 174 86% 8%;          /* dark forest green #032824 */
-    --foreground-muted: 174 20% 35%;
+    --background: 180 20% 97%;          /* cloud #F4F8F8 (brand book vol. 02) */
+    --background-secondary: 193 100% 3%; /* base dark #000B10 */
+    --foreground: 193 100% 3%;          /* base dark #000B10 */
+    --foreground-muted: 190 14% 36%;
 
     /* Primary - Base turquoise, darkened from the brand book's #18C6B5 (174 78% 43%) to
        174 78% 25% so it clears WCAG AA (4.5:1) as text/icon color on the light background —
        the original value measured only ~2:1. Same hue, saturation softened for a calmer feel
        (2026-12-07). Glow/tint tokens below keep the original brighter value since they're
        decorative, not text. */
-    --primary: 174 55% 24%;
-    --primary-foreground: 43 28% 95%;
-    --primary-glow: 174 55% 40% / 0.15;
-    --primary-light: 174 28% 92%;
+    --primary: 184 100% 18%; /* path teal #00555B: text/links on light surfaces. Buttons use leading turquoise #00EDEB (see .cta-gradient) */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 179 100% 46% / 0.15;
+    --primary-light: 177 60% 94%;
 
     /* Secondary - Dark forest green (#032824), used as a secondary dark surface */
-    --secondary: 174 86% 8%;
-    --secondary-foreground: 43 28% 95%;
-    --secondary-light: 174 30% 90%;
+    --secondary: 193 100% 3%;
+    --secondary-foreground: 180 20% 97%;
+    --secondary-light: 180 30% 90%;
 
     /* Accent - Orange, darkened from the brand book's #FF861F (28 100% 56%) to 28 100% 34%
        for the same reason — the original measured ~2.2:1 as text/icon color on light bg.
        Saturation softened from 100% to a muted terracotta (2026-12-07) — full saturation
        read as glaring against the warm off-white background. */
-    --accent: 24 68% 36%;
-    --accent-foreground: 43 28% 95%;
-    --accent-light: 24 40% 92%;
+    --accent: 184 100% 18%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 177 60% 94%;
 
     /* Emphasis - Vivid teal (#00DED9), for emphasized words on dark-green backgrounds only */
-    --emphasis-teal: 179 100% 44%;
+    --emphasis-teal: 179 100% 46%;
 
     /* Surface colors */
     --card: 0 0% 100%;
-    --card-foreground: 174 86% 8%;
+    --card-foreground: 193 100% 3%;
     --popover: 0 0% 100%;
-    --popover-foreground: 174 86% 8%;
+    --popover-foreground: 193 100% 3%;
 
     /* Muted */
-    --muted: 43 15% 90%;
-    --muted-foreground: 174 15% 40%;
+    --muted: 180 14% 92%;
+    --muted-foreground: 190 12% 38%;
 
     /* States */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --success: 174 78% 43%;
-    --success-light: 174 40% 92%;
+    --success: 179 100% 32%;
+    --success-light: 177 60% 94%;
 
     /* Borders and inputs */
-    --border: 174 15% 85%;
-    --border-subtle: 174 15% 90%;
-    --input: 174 15% 88%;
-    --ring: 174 78% 43%;
+    --border: 190 14% 86%;
+    --border-subtle: 190 14% 91%;
+    --input: 190 14% 89%;
+    --ring: 179 100% 46%;
 
     --radius: 0.5rem;
 
     /* Typography — Heebo for headings/display, Assistant for body (brand book, two families only) */
-    --font-primary: 'Assistant', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-primary: 'Heebo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-display: 'Heebo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'Assistant', ui-monospace, monospace;
   }
@@ -160,16 +160,16 @@
     text-wrap: balance;
   }
 
-  h1 { font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
-  h2 { font-weight: 700; letter-spacing: -0.028em; line-height: 1.12; }
-  h3 { font-weight: 700; letter-spacing: -0.022em; line-height: 1.2; }
+  h1 { font-weight: 900; letter-spacing: -0.035em; line-height: 1.1; }
+  h2 { font-weight: 900; letter-spacing: -0.028em; line-height: 1.2; }
+  h3 { font-weight: 700; letter-spacing: -0.022em; line-height: 1.3; }
   h4 { font-weight: 700; letter-spacing: -0.018em; line-height: 1.25; }
   h5, h6 { font-weight: 700; letter-spacing: -0.012em; line-height: 1.3; }
 
   p {
     font-family: var(--font-primary);
     font-weight: 400;
-    line-height: 1.7;
+    line-height: 1.5;
     letter-spacing: -0.003em;
     text-wrap: pretty;
   }
@@ -266,16 +266,16 @@
 
   /* CTA solid button with glow */
   .cta-gradient {
-    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-medium text-lg;
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg;
     @apply hover:-translate-y-0.5 active:scale-[0.97];
     transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease-out, box-shadow 200ms ease-out;
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background: #00EDEB;
+    color: #000B10;
     box-shadow: none;
   }
 
   .cta-gradient:hover {
-    background: hsl(var(--primary) / 0.9);
+    background: #B9FFFA;
   }
 
   /* Outline button */

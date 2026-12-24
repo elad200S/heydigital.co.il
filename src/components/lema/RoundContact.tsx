@@ -71,7 +71,7 @@ const RoundContact = () => {
     const onLeave = () => {
       moveX(0); moveY(0); labelX(0); labelY(0);
       gsap.to(fill, { scale: 0, duration: 0.5, ease: 'power3.inOut' });
-      gsap.to(btn, { color: '#032824', duration: 0.3 });
+      gsap.to(btn, { color: '#000B10', duration: 0.3 });
     };
     btn.addEventListener('pointerenter', onEnter);
     btn.addEventListener('pointermove', onMove);

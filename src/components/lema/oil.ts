@@ -5,27 +5,23 @@ export const mk = (w: number, h: number) => {
   return c;
 };
 
-// Colours of the dye, taken from the reference: black, deep blue, cobalt, teal, peach, orange, crimson, black.
+// Colours of the dye: the brand book's turquoise family (base dark, path teal, leading turquoise, mint).
 const STOPS: [number, [number, number, number]][] = [
-  [0.0, [0, 0, 0]],
-  [0.14, [6, 14, 92]],
-  [0.28, [24, 64, 255]],
-  [0.4, [20, 196, 205]],
-  [0.5, [255, 214, 190]],
-  [0.62, [255, 128, 46]],
-  [0.76, [214, 18, 44]],
-  [0.9, [60, 8, 60]],
-  [1.0, [10, 4, 30]],
+  [0.0, [0, 11, 16]],
+  [0.18, [0, 56, 61]],
+  [0.36, [0, 85, 91]],
+  [0.52, [0, 237, 235]],
+  [0.64, [185, 255, 250]],
+  [0.8, [0, 85, 91]],
+  [1.0, [0, 11, 16]],
 ];
-// The same colours without the black, for light backgrounds where black would read as a dirty smudge.
+// The same colours without the dark ends, for light backgrounds where black would read as a dirty smudge.
 const STOPS_LIGHT: typeof STOPS = [
-  [0.0, [38, 84, 255]],
-  [0.2, [24, 200, 215]],
-  [0.38, [255, 214, 190]],
-  [0.55, [255, 136, 60]],
-  [0.72, [232, 36, 70]],
-  [0.86, [190, 60, 230]],
-  [1.0, [38, 84, 255]],
+  [0.0, [0, 85, 91]],
+  [0.3, [0, 237, 235]],
+  [0.55, [185, 255, 250]],
+  [0.8, [0, 237, 235]],
+  [1.0, [0, 85, 91]],
 ];
 const palette = (t: number, stops = STOPS): [number, number, number] => {
   for (let i = 1; i < stops.length; i++) {

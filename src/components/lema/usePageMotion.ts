@@ -44,7 +44,7 @@ export const usePageMotion = (root: RefObject<HTMLElement>, opts: { reveals?: bo
         const light = btn.classList.contains('cta-gradient');
         const drop = document.createElement('span');
         drop.className = 'pm-drop';
-        drop.style.background = light ? '#18c6b5' : '#032824';
+        drop.style.background = light ? '#00EDEB' : '#000B10';
         btn.appendChild(drop);
         const toX = gsap.quickTo(btn, 'x', { duration: 0.6, ease: 'power3.out' });
         const toY = gsap.quickTo(btn, 'y', { duration: 0.6, ease: 'power3.out' });
@@ -52,7 +52,7 @@ export const usePageMotion = (root: RefObject<HTMLElement>, opts: { reveals?: bo
           const r = btn.getBoundingClientRect();
           gsap.set(drop, { left: e.clientX - r.left, top: e.clientY - r.top, xPercent: -50, yPercent: -50 });
           gsap.to(drop, { scale: 1, duration: 0.7, ease: 'power3.out' });
-          gsap.to(btn, { color: light ? '#032824' : '#fff', duration: 0.3 });
+          gsap.to(btn, { color: light ? '#000B10' : '#fff', duration: 0.3 });
         };
         const move = (e: PointerEvent) => {
           const r = btn.getBoundingClientRect();

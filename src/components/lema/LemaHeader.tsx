@@ -99,7 +99,7 @@ const LemaHeader = () => {
             : <Link key={link.href} to={link.href} className="lm-chip">{link.label}</Link>))}
         </nav>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button type="button" className="lm-btn" onClick={openPopup}>↲ דברו איתנו</button>
+          <button type="button" className="lm-btn lm-cta" onClick={openPopup}>↲ דברו איתנו</button>
           <button type="button" className="lm-btn lg:!hidden" onClick={() => setOpen(true)} aria-label="פתיחת תפריט">
             <Menu size={16} />
           </button>

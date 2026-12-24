@@ -17,7 +17,7 @@ const LemaBeforeAfter = () => (
         </ul>
       </div>
       <div style={{ background: 'var(--lm-cyan)' }}>
-        <span className="lm-tag" style={{ background: '#032824' }}>אחרי</span>
+        <span className="lm-tag" style={{ background: '#000B10' }}>אחרי</span>
         <ul>
           {ROWS.map((row) => <li key={row.after}><span aria-hidden="true">✓</span>{row.after}</li>)}
         </ul>

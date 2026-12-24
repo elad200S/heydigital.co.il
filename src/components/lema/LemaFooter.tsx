@@ -80,8 +80,8 @@ const LemaFooter = () => {
       </section>
 
       <footer ref={footerRef} className="lm-footer">
-        <div className="lm-layer lm-layer-orange" style={{ background: '#00d6de' }} aria-hidden="true" />
-        <div className="lm-layer lm-layer-purple" style={{ background: '#020a12' }} aria-hidden="true" />
+        <div className="lm-layer lm-layer-orange" style={{ background: '#B9FFFA' }} aria-hidden="true" />
+        <div className="lm-layer lm-layer-purple" style={{ background: '#000B10' }} aria-hidden="true" />
         <div className="lm-footer-content lm-wrap">
           <div className="lm-cols">
             <ul>

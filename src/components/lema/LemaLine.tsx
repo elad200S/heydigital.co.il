@@ -65,7 +65,7 @@ const LemaLine = () => {
     <svg ref={svgRef} className="lm-line" aria-hidden="true" preserveAspectRatio="none">
       <defs>
         <linearGradient ref={gradRef} id="lm-line-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1400">
-          <stop offset="0" stopColor="#18c6b5" />
+          <stop offset="0" stopColor="#00EDEB" />
           <stop offset="0.55" stopColor="#7fe3d4" />
           <stop offset="1" stopColor="#c9f5ee" />
         </linearGradient>

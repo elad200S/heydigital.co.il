@@ -68,7 +68,7 @@ const LemaServices = () => {
           </div>
         </div>
         <div className="lm-grid">
-          <div style={{ borderTop: '1px solid rgba(20,20,20,.2)', paddingTop: 10 }}>
+          <div style={{ borderTop: '1px solid rgba(0,11,16,.2)', paddingTop: 10 }}>
             <p className="lm-small">הופכים את העסק לעסק דיגיטלי</p>
             <p className="lm-small" style={{ marginTop: 24 }}>ממוקדים בפתרון הבעיה העסקית שלכם, לא משנה מה היא דורשת.</p>
           </div>

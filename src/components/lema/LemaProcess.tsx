@@ -1,9 +1,9 @@
 const STEPS = [
-  { title: 'הבנה של העסק', text: 'ממפים איפה הולכים לאיבוד לידים ואיפה מתבזבז זמן, לפני שנוגעים בקוד.', color: 'var(--lm-green)', art: 'radial-gradient(circle at 50% 35%,#ffb04a,#e0356b 30%,#3a1a7a 55%,#0a1030)' },
-  { title: 'תכנון הפתרון', text: 'מגדירים מה צריך לקרות: אילו מערכות מתחברות, מה הזרימה ומה המטרה.', color: 'var(--lm-pink)', art: 'radial-gradient(ellipse at 55% 40%,#d9c6ff,#4a3cff 35%,#12064a 70%)' },
-  { title: 'בנייה', text: 'מחברים בין המערכות, מגדירים זרימות ובודקים עד שהכל רץ חלק.', color: 'var(--lm-cyan)', art: 'radial-gradient(ellipse at 45% 45%,#ffcf5a,#ff4a1a 28%,#0a8a8f 60%,#04262b)' },
-  { title: 'הטמעה ובדיקות', text: 'עלייה מבוקרת לאוויר, בדיקות בזמן אמת ותיקונים לפני שמגדילים נפח.', color: 'var(--lm-sky)', art: 'radial-gradient(circle at 40% 60%,#c6fff0,#16b8a0 30%,#07342f 70%)' },
-  { title: 'מעקב ושיפור', text: 'לא נעלמים אחרי העלייה לאוויר. מעקב ביצועים ושדרוגים לפי הצורך.', color: 'var(--lm-yellow)', art: 'radial-gradient(circle at 60% 35%,#fff6c8,#ff9a1a 28%,#8a1a4a 62%,#1a0620)' },
+  { title: 'הבנה של העסק', text: 'ממפים איפה הולכים לאיבוד לידים ואיפה מתבזבז זמן, לפני שנוגעים בקוד.', color: 'var(--lm-green)', art: 'radial-gradient(circle at 50% 35%,#B9FFFA,#00EDEB 30%,#00555B 58%,#000B10)' },
+  { title: 'תכנון הפתרון', text: 'מגדירים מה צריך לקרות: אילו מערכות מתחברות, מה הזרימה ומה המטרה.', color: 'var(--lm-pink)', art: 'radial-gradient(ellipse at 55% 40%,#F4F8F8,#00EDEB 35%,#00383D 70%)' },
+  { title: 'בנייה', text: 'מחברים בין המערכות, מגדירים זרימות ובודקים עד שהכל רץ חלק.', color: 'var(--lm-cyan)', art: 'radial-gradient(ellipse at 45% 45%,#B9FFFA,#00EDEB 28%,#00555B 60%,#00383D)' },
+  { title: 'הטמעה ובדיקות', text: 'עלייה מבוקרת לאוויר, בדיקות בזמן אמת ותיקונים לפני שמגדילים נפח.', color: 'var(--lm-sky)', art: 'radial-gradient(circle at 40% 60%,#FFFFFF,#00EDEB 30%,#00383D 70%)' },
+  { title: 'מעקב ושיפור', text: 'לא נעלמים אחרי העלייה לאוויר. מעקב ביצועים ושדרוגים לפי הצורך.', color: 'var(--lm-yellow)', art: 'radial-gradient(circle at 60% 35%,#B9FFFA,#00EDEB 28%,#00555B 62%,#000B10)' },
 ];
 
 const LemaProcess = () => (

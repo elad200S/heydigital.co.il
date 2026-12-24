@@ -56,7 +56,7 @@ const ReelGhost = () => {
         x.textBaseline = 'middle';
         if (mode === 'outline') {
           const g = x.createLinearGradient(0, 0, W, 0);
-          g.addColorStop(0, 'rgba(0,240,248,.2)');
+          g.addColorStop(0, 'rgba(0,237,235,.2)');
           g.addColorStop(1, 'rgba(120,160,255,.16)');
           x.strokeStyle = g;
           x.lineWidth = 1.5 * dpr;
@@ -64,7 +64,7 @@ const ReelGhost = () => {
         if (mode === 'edge') {
           // A thin, bright edge that splits into colours, like light through glass.
           const g = x.createLinearGradient(0, 0, W, H);
-          ['#7ff3ff', '#ffffff', '#ffe27a', '#ff4b3a', '#3b4bff', '#7ff3ff'].forEach((col, i, arr) => g.addColorStop(i / (arr.length - 1), col));
+          ['#B9FFFA', '#ffffff', '#00EDEB', '#00555B', '#00EDEB', '#B9FFFA'].forEach((col, i, arr) => g.addColorStop(i / (arr.length - 1), col));
           x.strokeStyle = g;
           x.lineWidth = 2.6 * dpr;
         }

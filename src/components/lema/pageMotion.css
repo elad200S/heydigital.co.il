@@ -3,14 +3,14 @@
 [data-magnet] .pm-drop { position: absolute; z-index: -1; width: 240%; aspect-ratio: 1; border-radius: 50%; transform: scale(0); pointer-events: none; }
 
 /* Inner pages wear the home page's paper, ink and small-radius look. */
-.pm-root { background: #fdfdfc; }
+.pm-root { background: #FFFFFF; }
 .pm-root .bg-background { background-color: transparent; }
 .pm-root [class*="from-primary-light"], .pm-root [class*="to-primary-light"] { background-image: none; background-color: transparent; }
-.pm-root h1, .pm-root h2, .pm-root h3 { font-family: 'Heebo', sans-serif; font-weight: 800; letter-spacing: -0.025em; color: #04121c; }
+.pm-root h1, .pm-root h2, .pm-root h3 { font-family: 'Heebo', sans-serif; font-weight: 900; letter-spacing: -0.025em; color: #000B10; }
 /* Particle trail + glow in the top corner, echoing the logo */
 .pm-root { position: relative; isolation: isolate; }
-.pm-root::before { content: ''; position: absolute; z-index: -1; top: 0; right: 0; width: min(900px, 100%); height: 640px; pointer-events: none; background: radial-gradient(ellipse at 100% 0%, rgba(0,240,248,.14), transparent 62%), radial-gradient(rgba(0,190,200,.55) 1.1px, transparent 1.6px) 0 0 / 15px 15px; -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, rgba(0,0,0,.55) 35%, transparent 72%); mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, rgba(0,0,0,.55) 35%, transparent 72%); }
+.pm-root::before { content: ''; position: absolute; z-index: -1; top: 0; right: 0; width: min(900px, 100%); height: 640px; pointer-events: none; background: radial-gradient(ellipse at 100% 0%, rgba(0,237,235,.14), transparent 62%), radial-gradient(rgba(0,190,200,.55) 1.1px, transparent 1.6px) 0 0 / 15px 15px; -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, rgba(0,0,0,.55) 35%, transparent 72%); mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, rgba(0,0,0,.55) 35%, transparent 72%); }
 .pm-root [class*="rounded-"]:not([class*="rounded-full"]):not([class*="rounded-none"]) { border-radius: 6px; }
 
 /* On inner pages the fixed header gets a paper strip so content never runs under the pills. */
-.lm-inner .lm-header { background: linear-gradient(#fdfdfc 60%, rgba(253,253,252,0)); height: 68px; }
+.lm-inner .lm-header { background: linear-gradient(#FFFFFF 60%, rgba(255,255,255,0)); height: 68px; }

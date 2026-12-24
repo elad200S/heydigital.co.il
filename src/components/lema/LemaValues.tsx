@@ -7,8 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENTS = [
   { tag: 'המחויבות שלנו', color: 'var(--lm-ink)', ink: '#fff', text: 'בונים מערכות שמביאות לקוחות ועובדות בשבילכם, לא רק נראות טוב.' },
-  { tag: 'ראשית', color: 'var(--lm-green)', ink: '#141414', text: 'קודם מבינים את העסק. רק אחר כך בוחרים טכנולוגיה.' },
-  { tag: 'ותמיד', color: 'var(--lm-pink)', ink: '#141414', text: 'מה שבנינו ממשיך להימדד ולהשתפר גם אחרי שעלה לאוויר.' },
+  { tag: 'ראשית', color: 'var(--lm-green)', ink: '#000B10', text: 'קודם מבינים את העסק. רק אחר כך בוחרים טכנולוגיה.' },
+  { tag: 'ותמיד', color: 'var(--lm-pink)', ink: '#000B10', text: 'מה שבנינו ממשיך להימדד ולהשתפר גם אחרי שעלה לאוויר.' },
 ];
 
 // Pictures that drift around each statement. Every one is the screen itself (no coloured backdrop) in the same frame,

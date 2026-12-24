@@ -11,15 +11,15 @@ gsap.registerPlugin(ScrollTrigger);
 const CARDS = WORK;
 
 const THEMES = [
-  { bg: '#7a1c2e', fg: '#ffffff' },
-  { bg: '#5b3a29', fg: '#f4e9df' },
-  { bg: '#0b0b0b', fg: '#cdf51b' },
-  { bg: '#14504b', fg: '#e9fbf6' },
-  { bg: '#0f2a2a', fg: '#9ff5e4' },
-  { bg: '#4c1d95', fg: '#f3ecff' },
-  { bg: '#bfe0ea', fg: '#0e3350' },
-  { bg: '#8a4b12', fg: '#ffffff' },
-  { bg: '#e8231d', fg: '#ffffff' },
+  { bg: '#00383D', fg: '#ffffff' },
+  { bg: '#00555B', fg: '#ffffff' },
+  { bg: '#000B10', fg: '#00EDEB' },
+  { bg: '#B9FFFA', fg: '#000B10' },
+  { bg: '#00383D', fg: '#B9FFFA' },
+  { bg: '#00EDEB', fg: '#000B10' },
+  { bg: '#F4F8F8', fg: '#000B10' },
+  { bg: '#00555B', fg: '#B9FFFA' },
+  { bg: '#000B10', fg: '#ffffff' },
 ];
 
 const clamp = gsap.utils.clamp;
