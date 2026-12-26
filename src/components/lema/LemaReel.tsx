@@ -4,24 +4,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WORK } from '@/data/lemaWork';
-import ParticleHeadline from './ParticleHeadline';
 import ReelGhost from './ReelGhost';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CARDS = WORK;
 
-const THEMES = [
-  { bg: '#00383D', fg: '#ffffff' },
-  { bg: '#00555B', fg: '#ffffff' },
-  { bg: '#000B10', fg: '#00EDEB' },
-  { bg: '#B9FFFA', fg: '#000B10' },
-  { bg: '#00383D', fg: '#B9FFFA' },
-  { bg: '#00EDEB', fg: '#000B10' },
-  { bg: '#F4F8F8', fg: '#000B10' },
-  { bg: '#00555B', fg: '#B9FFFA' },
-  { bg: '#000B10', fg: '#ffffff' },
-];
+// One calm, neutral look for every card (independent of the logo colours).
+const NEUTRAL = { bg: '#ECEEF0', fg: '#0E1215' };
+const THEMES = Array.from({ length: 9 }, () => NEUTRAL);
 
 const clamp = gsap.utils.clamp;
 
@@ -294,7 +285,6 @@ const LemaReel = () => {
         </h1>
 
         <ReelGhost />
-        <ParticleHeadline />
 
         <div className="lm-intro" aria-hidden="true">
           {INTRO_LINES.map((line, li) => (

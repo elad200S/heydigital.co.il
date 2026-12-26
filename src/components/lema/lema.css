@@ -267,7 +267,7 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-intro-accent { color: #00EDEB; }
 .lm-intro-word { display: inline-block; will-change: transform, opacity; }
 /* Hand-drawn wobble: each letter flips between a few slightly different poses. */
-.lm-ch { display: inline-block; animation: lm-boil .66s steps(1) infinite; }
+.lm-ch { display: inline-block; }
 @keyframes lm-boil { 0% { rotate: -.6deg; translate: 0 .5px; } 33% { rotate: .5deg; translate: .5px -.5px; } 66% { rotate: -.3deg; translate: -.5px .4px; } }
 .lm-intro-hint { position: absolute; z-index: 130; left: 50%; bottom: 28px; translate: -50% 0; font-size: .8rem; letter-spacing: .08em; color: #fff; opacity: 1; pointer-events: none; }
 
