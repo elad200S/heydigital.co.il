@@ -342,3 +342,17 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 
 /* Cards parked at the screen edge can be tapped to bring them back */
 .lm-card[data-parked="1"] { cursor: pointer; }
+
+/* Phone: the pictures around each statement are bigger and sit in the free space between the header and the text,
+   and between the text and the bottom edge, instead of hiding in the corners under the header, buttons and cookie banner. */
+@media (max-width: 700px) {
+  .lm-float { width: 40vw !important; max-width: 190px; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; }
+  .lm-float:nth-of-type(1) { top: 17% !important; left: 5% !important; }
+  .lm-float:nth-of-type(2) { top: 21% !important; right: 5% !important; }
+  .lm-float:nth-of-type(3) { bottom: 24% !important; left: 6% !important; }
+  .lm-float:nth-of-type(4) { bottom: 19% !important; right: 5% !important; }
+  /* the last statement has the word tags above the text, so all its pictures stay below */
+  .lm-statement:nth-child(3) .lm-float:nth-of-type(1) { top: auto !important; left: 5% !important; bottom: 27% !important; }
+  .lm-statement:nth-child(3) .lm-float:nth-of-type(2) { top: auto !important; right: 5% !important; bottom: 20% !important; }
+  .lm-statement:nth-child(3) .lm-float:nth-of-type(3) { bottom: 11% !important; left: 30% !important; }
+}
