@@ -194,26 +194,30 @@ const LemaReel = () => {
         gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
         // Once a card is done it slides out sideways: the first three to the right, the last three to the left.
         const exitDir = i < 3 ? 1 : i >= cards.length - 3 ? -1 : 0;
-        // A finished card does not vanish: it parks at the edge of the screen, a sliver of it still showing,
-        // and a tap on it brings the visitor back to that project.
+        // A finished card does not vanish: it shrinks into a small card that stands at the side of the screen
+        // (the first three on the right, the last three on the left). A tap on it brings the visitor back.
         const cardW = card.offsetWidth;
         const slot = exitDir === 1 ? i : i - (cards.length - 3);
-        const peek = 30 + 14 * Math.max(0, slot);
-        const parkX = exitDir * (vw / 2 - peek + cardW / 2);
-        const exitAmount = !incoming && exitDir ? gsap.parseEase('power2.out')(tilt) * blend : 0;
-        const exitX = parkX * exitAmount;
-        card.dataset.parked = exitAmount > 0.98 ? '1' : '';
+        const PARK = vw < 700 ? 0.36 : 0.3;
+        const miniW = cardW * PARK;
+        const miniH = cardH * PARK;
+        const parkX = exitDir * (vw / 2 - 10 - miniW / 2);
+        const parkY = -vh / 2 + 88 + miniH / 2 + Math.max(0, slot) * (miniH * 0.56);
+        const e = !incoming && exitDir ? gsap.parseEase('power2.out')(tilt) * blend : 0;
+        const mix = gsap.utils.interpolate;
+        card.dataset.parked = e > 0.98 ? '1' : '';
         card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
+        const baseOpacity = clamp(0, 1, arrive * 2.2) * (incoming ? 1 : 1 - 0.48 * tilt * blend);
         gsap.set(card, {
-          x: (1 - arrive) * side * vw * 0.42 + exitX,
-          rotation: (1 - arrive) * side * 9 + exitDir * exitAmount * 6,
-          y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.55,
-          z: depth * cardH * blend,
-          scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive),
-          opacity: clamp(0, 1, arrive * 2.2) * (incoming ? 1 : 1 - 0.48 * tilt * blend),
-          rotationX: gsap.utils.interpolate(-14, (incoming ? -60 : 60) * tilt, blend),
-          rotationY: (incoming ? -6 : 7) * lift * blend,
-          zIndex: i,
+          x: mix((1 - arrive) * side * vw * 0.42, parkX, e),
+          rotation: mix((1 - arrive) * side * 9, 0, e),
+          y: mix(mix(stackY, focusY, blend) + (1 - arrive) * vh * 0.55, parkY, e),
+          z: mix(depth * cardH * blend, 0, e),
+          scale: mix(mix(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive), PARK, e),
+          opacity: mix(baseOpacity, 1, e),
+          rotationX: mix(mix(-14, (incoming ? -60 : 60) * tilt, blend), 0, e),
+          rotationY: mix((incoming ? -6 : 7) * lift * blend, 0, e),
+          zIndex: e > 0.02 ? 40 + i : i,
         });
       });
 
