@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { mk, makeOil } from './oil';
 
-const LINES = ['אתרים', 'אוטומציה', 'סוכני AI'];
+const LINES = ['אתרים', 'מערכות', 'וסושיאל'];
 
 // Huge outlined words sit behind the cards. Dragging the pointer wipes a wet stroke across them:
 // the stroke fills the letters with iridescent colour, then dries away.
