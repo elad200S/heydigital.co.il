@@ -194,11 +194,19 @@ const LemaReel = () => {
         gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
         // Once a card is done it slides out sideways: the first three to the right, the last three to the left.
         const exitDir = i < 3 ? 1 : i >= cards.length - 3 ? -1 : 0;
-        const exitX = !incoming && exitDir ? exitDir * vw * 0.8 * gsap.parseEase('power2.in')(tilt) * blend : 0;
+        // A finished card does not vanish: it parks at the edge of the screen, a sliver of it still showing,
+        // and a tap on it brings the visitor back to that project.
+        const cardW = card.offsetWidth;
+        const slot = exitDir === 1 ? i : i - (cards.length - 3);
+        const peek = 30 + 14 * Math.max(0, slot);
+        const parkX = exitDir * (vw / 2 - peek + cardW / 2);
+        const exitAmount = !incoming && exitDir ? gsap.parseEase('power2.out')(tilt) * blend : 0;
+        const exitX = parkX * exitAmount;
+        card.dataset.parked = exitAmount > 0.98 ? '1' : '';
         card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
         gsap.set(card, {
           x: (1 - arrive) * side * vw * 0.42 + exitX,
-          rotation: (1 - arrive) * side * 9 + exitDir * exitX / vw * 14,
+          rotation: (1 - arrive) * side * 9 + exitDir * exitAmount * 6,
           y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.55,
           z: depth * cardH * blend,
           scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive),
@@ -266,7 +274,24 @@ const LemaReel = () => {
       idleTimer = window.setTimeout(settle, 140);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    // Tapping a parked card glides back to it.
+    const clickHandlers = cards.map((card, i) => {
+      const h = () => {
+        if (card.dataset.parked !== '1') return;
+        const ty = yOf(cardPoint(i));
+        // A deliberate jump: the one-card-per-scroll rule must not pull it back.
+        snapping = true;
+        window.clearTimeout(idleTimer);
+        gestureStart = null;
+        window.setTimeout(() => { snapping = false; gestureStart = null; }, 1300);
+        if (lenis) lenis.scrollTo(ty, { duration: 0.9, easing: (t: number) => 1 - Math.pow(1 - t, 3), lock: true });
+        else window.scrollTo({ top: ty, behavior: 'smooth' });
+      };
+      card.addEventListener('click', h);
+      return h;
+    });
     return () => {
+      cards.forEach((card, i) => card.removeEventListener('click', clickHandlers[i]));
       window.removeEventListener('scroll', onScroll);
       window.clearTimeout(idleTimer);
       tween.scrollTrigger?.kill();

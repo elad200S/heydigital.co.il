@@ -339,3 +339,6 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 
 /* The big opening headline is not shown; the outlined words behind carry the hero */
 .lm-intro-line { display: none; }
+
+/* Cards parked at the screen edge can be tapped to bring them back */
+.lm-card[data-parked="1"] { cursor: pointer; }
