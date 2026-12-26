@@ -1,19 +1,68 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { prefersReducedMotion, runParticles, sampleTargets } from '@/lib/particles';
 
 export const INTRO_STORAGE_KEY = 'intro_played';
 
 interface IntroScreenProps { onComplete: () => void; onVisible?: () => void; }
 
-// Simple, elegant two-beat intro: a loading line, then the logo — no fire/particle effects.
+const LOGO = '/logo-hey-new.png';
+const RATIO = 108 / 296;
+
+// Brand motion: the logo's particles sweep in (1.2s), the real logo settles, then the intro lifts — about 1.8s in all.
 const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
-  const [phase, setPhase] = useState<'loading' | 'logo' | 'exit'>('loading');
+  const [phase, setPhase] = useState<'particles' | 'logo' | 'exit'>('particles');
   const [removed, setRemoved] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const W = Math.min(360, Math.round(window.innerWidth * 0.7));
+  const H = Math.round(W * RATIO);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase('logo'), 500);
-    const t2 = setTimeout(() => setPhase('exit'), 1300);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    const reduced = prefersReducedMotion();
+    const timers: number[] = [];
+    let run: ReturnType<typeof runParticles> | null = null;
+    let cancelled = false;
+
+    const toLogo = () => { if (!cancelled) setPhase((p) => (p === 'particles' ? 'logo' : p)); };
+    const toExit = () => { if (!cancelled) setPhase('exit'); };
+
+    if (reduced) {
+      timers.push(window.setTimeout(toLogo, 50), window.setTimeout(toExit, 700));
+    } else {
+      // Safety net: never hold the site longer than 2.6s even if the image is slow.
+      timers.push(window.setTimeout(toExit, 2600));
+      const img = new Image();
+      img.onload = () => {
+        if (cancelled || !canvasRef.current) return;
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const left = (vw - W) / 2, top = (vh - H) / 2;
+        const targets = sampleTargets(
+          vw, vh, vw < 600 ? 3 : 2,
+          (ctx) => ctx.drawImage(img, left, top, W, H),
+          (r, g, b, a) => (a > 200 && (r + g + b > 330 || g > 150) ? `rgb(${r},${g},${b})` : null),
+        );
+        if (!targets.length) { toLogo(); timers.push(window.setTimeout(toExit, 600)); return; }
+        run = runParticles(canvasRef.current, vw, vh, targets, 1200);
+        run.done.then(() => {
+          toLogo();
+          timers.push(window.setTimeout(toExit, 600));
+        });
+      };
+      img.onerror = () => { toLogo(); timers.push(window.setTimeout(toExit, 600)); };
+      img.src = LOGO;
+    }
+
+    const skip = () => toExit();
+    window.addEventListener('pointerdown', skip, { once: true });
+    window.addEventListener('keydown', skip, { once: true });
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      run?.stop();
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('keydown', skip);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -33,30 +82,24 @@ const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
       animate={{ opacity: phase === 'exit' ? 0 : 1 }}
       transition={{ duration: 0.4, ease: 'easeInOut' }}
     >
-      <div className="flex flex-col items-center gap-5">
-        <motion.div
-          className="inline-flex items-center rounded-xl"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: phase !== 'loading' ? 1 : 0, scale: phase !== 'loading' ? 1 : 0.92 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img src="/logo-hey-new.png" alt="HEY Digital" className="h-9 w-auto rounded-md" fetchPriority="high" />
-        </motion.div>
-
-        <motion.div
-          className="h-[2px] w-16 rounded-full overflow-hidden"
-          style={{ background: 'hsl(174 40% 22%)' }}
-          animate={{ opacity: phase === 'loading' ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          <motion.div
-            className="h-full w-1/3 rounded-full"
-            style={{ background: '#00EDEB' }}
-            animate={{ x: ['-120%', '220%'] }}
-            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
-      </div>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full"
+        style={{ opacity: phase === 'particles' ? 1 : 0, transition: 'opacity .3s ease-out' }}
+      />
+      <motion.img
+        src={LOGO}
+        alt="HEY Digital"
+        width={W}
+        height={H}
+        fetchPriority="high"
+        className="relative rounded-md"
+        style={{ width: W, height: H }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: phase === 'particles' ? 0 : 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+      />
     </motion.div>
   );
 };

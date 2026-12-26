@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WORK } from '@/data/lemaWork';
+import ParticleHeadline from './ParticleHeadline';
 import ReelGhost from './ReelGhost';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -293,6 +294,7 @@ const LemaReel = () => {
         </h1>
 
         <ReelGhost />
+        <ParticleHeadline />
 
         <div className="lm-intro" aria-hidden="true">
           {INTRO_LINES.map((line, li) => (
