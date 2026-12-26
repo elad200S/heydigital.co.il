@@ -356,3 +356,17 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
   .lm-statement:nth-child(3) .lm-float:nth-of-type(2) { top: auto !important; right: 5% !important; bottom: 20% !important; }
   .lm-statement:nth-child(3) .lm-float:nth-of-type(3) { bottom: 11% !important; left: 30% !important; }
 }
+
+/* Cards: on desktop the rail is invisible to the grid; on phones it becomes a self-turning carousel */
+.lm-rail { display: contents; }
+.lm-dots { display: none; }
+@media (max-width: 900px) {
+  .lm-grid { display: block; }
+  .lm-intro-note { margin-bottom: 20px; }
+  .lm-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 11%; scroll-padding-inline: 11%; overscroll-behavior-x: contain; }
+  .lm-rail::-webkit-scrollbar { display: none; }
+  .lm-rail .lm-service { flex: 0 0 100%; min-height: 360px; scroll-snap-align: center; }
+  .lm-dots { display: flex; justify-content: center; gap: 7px; margin-top: 18px; }
+  .lm-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,11,16,.18); transition: background .3s, width .3s; }
+  .lm-dots span.on { width: 22px; border-radius: 4px; background: linear-gradient(90deg, #00EDEB, #FF5A1F); }
+}

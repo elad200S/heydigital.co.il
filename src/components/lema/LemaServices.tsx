@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -29,6 +29,48 @@ const STAGGER = 0.5;
 
 const LemaServices = () => {
   const ref = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  // Phone carousel: it turns by itself every few seconds, pauses while the visitor touches it, and loops.
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const phone = window.matchMedia('(max-width: 900px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cards = Array.from(rail.children) as HTMLElement[];
+    const centerOf = (r: DOMRect) => r.left + r.width / 2;
+    const nearest = () => {
+      const c = centerOf(rail.getBoundingClientRect());
+      let best = 0;
+      cards.forEach((card, i) => {
+        if (Math.abs(centerOf(card.getBoundingClientRect()) - c) < Math.abs(centerOf(cards[best].getBoundingClientRect()) - c)) best = i;
+      });
+      return best;
+    };
+    const go = (i: number) => {
+      const delta = centerOf(cards[i].getBoundingClientRect()) - centerOf(rail.getBoundingClientRect());
+      rail.scrollBy({ left: delta, behavior: 'smooth' });
+    };
+    const onScroll = () => setActive(nearest());
+    let pausedUntil = 0;
+    const pause = () => { pausedUntil = Date.now() + 6000; };
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 });
+    io.observe(rail);
+    const timer = window.setInterval(() => {
+      if (reduce || !phone.matches || !visible || Date.now() < pausedUntil || document.hidden) return;
+      go((nearest() + 1) % cards.length);
+    }, 4000);
+    rail.addEventListener('scroll', onScroll, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => rail.addEventListener(ev, pause, { passive: true }));
+    return () => {
+      window.clearInterval(timer);
+      io.disconnect();
+      rail.removeEventListener('scroll', onScroll);
+      ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => rail.removeEventListener(ev, pause));
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -44,15 +86,16 @@ const LemaServices = () => {
     };
 
     mm.add('(min-width: 901px)', () => {
-      const [intro, ...cards] = gsap.utils.toArray<HTMLElement>('.lm-grid > *');
+      const intro = gsap.utils.toArray<HTMLElement>('.lm-grid > .lm-intro-note')[0];
+      const cards = gsap.utils.toArray<HTMLElement>('.lm-grid .lm-service');
       // The intro note comes in together with the first card of row one.
       reveal([intro], 0);
       reveal(cards.slice(0, 3), STAGGER);
       reveal(cards.slice(3), STAGGER);
     });
-    // On phones the grid wraps, so every card reveals as it reaches the screen.
+    // On phones the cards form a carousel: the note and the carousel reveal as they reach the screen.
     mm.add('(max-width: 900px)', () => {
-      gsap.utils.toArray<HTMLElement>('.lm-grid > *').forEach((cell) => reveal([cell], 0));
+      gsap.utils.toArray<HTMLElement>('.lm-grid > .lm-intro-note, .lm-grid > .lm-rail').forEach((cell) => reveal([cell], 0));
     });
     return () => mm.revert();
   }, []);
@@ -68,11 +111,12 @@ const LemaServices = () => {
           </div>
         </div>
         <div className="lm-grid">
-          <div style={{ borderTop: '1px solid rgba(0,11,16,.2)', paddingTop: 10 }}>
+          <div className="lm-intro-note" style={{ borderTop: '1px solid rgba(0,11,16,.2)', paddingTop: 10 }}>
             <p className="lm-small">הופכים את העסק לעסק דיגיטלי</p>
             <p className="lm-small" style={{ marginTop: 24 }}>ממוקדים בפתרון הבעיה העסקית שלכם, לא משנה מה היא דורשת.</p>
           </div>
-          {SERVICES.map((service, i) => (
+          <div className="lm-rail" ref={railRef}>
+          {SERVICES.map((service) => (
             <Link key={service.href} to={service.href} className="lm-service">
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <h3>{service.title}</h3>
@@ -94,6 +138,10 @@ const LemaServices = () => {
               <p className="lm-small">{service.text}</p>
             </Link>
           ))}
+          </div>
+          <div className="lm-dots" aria-hidden="true">
+            {SERVICES.map((service, i) => <span key={service.href} className={i === active ? 'on' : ''} />)}
+          </div>
         </div>
       </div>
     </section>
