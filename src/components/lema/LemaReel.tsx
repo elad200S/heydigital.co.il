@@ -19,9 +19,9 @@ const clamp = gsap.utils.clamp;
 // Opening headline: its words drift apart, then fly past the camera as the visitor starts to scroll.
 const INTRO_LINES = [['בניית', 'אתרים,'], ['אוטומציה'], ['וסוכני', 'AI', 'לעסקים']];
 /** Share of the reel's scroll used by the opening headline. */
-const INTRO_END = 0.2;
+const INTRO_END = 0.34;
 /** The cards start to fold into the rolodex a little before the headline has fully gone. */
-const CARDS_START = 0.12;
+const CARDS_START = 0.26;
 
 // Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
 const SHADOW = 'drop-shadow(0 20px 30px rgba(0,0,0,.35))';
@@ -156,7 +156,8 @@ const LemaReel = () => {
       const t = clamp(0, 1, progress / INTRO_END);
       // The headline holds still for a moment so it can be read, then flies.
       const fly = gsap.parseEase('power2.in')(clamp(0, 1, (t - 0.15) / 0.85));
-      const arrive = gsap.parseEase('power2.out')(clamp(0, 1, (t - 0.45) / 0.55));
+      const vw = stage.clientWidth;
+      const easeOut = gsap.parseEase('expo.out');
       words.forEach((w, i) => {
         const b = base[i];
         gsap.set(w, {
@@ -174,6 +175,10 @@ const LemaReel = () => {
       const focus = position - 0.62 * Math.sin(position * cycle) / cycle;
 
       cards.forEach((card, i) => {
+        // Entrance: the cards fly in one after another, alternating from the two sides,
+        // and straighten as they land on the stack.
+        const arrive = easeOut(clamp(0, 1, (t - (0.04 + 0.62 * (i / Math.max(1, last)))) / 0.34));
+        const side = i % 2 === 0 ? 1 : -1;
         const d = i - focus;
         // The departing card recedes first. Its successor lifts over it
         // and settles flat. Both poses follow scroll, including in reverse.
@@ -189,10 +194,12 @@ const LemaReel = () => {
         gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
         card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
         gsap.set(card, {
-          y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.35,
+          x: (1 - arrive) * side * vw * 0.42,
+          rotation: (1 - arrive) * side * 9,
+          y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.55,
           z: depth * cardH * blend,
-          scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.9 + 0.1 * arrive),
-          opacity: arrive * (incoming ? 1 : 1 - 0.48 * tilt * blend),
+          scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive),
+          opacity: clamp(0, 1, arrive * 2.2) * (incoming ? 1 : 1 - 0.48 * tilt * blend),
           rotationX: gsap.utils.interpolate(-14, (incoming ? -60 : 60) * tilt, blend),
           rotationY: (incoming ? -6 : 7) * lift * blend,
           zIndex: i,
