@@ -315,3 +315,6 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
     font-size: min(3.75vw, .85rem);
   }
 }
+
+/* Small mono uppercase labels, as in the brand book (HEY DIGITAL / 02) */
+.lm-tag, .lm-intro-hint { font-family: ui-monospace, 'JetBrains Mono', Consolas, 'Courier New', monospace; text-transform: uppercase; letter-spacing: .08em; }

@@ -14,3 +14,8 @@
 
 /* On inner pages the fixed header gets a paper strip so content never runs under the pills. */
 .lm-inner .lm-header { background: linear-gradient(#FFFFFF 60%, rgba(255,255,255,0)); height: 68px; }
+
+/* Brand motion: a circuit line draws itself (45° bend) and a single pulse of light runs along it. */
+.pm-root::after { content: ''; position: absolute; z-index: -1; top: 96px; left: 0; width: 340px; height: 120px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='120' viewBox='0 0 340 120'%3E%3Cpath d='M0 20H110L160 70H340' fill='none' stroke='%2300555B' stroke-opacity='.5' stroke-width='1.5'/%3E%3Ccircle cx='340' cy='70' r='3' fill='%2300EDEB'/%3E%3C/svg%3E") no-repeat; }
+@media (prefers-reduced-motion: no-preference) { .pm-root::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='120' viewBox='0 0 340 120'%3E%3Cpath d='M0 20H110L160 70H340' fill='none' stroke='%2300555B' stroke-opacity='.5' stroke-width='1.5' stroke-dasharray='520' stroke-dashoffset='520'%3E%3Canimate attributeName='stroke-dashoffset' from='520' to='0' dur='1.2s' fill='freeze'/%3E%3C/path%3E%3Ccircle r='7' fill='%2300EDEB' fill-opacity='.25'%3E%3CanimateMotion dur='2.6s' begin='1.2s' repeatCount='indefinite' path='M0 20H110L160 70H340'/%3E%3C/circle%3E%3Ccircle r='3' fill='%2300EDEB'%3E%3CanimateMotion dur='2.6s' begin='1.2s' repeatCount='indefinite' path='M0 20H110L160 70H340'/%3E%3C/circle%3E%3C/svg%3E"); } }
+@media (max-width: 700px) { .pm-root::after { width: 200px; opacity: .8; background-size: 200px auto; } }
