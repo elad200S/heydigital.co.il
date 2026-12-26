@@ -76,7 +76,6 @@ const LemaServices = () => {
             <Link key={service.href} to={service.href} className="lm-service">
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <h3>{service.title}</h3>
-                <span className="lm-small">{String(i + 1).padStart(2, '0')}</span>
               </div>
               {service.shot ? (
                 <figure className="lm-photo lm-shot-frame">

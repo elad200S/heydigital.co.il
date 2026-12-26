@@ -24,7 +24,7 @@ const LemaProcess = () => (
               <div key={step.title} style={{ display: 'contents' }}>
                 <div className="lm-tile" dir="rtl" style={{ background: step.color }}>
                   <p style={{ fontSize: '1.15rem', lineHeight: 1.3 }}>{step.text}</p>
-                  <h3 style={{ fontSize: '1rem' }}>{String(i + 1).padStart(2, '0')} · {step.title}</h3>
+                  <h3 style={{ fontSize: '1rem' }}>{step.title}</h3>
                 </div>
                 <div className="lm-tile" style={{ background: step.art }} aria-hidden="true" />
               </div>
