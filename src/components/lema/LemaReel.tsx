@@ -170,7 +170,8 @@ const LemaReel = () => {
       if (hint) hint.style.opacity = String(1 - clamp(0, 1, t / 0.3));
       if (title) title.style.opacity = String(clamp(0, 1, (t - 0.7) / 0.3));
       // Slow near each upright project without snapping or overriding scroll.
-      const position = clamp(0, 1, (cp - 0.16) / 0.8) * last;
+      // One extra step after the last card: it parks at the side too, and only then does the page move on.
+      const position = clamp(0, 1, (cp - 0.16) / 0.8) * (last + 1);
       const cycle = 2 * Math.PI;
       const focus = position - 0.62 * Math.sin(position * cycle) / cycle;
 
@@ -236,12 +237,12 @@ const LemaReel = () => {
     // One card per scroll: when scrolling stops, glide to the card the visitor was heading for —
     // never more than one card away from where the gesture began.
     const st = tween.scrollTrigger!;
-    const cardPoint = (k: number) => CARDS_START + (0.16 + (0.8 * k) / last) * (1 - CARDS_START);
+    const cardPoint = (k: number) => CARDS_START + (0.16 + (0.8 * k) / (last + 1)) * (1 - CARDS_START);
     const yOf = (p: number) => st.start + p * (st.end - st.start);
     const rawIndex = (y: number) => {
       const p = (y - st.start) / (st.end - st.start);
       const cp = (p - CARDS_START) / (1 - CARDS_START);
-      return ((cp - 0.16) / 0.8) * last;
+      return ((cp - 0.16) / 0.8) * (last + 1);
     };
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
     let idleTimer = 0;
@@ -254,16 +255,16 @@ const LemaReel = () => {
       const raw = rawIndex(y);
       const startRaw = rawIndex(startY);
       // Only inside the card section: from just before the first card to the last one.
-      if (raw < -0.45 || raw > last + 0.04) return;
+      if (raw < -0.45 || raw > last + 1.04) return;
       const moved = y - startY;
-      const startIdx = Math.round(clamp(0, last, startRaw));
+      const startIdx = Math.round(clamp(0, last + 1, startRaw));
       let target: number;
-      if (Math.abs(moved) < 12) target = Math.round(clamp(0, last, raw));
+      if (Math.abs(moved) < 12) target = Math.round(clamp(0, last + 1, raw));
       else {
         const wanted = moved > 0 ? Math.ceil(raw - 0.06) : Math.floor(raw + 0.06);
         target = clamp(startIdx - 1, startIdx + 1, wanted);
       }
-      if (target < 0 || target > last) return;
+      if (target < 0 || target > last + 1) return;
       const ty = yOf(cardPoint(target));
       if (Math.abs(ty - y) < 3) return;
       snapping = true;
@@ -278,24 +279,7 @@ const LemaReel = () => {
       idleTimer = window.setTimeout(settle, 140);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    // Tapping a parked card glides back to it.
-    const clickHandlers = cards.map((card, i) => {
-      const h = () => {
-        if (card.dataset.parked !== '1') return;
-        const ty = yOf(cardPoint(i));
-        // A deliberate jump: the one-card-per-scroll rule must not pull it back.
-        snapping = true;
-        window.clearTimeout(idleTimer);
-        gestureStart = null;
-        window.setTimeout(() => { snapping = false; gestureStart = null; }, 1300);
-        if (lenis) lenis.scrollTo(ty, { duration: 0.9, easing: (t: number) => 1 - Math.pow(1 - t, 3), lock: true });
-        else window.scrollTo({ top: ty, behavior: 'smooth' });
-      };
-      card.addEventListener('click', h);
-      return h;
-    });
     return () => {
-      cards.forEach((card, i) => card.removeEventListener('click', clickHandlers[i]));
       window.removeEventListener('scroll', onScroll);
       window.clearTimeout(idleTimer);
       tween.scrollTrigger?.kill();
@@ -397,7 +381,7 @@ const LemaReel = () => {
             tabIndex={card.url || card.path ? 0 : undefined}
             aria-label={card.url || card.path ? `פתיחת ${card.name}` : undefined}
             onPointerEnter={() => preload(card.screen)}
-            onClick={(e) => { if (e.currentTarget.dataset.active) openSite(card, e.currentTarget, THEMES[i], navigate); }}
+            onClick={(e) => { if (e.currentTarget.dataset.active || e.currentTarget.dataset.parked) openSite(card, e.currentTarget, THEMES[i], navigate); }}
             onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i], navigate); }}
           >
             <div className="lm-card-bar">
