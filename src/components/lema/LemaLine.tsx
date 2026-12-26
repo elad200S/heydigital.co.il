@@ -65,9 +65,13 @@ const LemaLine = () => {
     <svg ref={svgRef} className="lm-line" aria-hidden="true" preserveAspectRatio="none">
       <defs>
         <linearGradient ref={gradRef} id="lm-line-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1400">
+          {/* Orange fades to turquoise through light peach and mint (no muddy green in between), and stays turquoise to the end. */}
           <stop offset="0" stopColor="#FF5A1F" />
-          <stop offset="0.55" stopColor="#00EDEB" />
-          <stop offset="1" stopColor="#B9FFFA" />
+          <stop offset="0.22" stopColor="#FF8A5C" />
+          <stop offset="0.38" stopColor="#FFC9B3" />
+          <stop offset="0.5" stopColor="#B9FFFA" />
+          <stop offset="0.68" stopColor="#00EDEB" />
+          <stop offset="1" stopColor="#00D6D3" />
         </linearGradient>
       </defs>
       <path ref={pathRef} fill="none" stroke="url(#lm-line-grad)" strokeLinecap="round" />
