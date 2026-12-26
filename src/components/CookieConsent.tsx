@@ -139,7 +139,7 @@ const CookieConsent = () => {
       <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center" dir="rtl">
         <div
           ref={bannerRef}
-          className="w-full max-w-3xl rounded-2xl border border-border bg-card/95 shadow-2xl"
+          className="w-full max-w-3xl rounded-none border border-border bg-card/95 shadow-2xl"
           style={{ backdropFilter: 'blur(16px)' }}
         >
           <div className="px-5 py-4">
@@ -166,20 +166,20 @@ const CookieConsent = () => {
             <div className="flex items-center gap-2 flex-shrink-0">
               <button
                 onClick={() => setShowPreferences(true)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors flex items-center gap-2"
               >
                 <Settings className="w-4 h-4" />
                 העדפות
               </button>
               <button
                 onClick={handleDeny}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
+                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors"
               >
                 דחה
               </button>
               <button
                 onClick={handleAcceptAll}
-                className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
+                className="px-4 py-2 bg-primary text-primary-foreground rounded-none text-sm font-medium hover:bg-primary/90 transition-colors"
               >
                 אשר
               </button>
