@@ -166,6 +166,9 @@ const lenis = new Lenis({
   wheelMultiplier: 0.75,
 });
 
+// Other sections (the project reel) glide to their stops through this same instance.
+(window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
 gsap.registerPlugin(ScrollTrigger);
 
 // Drive Lenis through GSAP's ticker so ScrollTrigger scrub stays in sync

@@ -19,9 +19,9 @@ const clamp = gsap.utils.clamp;
 // Opening headline: its words drift apart, then fly past the camera as the visitor starts to scroll.
 const INTRO_LINES = [['בניית', 'אתרים,'], ['אוטומציה'], ['וסוכני', 'AI', 'לעסקים']];
 /** Share of the reel's scroll used by the opening headline. */
-const INTRO_END = 0.34;
+const INTRO_END = 0.26;
 /** The cards start to fold into the rolodex a little before the headline has fully gone. */
-const CARDS_START = 0.26;
+const CARDS_START = 0.02;
 
 // Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
 const SHADOW = 'drop-shadow(0 20px 30px rgba(0,0,0,.35))';
@@ -192,10 +192,13 @@ const LemaReel = () => {
         const depth = incoming ? 0.12 * lift : -0.32 * tilt - 0.18 * lift;
         const reveal = incoming ? tilt * blend : 0;
         gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
+        // Once a card is done it slides out sideways: the first three to the right, the last three to the left.
+        const exitDir = i < 3 ? 1 : i >= cards.length - 3 ? -1 : 0;
+        const exitX = !incoming && exitDir ? exitDir * vw * 0.8 * gsap.parseEase('power2.in')(tilt) * blend : 0;
         card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
         gsap.set(card, {
-          x: (1 - arrive) * side * vw * 0.42,
-          rotation: (1 - arrive) * side * 9,
+          x: (1 - arrive) * side * vw * 0.42 + exitX,
+          rotation: (1 - arrive) * side * 9 + exitDir * exitX / vw * 14,
           y: gsap.utils.interpolate(stackY, focusY, blend) + (1 - arrive) * vh * 0.55,
           z: depth * cardH * blend,
           scale: gsap.utils.interpolate(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive),
@@ -217,7 +220,55 @@ const LemaReel = () => {
       onUpdate: () => render(state.progress),
     });
     render(state.progress);
+
+    // One card per scroll: when scrolling stops, glide to the card the visitor was heading for —
+    // never more than one card away from where the gesture began.
+    const st = tween.scrollTrigger!;
+    const cardPoint = (k: number) => CARDS_START + (0.16 + (0.8 * k) / last) * (1 - CARDS_START);
+    const yOf = (p: number) => st.start + p * (st.end - st.start);
+    const rawIndex = (y: number) => {
+      const p = (y - st.start) / (st.end - st.start);
+      const cp = (p - CARDS_START) / (1 - CARDS_START);
+      return ((cp - 0.16) / 0.8) * last;
+    };
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
+    let idleTimer = 0;
+    let gestureStart: number | null = null;
+    let snapping = false;
+    const settle = () => {
+      const y = window.scrollY;
+      const startY = gestureStart ?? y;
+      gestureStart = null;
+      const raw = rawIndex(y);
+      const startRaw = rawIndex(startY);
+      // Only inside the card section: from just before the first card to the last one.
+      if (raw < -0.45 || raw > last + 0.04) return;
+      const moved = y - startY;
+      const startIdx = Math.round(clamp(0, last, startRaw));
+      let target: number;
+      if (Math.abs(moved) < 12) target = Math.round(clamp(0, last, raw));
+      else {
+        const wanted = moved > 0 ? Math.ceil(raw - 0.06) : Math.floor(raw + 0.06);
+        target = clamp(startIdx - 1, startIdx + 1, wanted);
+      }
+      if (target < 0 || target > last) return;
+      const ty = yOf(cardPoint(target));
+      if (Math.abs(ty - y) < 3) return;
+      snapping = true;
+      if (lenis) lenis.scrollTo(ty, { duration: 0.75, easing: (t: number) => 1 - Math.pow(1 - t, 3), lock: true, onComplete: () => { snapping = false; } });
+      else window.scrollTo({ top: ty, behavior: 'smooth' });
+      window.setTimeout(() => { snapping = false; }, 1000);
+    };
+    const onScroll = () => {
+      if (snapping) return;
+      if (gestureStart === null) gestureStart = window.scrollY;
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(settle, 140);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(idleTimer);
       tween.scrollTrigger?.kill();
       tween.kill();
     };
