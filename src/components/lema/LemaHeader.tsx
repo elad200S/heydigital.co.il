@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import './lema.css';
 
@@ -100,8 +100,8 @@ const LemaHeader = () => {
         </nav>
         <div style={{ display: 'flex', gap: 8 }}>
           <button type="button" className="lm-btn lm-cta" onClick={openPopup}>↲ דברו איתנו</button>
-          <button type="button" className="lm-btn lg:!hidden" onClick={() => setOpen(true)} aria-label="פתיחת תפריט">
-            <Menu size={16} />
+          <button type="button" className="lm-burger lg:!hidden" onClick={() => setOpen(true)} aria-label="פתיחת תפריט">
+            <span /><span /><span />
           </button>
         </div>
       </header>

@@ -1,5 +1,5 @@
 /* Home page — LE:MA-style layout. Everything is scoped under .lm */
-.lm { --lm-ink: #000B10; --lm-paper: #FFFFFF; --lm-grey: #F4F8F8; --lm-lilac: #B9FFFA; --lm-cyan: #B9FFFA; --lm-orange: #00EDEB; --lm-purple: #B9FFFA; --lm-pink: #00EDEB; --lm-green: #B9FFFA; --lm-sky: #00EDEB; --lm-yellow: #F4F8F8;
+.lm { --lm-ink: #000B10; --lm-paper: #FFFFFF; --lm-grey: #F4F8F8; --lm-lilac: #FFD9C7; --lm-cyan: #B9FFFA; --lm-orange: #FF5A1F; --lm-purple: #FFD9C7; --lm-pink: #FF5A1F; --lm-green: #B9FFFA; --lm-sky: #00EDEB; --lm-yellow: #F4F8F8;
   background: var(--lm-paper); color: var(--lm-ink); font-family: 'Heebo', 'Assistant', sans-serif; }
 .lm section { padding: 0; }
 .lm h1, .lm h2, .lm h3 { font-family: 'Heebo', sans-serif; font-weight: 900; letter-spacing: -0.025em; color: var(--lm-ink); margin: 0; }
@@ -37,22 +37,28 @@
 .lm-menu-area > span { font-size: .78rem; opacity: .55; margin-top: 6px; }
 .lm-menu-area a { font-size: 1.1rem; padding: 6px 0; border-bottom: 0; }
 /* Primary call to action: leading turquoise pill, dark text (brand book vol. 02) */
-.lm-header .lm-btn.lm-cta { background: #00EDEB; color: #000B10; border-color: #00EDEB; border-radius: 999px; font-weight: 700; padding-inline: 16px; }
-@media (hover: hover) { .lm-header .lm-btn.lm-cta:hover { background: #B9FFFA; color: #000B10; border-color: #B9FFFA; } }
+.lm-header .lm-btn.lm-cta { background: #FF5A1F; color: #000B10; border-color: #FF5A1F; border-radius: 999px; font-weight: 700; padding-inline: 16px; }
+@media (hover: hover) { .lm-header .lm-btn.lm-cta:hover { background: #FF7A47; color: #000B10; border-color: #FF7A47; } }
 /* Header + hero buttons: dark navy glass with a thin cyan edge, to sit with the logo */
 .lm-header .lm-chip:not(.lm-logo-chip), .lm-header .lm-btn, .lm-reel-stage .lm-btn { background: rgba(0,11,16,.9); color: #fff; border: 1px solid rgba(0,237,235,.32); border-radius: 8px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .2s, color .2s, background-color .2s, transform .16s cubic-bezier(.23,1,.32,1); }
 .lm-header .lm-chip.lm-logo-chip { border: 1px solid rgba(0,237,235,.32); }
 @media (hover: hover) { .lm-header .lm-chip:not(.lm-logo-chip):hover, .lm-header .lm-btn:hover, .lm-reel-stage .lm-btn:hover { background: #000B10; color: #00EDEB; border-color: #00EDEB; } }
 .lm-chip.lm-logo-chip { padding: 0; border: 0; background: #000B10; border-radius: 8px; overflow: hidden; line-height: 0; }
 .lm-logo-chip img { height: 40px; width: auto; display: block; }
+.lm-burger { display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 6px; width: 40px; height: 40px; padding: 0 8px; background: none; border: 0; cursor: pointer; color: #fff; mix-blend-mode: difference; }
+.lm-burger span { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: width .2s ease; }
+.lm-burger span:nth-child(1) { width: 24px; }
+.lm-burger span:nth-child(2) { width: 24px; }
+.lm-burger span:nth-child(3) { width: 14px; }
+.lm-burger:hover span:nth-child(3), .lm-burger:focus-visible span:nth-child(3) { width: 24px; }
 .lm-menu { position: fixed; inset: 0; z-index: 10050; background: var(--lm-paper); display: flex; flex-direction: column; padding: 16px; overflow-y: auto; }
 .lm-menu a { font-size: 2rem; padding: 10px 0; border-bottom: 1px solid rgba(0,11,16,.12); }
 
 /* Hero reel */
 .lm-reel { position: relative; height: 640vh; }
-.lm-reel-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1300px; background: #000B10; color: #fff; transition: background-color .6s, color .6s; }
+.lm-reel-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1300px; background: #FFFFFF; color: #000B10; transition: background-color .6s, color .6s; }
 .lm-reel-stage h1 { color: inherit; }
-.lm-reel-stage h1 { background-color: #000B10 !important; }
+.lm-reel-stage h1 { background-color: #FFFFFF !important; }
 
 .lm-card { position: absolute; top: 50%; left: 50%; width: min(600px, 80vw); aspect-ratio: 16 / 10; margin-left: calc(min(600px, 80vw) / -2); margin-top: calc(min(600px, 80vw) * -0.3125); display: flex; flex-direction: column; will-change: transform; color: var(--lm-ink); text-align: right;
   isolation: isolate;
@@ -169,12 +175,12 @@
 
 /* Dial + footer */
 .lm-dial { min-height: 90vh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; text-align: center; }
-.lm-cta-round { width: clamp(170px, 18vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #00EDEB; color: #000B10; display: grid; place-items: center; position: relative; overflow: hidden; font-size: 1.2rem; font-weight: 600; will-change: transform; }
+.lm-cta-round { width: clamp(170px, 18vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #FF5A1F; color: #000B10; display: grid; place-items: center; position: relative; overflow: hidden; font-size: 1.2rem; font-weight: 600; will-change: transform; }
 .lm-cta-label { position: relative; z-index: 1; display: block; }
 .lm-cta-fill { position: absolute; width: 230%; aspect-ratio: 1; border-radius: 50%; background: #000B10; transform: scale(0); pointer-events: none; }
 .lm-cta-round:active { filter: brightness(.95); }
 /* Round contact form: the button's circle spreads over the page, a round disc holds one question at a time. */
-.lm-rc { position: fixed; inset: 0; z-index: 9000; background: #00EDEB; display: grid; place-items: center; overscroll-behavior: contain; color: #000B10; }
+.lm-rc { position: fixed; inset: 0; z-index: 9000; background: #FF5A1F; display: grid; place-items: center; overscroll-behavior: contain; color: #000B10; }
 .lm-rc-close { position: absolute; top: 20px; left: 20px; width: 48px; height: 48px; border-radius: 50%; background: #000B10; color: #fff; font-size: 1.6rem; line-height: 1; display: grid; place-items: center; transition: transform .25s cubic-bezier(.23,1,.32,1); }
 @media (hover: hover) { .lm-rc-close:hover { transform: rotate(90deg) scale(1.08); } }
 .lm-rc-disc { position: relative; width: min(88vw, 480px); aspect-ratio: 1; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; box-shadow: 0 30px 80px rgba(3,40,36,.28); }
@@ -188,10 +194,10 @@
 .lm-rc-sub { font-size: 1rem; opacity: .7; }
 .lm-rc-input { width: 100%; text-align: center; background: transparent; border: 0; border-bottom: 2px solid #000B10; padding: 8px 0; font-size: 1.15rem; color: #000B10; border-radius: 0; }
 .lm-rc-input::placeholder { color: rgba(3,40,36,.4); }
-.lm-rc-input:focus { outline: none; border-bottom-color: #00EDEB; }
+.lm-rc-input:focus { outline: none; border-bottom-color: #FF5A1F; }
 .lm-rc-error { min-height: 1.2em; font-size: .8rem; color: #c2261b; }
 .lm-rc-next { width: 92px; aspect-ratio: 1; border-radius: 50%; background: #000B10; color: #fff; font-weight: 600; transition: transform .25s cubic-bezier(.23,1,.32,1), background-color .2s; }
-@media (hover: hover) { .lm-rc-next:hover { transform: scale(1.08); background: #00EDEB; color: #000B10; } }
+@media (hover: hover) { .lm-rc-next:hover { transform: scale(1.08); background: #FF5A1F; color: #000B10; } }
 .lm-rc-next:active { transform: scale(.97); }
 .lm-rc-next:disabled { opacity: .6; }
 .lm-rc-back { font-size: .8rem; opacity: .6; text-decoration: underline; }
@@ -202,7 +208,7 @@
 .lm-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; align-content: start; }
 .lm-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(0,11,16,.45); padding: 7px 0; font-size: .85rem; color: var(--lm-ink); }
 .lm-input::placeholder { color: rgba(0,11,16,.65); }
-.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; color: #00EDEB; opacity: .45; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
+.lm-wordmark { font-size: 15vw; font-weight: 700; line-height: .82; letter-spacing: -.05em; background: linear-gradient(90deg, #00EDEB 0%, #00EDEB 40%, #FF5A1F 62%, #FF5A1F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; opacity: .92; white-space: nowrap; direction: ltr; text-align: center; margin-bottom: -.1em; user-select: none; }
 
 @media (max-width: 900px) {
   .lm-header nav { display: none; }
@@ -262,14 +268,15 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-ghost canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* Opening headline of the hero */
-.lm-intro { font-family: 'Heebo', sans-serif; position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .04em; padding-inline: 16px; pointer-events: none; font-size: clamp(2.6rem, 8.2vw, 8rem); font-weight: 900; line-height: 1.08; letter-spacing: -.01em; color: #fff; text-align: center; }
+.lm-intro { font-family: 'Heebo', sans-serif; position: absolute; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .04em; padding-inline: 16px; pointer-events: none; font-size: clamp(2.6rem, 8.2vw, 8rem); font-weight: 900; line-height: 1.08; letter-spacing: -.01em; color: #000B10; text-align: center; }
 .lm-intro-line { display: flex; gap: .28em; }
-.lm-intro-accent { color: #00EDEB; }
+.lm-intro-accent .lm-intro-word { color: #00A8A6; }
+.lm-intro-accent .lm-intro-word:nth-child(2) { color: #FF5A1F; }
 .lm-intro-word { display: inline-block; will-change: transform, opacity; }
 /* Hand-drawn wobble: each letter flips between a few slightly different poses. */
 .lm-ch { display: inline-block; }
 @keyframes lm-boil { 0% { rotate: -.6deg; translate: 0 .5px; } 33% { rotate: .5deg; translate: .5px -.5px; } 66% { rotate: -.3deg; translate: -.5px .4px; } }
-.lm-intro-hint { position: absolute; z-index: 130; left: 50%; bottom: 28px; translate: -50% 0; font-size: .8rem; letter-spacing: .08em; color: #fff; opacity: 1; pointer-events: none; }
+.lm-intro-hint { position: absolute; z-index: 130; left: 50%; bottom: 28px; translate: -50% 0; font-size: .8rem; letter-spacing: .08em; color: #000B10; opacity: 1; pointer-events: none; }
 
 .lm-burst-group { display: contents; }
 @media (max-width: 600px) {
@@ -318,3 +325,17 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 
 /* Small mono uppercase labels, as in the brand book (HEY DIGITAL / 02) */
 .lm-tag, .lm-intro-hint { font-family: ui-monospace, 'JetBrains Mono', Consolas, 'Courier New', monospace; text-transform: uppercase; letter-spacing: .08em; }
+
+/* Orange edge on the project cards */
+.lm-card { box-shadow: 0 0 0 1px rgba(0,237,235,.4), 0 30px 80px -34px rgba(255,90,31,.55); }
+
+/* Soft hand-offs between sections */
+.lm-fade { height: clamp(120px, 22vh, 240px); pointer-events: none; }
+.lm-fade-in { margin-top: -1px; background: linear-gradient(180deg, #FFFFFF 0%, rgba(0,237,235,.10) 45%, rgba(255,90,31,.08) 78%, #FFFFFF 100%); }
+.lm-fade-out { background: linear-gradient(180deg, #FFFFFF 0%, #DDFFFC 45%, #FFD9C7 100%); }
+
+/* The page's h1 stays for search engines and screen readers, but is not shown over the cards */
+.lm-reel-stage h1.lm-corner { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; opacity: 0 !important; }
+
+/* The big opening headline is not shown; the outlined words behind carry the hero */
+.lm-intro-line { display: none; }

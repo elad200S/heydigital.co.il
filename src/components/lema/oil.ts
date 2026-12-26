@@ -5,22 +5,22 @@ export const mk = (w: number, h: number) => {
   return c;
 };
 
-// Colours of the dye: the brand book's turquoise family (base dark, path teal, leading turquoise, mint).
+// Colours of the dye: the brand book's turquoise and orange (base dark, turquoise, electric orange, soft peach).
 const STOPS: [number, [number, number, number]][] = [
   [0.0, [0, 11, 16]],
   [0.18, [0, 56, 61]],
-  [0.36, [0, 85, 91]],
+  [0.36, [0, 160, 165]],
   [0.52, [0, 237, 235]],
-  [0.64, [185, 255, 250]],
-  [0.8, [0, 85, 91]],
+  [0.64, [255, 120, 60]],
+  [0.8, [255, 90, 31]],
   [1.0, [0, 11, 16]],
 ];
 // The same colours without the dark ends, for light backgrounds where black would read as a dirty smudge.
 const STOPS_LIGHT: typeof STOPS = [
   [0.0, [0, 85, 91]],
   [0.3, [0, 237, 235]],
-  [0.55, [185, 255, 250]],
-  [0.8, [0, 237, 235]],
+  [0.55, [255, 217, 199]],
+  [0.8, [255, 90, 31]],
   [1.0, [0, 85, 91]],
 ];
 const palette = (t: number, stops = STOPS): [number, number, number] => {

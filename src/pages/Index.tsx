@@ -44,12 +44,14 @@ const Index = () => {
         <main>
           <LemaReel />
           <div className="lm-after">
+            <div className="lm-fade lm-fade-in" aria-hidden="true" />
             <LemaLine />
             <LemaServices />
             <LemaProcess />
             <LemaValues />
             <LemaBeforeAfter />
             <LemaFaq />
+            <div className="lm-fade lm-fade-out" aria-hidden="true" />
           </div>
         </main>
         <LemaFooter />

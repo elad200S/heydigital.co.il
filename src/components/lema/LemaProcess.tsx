@@ -1,9 +1,9 @@
 const STEPS = [
-  { title: 'הבנה של העסק', text: 'ממפים איפה הולכים לאיבוד לידים ואיפה מתבזבז זמן, לפני שנוגעים בקוד.', color: 'var(--lm-green)', art: 'radial-gradient(circle at 50% 35%,#B9FFFA,#00EDEB 30%,#00555B 58%,#000B10)' },
-  { title: 'תכנון הפתרון', text: 'מגדירים מה צריך לקרות: אילו מערכות מתחברות, מה הזרימה ומה המטרה.', color: 'var(--lm-pink)', art: 'radial-gradient(ellipse at 55% 40%,#F4F8F8,#00EDEB 35%,#00383D 70%)' },
-  { title: 'בנייה', text: 'מחברים בין המערכות, מגדירים זרימות ובודקים עד שהכל רץ חלק.', color: 'var(--lm-cyan)', art: 'radial-gradient(ellipse at 45% 45%,#B9FFFA,#00EDEB 28%,#00555B 60%,#00383D)' },
-  { title: 'הטמעה ובדיקות', text: 'עלייה מבוקרת לאוויר, בדיקות בזמן אמת ותיקונים לפני שמגדילים נפח.', color: 'var(--lm-sky)', art: 'radial-gradient(circle at 40% 60%,#FFFFFF,#00EDEB 30%,#00383D 70%)' },
-  { title: 'מעקב ושיפור', text: 'לא נעלמים אחרי העלייה לאוויר. מעקב ביצועים ושדרוגים לפי הצורך.', color: 'var(--lm-yellow)', art: 'radial-gradient(circle at 60% 35%,#B9FFFA,#00EDEB 28%,#00555B 62%,#000B10)' },
+  { title: 'הבנה של העסק', text: 'ממפים איפה הולכים לאיבוד לידים ואיפה מתבזבז זמן, לפני שנוגעים בקוד.', color: 'var(--lm-green)', art: 'radial-gradient(circle at 72% 72%,rgba(255,90,31,.95),transparent 46%),radial-gradient(circle at 40% 35%,#B9FFFA,#00EDEB 30%,#00555B 60%,#000B10)' },
+  { title: 'תכנון הפתרון', text: 'מגדירים מה צריך לקרות: אילו מערכות מתחברות, מה הזרימה ומה המטרה.', color: 'var(--lm-pink)', art: 'radial-gradient(ellipse at 55% 40%,#FFF4EE,#FF5A1F 32%,#3B1A22 68%,#000B10)' },
+  { title: 'בנייה', text: 'מחברים בין המערכות, מגדירים זרימות ובודקים עד שהכל רץ חלק.', color: 'var(--lm-cyan)', art: 'radial-gradient(circle at 28% 70%,rgba(255,90,31,.9),transparent 44%),radial-gradient(ellipse at 50% 40%,#B9FFFA,#00EDEB 28%,#00555B 60%,#00383D)' },
+  { title: 'הטמעה ובדיקות', text: 'עלייה מבוקרת לאוויר, בדיקות בזמן אמת ותיקונים לפני שמגדילים נפח.', color: 'var(--lm-sky)', art: 'radial-gradient(circle at 40% 60%,#FFFFFF,#FF5A1F 28%,#00383D 70%)' },
+  { title: 'מעקב ושיפור', text: 'לא נעלמים אחרי העלייה לאוויר. מעקב ביצועים ושדרוגים לפי הצורך.', color: 'var(--lm-yellow)', art: 'radial-gradient(circle at 68% 30%,rgba(255,90,31,.9),transparent 42%),radial-gradient(circle at 40% 55%,#B9FFFA,#00EDEB 28%,#00555B 62%,#000B10)' },
 ];
 
 const LemaProcess = () => (

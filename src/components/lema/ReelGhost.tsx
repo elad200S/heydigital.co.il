@@ -21,7 +21,7 @@ const ReelGhost = () => {
     const edge = mk(1, 1);
     const haze = mk(1, 1);
     const rim = mk(1, 1);
-    const oil = makeOil(560, 350);
+    const oil = makeOil(560, 350, true);
     let dpr = 1;
     let W = 0;
     let H = 0;
@@ -43,38 +43,56 @@ const ReelGhost = () => {
       const widths = LINES.map((l) => probe.measureText(l).width || 1);
       const portrait = W < H * 0.9;
       const dSize = Math.min(H * 0.29, (W * 0.92 / Math.max(...widths)) * 100);
-      const dLh = dSize * 0.86;
+      const dLh = dSize * 0.74;
       const dTop = (H - dLh * LINES.length) / 2;
       // Phones: every word is stretched to the full width and the three words share the full height.
-      const layout = LINES.map((l, i) => portrait
-        ? { l, size: Math.min((W * 0.94 / widths[i]) * 100, (H / LINES.length) * 1.05), y: (i + 0.5) * (H / LINES.length) }
-        : { l, size: dSize, y: dTop + (i + 0.5) * dLh });
+      // Phones: every word fills the width, stacked close together and centred on the screen.
+      const pSizes = LINES.map((_, i) => Math.min((W * 0.94 / widths[i]) * 100, (H / LINES.length) * 1.05));
+      const pLh = pSizes.map((s) => s * 0.78);
+      const pTotal = pLh.reduce((a, b) => a + b, 0);
+      let pAcc = (H - pTotal) / 2;
+      const layout = LINES.map((l, i) => {
+        if (!portrait) return { l, size: dSize, y: dTop + (i + 0.5) * dLh };
+        const y = pAcc + pLh[i] / 2; pAcc += pLh[i];
+        return { l, size: pSizes[i], y };
+      });
       const draw = (c: HTMLCanvasElement, mode: 'outline' | 'fill' | 'edge') => {
         const x = c.getContext('2d')!;
         x.direction = 'rtl';
         x.textAlign = 'center';
         x.textBaseline = 'middle';
         if (mode === 'outline') {
-          const g = x.createLinearGradient(0, 0, W, 0);
-          g.addColorStop(0, 'rgba(0,237,235,.2)');
-          g.addColorStop(1, 'rgba(120,160,255,.16)');
+          // A thin line whose colour follows the letter's place: turquoise on one side, orange on the other.
+          const g = x.createLinearGradient(W * 0.14, 0, W * 0.86, 0);
+          g.addColorStop(0, '#00B5B2');
+          g.addColorStop(0.4, '#00B5B2');
+          g.addColorStop(0.6, '#FF5A1F');
+          g.addColorStop(1, '#FF5A1F');
           x.strokeStyle = g;
-          x.lineWidth = 1.5 * dpr;
+          x.lineWidth = 1.6 * dpr;
         }
         if (mode === 'edge') {
           // A thin, bright edge that splits into colours, like light through glass.
           const g = x.createLinearGradient(0, 0, W, H);
-          ['#B9FFFA', '#ffffff', '#00EDEB', '#00555B', '#00EDEB', '#B9FFFA'].forEach((col, i, arr) => g.addColorStop(i / (arr.length - 1), col));
+          ['#B9FFFA', '#ffffff', '#00EDEB', '#FF5A1F', '#FF5A1F', '#FFD9C7'].forEach((col, i, arr) => g.addColorStop(i / (arr.length - 1), col));
           x.strokeStyle = g;
           x.lineWidth = 2.6 * dpr;
         }
         if (mode === 'fill') x.fillStyle = '#fff';
-        layout.forEach(({ l, size, y }) => {
+        const place = (fn: (l: string, y: number) => void) => layout.forEach(({ l, size, y }) => {
           x.font = `900 ${size}px Heebo, sans-serif`;
           (x as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.01 * size}px`;
-          if (mode === 'fill') x.fillText(l, W / 2, y);
-          else x.strokeText(l, W / 2, y);
+          fn(l, y);
         });
+        if (mode === 'fill') { place((l, y) => x.fillText(l, W / 2, y)); return; }
+        // The font's strokes overlap inside a letter, so a plain stroke draws stray inner lines.
+        // Stroke twice as wide, then cut the letter's fill away: only the true outline is left.
+        x.lineWidth *= 2;
+        x.lineJoin = 'round';
+        place((l, y) => x.strokeText(l, W / 2, y));
+        x.globalCompositeOperation = 'destination-out';
+        place((l, y) => x.fillText(l, W / 2, y));
+        x.globalCompositeOperation = 'source-over';
       };
       draw(outline, 'outline');
       draw(textMask, 'fill');

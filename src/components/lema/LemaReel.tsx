@@ -10,8 +10,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CARDS = WORK;
 
-// One calm, neutral look for every card (independent of the logo colours).
-const NEUTRAL = { bg: '#ECEEF0', fg: '#0E1215' };
+// One look for every card: deep navy with an orange edge.
+const NEUTRAL = { bg: '#08181F', fg: '#ffffff' };
 const THEMES = Array.from({ length: 9 }, () => NEUTRAL);
 
 const clamp = gsap.utils.clamp;

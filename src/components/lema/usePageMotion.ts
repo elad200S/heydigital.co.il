@@ -44,7 +44,7 @@ export const usePageMotion = (root: RefObject<HTMLElement>, opts: { reveals?: bo
         const light = btn.classList.contains('cta-gradient');
         const drop = document.createElement('span');
         drop.className = 'pm-drop';
-        drop.style.background = light ? '#00EDEB' : '#000B10';
+        drop.style.background = light ? '#FF5A1F' : '#000B10';
         btn.appendChild(drop);
         const toX = gsap.quickTo(btn, 'x', { duration: 0.6, ease: 'power3.out' });
         const toY = gsap.quickTo(btn, 'y', { duration: 0.6, ease: 'power3.out' });
