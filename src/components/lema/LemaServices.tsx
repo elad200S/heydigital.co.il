@@ -97,6 +97,12 @@ const LemaServices = () => {
     mm.add('(max-width: 900px)', () => {
       gsap.utils.toArray<HTMLElement>('.lm-grid > .lm-intro-note, .lm-grid > .lm-rail').forEach((cell) => reveal([cell], 0));
     });
+    // Gentle parallax: each card's picture drifts a little against its card as the page scrolls.
+    mm.add('(min-width: 0px)', () => {
+      gsap.utils.toArray<HTMLElement>('.lm-service .lm-photo').forEach((photo) => {
+        gsap.fromTo(photo, { y: 14 }, { y: -14, ease: 'none', scrollTrigger: { trigger: photo, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    });
     return () => mm.revert();
   }, []);
 
