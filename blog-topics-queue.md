@@ -134,7 +134,7 @@
 | 2026-10-01 | ניהול מדיה חברתית אוטומטי — כלים ואסטרטגיה                           | ניהול מדיה חברתית, אוטומציה סושיאל, Social Media automation       | שיווק דיגיטלי  | social-media-automation             | פורסם ✓  |
 | 2026-10-04 | סוכני AI לשירות לקוחות — עונים 24/7                                   | סוכן AI שירות לקוחות, בוט שירות לקוחות, AI customer service       | סוכני AI        | ai-customer-service-agent           | פורסם ✓ (כבר קיים ב-/blog/ai-customer-service) |
 | 2026-10-06 | חנות אונליין לתחום הפאשן — איך בונים ומה חייב להיות                  | חנות בגדים אונליין, חנות אופנה דיגיטלית, Shopify פאשן             | בניית אתרים    | fashion-ecommerce-guide             | פורסם ✓  |
-| 2026-10-11 | HubSpot לעסקים ישראלים — האם שווה ב-2026                             | HubSpot, HubSpot ישראל, CRM HubSpot                               | כלי אוטומציה   | hubspot-israel-review               | ממתין  |
+| 2026-10-11 | HubSpot לעסקים ישראלים — האם שווה ב-2026                             | HubSpot, HubSpot ישראל, CRM HubSpot                               | כלי אוטומציה   | hubspot-israel-review               | פורסם ✓  |
 | 2026-10-13 | אתר תדמית למשרד אדריכלים ועיצוב פנים                                 | אתר אדריכל, אתר מעצב פנים, פורטפוליו אדריכלות                     | בניית אתרים    | architect-interior-design-website   | ממתין  |
 | 2026-10-15 | שיווק TikTok לעסקים — אסטרטגיה שעובדת ב-2026                        | TikTok לעסקים, שיווק TikTok, TikTok ישראל                         | שיווק דיגיטלי  | tiktok-business-strategy            | ממתין  |
 | 2026-10-20 | Meta Ads vs Google Ads — מה עדיף לעסק שלך                            | Meta Ads vs Google Ads, פייסבוק vs גוגל, השוואת פרסום             | שיווק דיגיטלי  | meta-vs-google-ads-comparison       | ממתין  |
@@ -284,6 +284,7 @@
 
 | תאריך פרסום | נושא                                              | URL                                          |
 |-------------|---------------------------------------------------|----------------------------------------------|
+| 2026-12-27  | HubSpot לעסקים ישראלים — האם שווה ב-2026?         | /blog/hubspot-israel-review                  |
 | 2026-12-24  | חנות בגדים אונליין — איך בונים חנות אופנה שממירה ב-2026 | /blog/fashion-ecommerce-guide                |
 | 2026-12-22  | ניהול מדיה חברתית אוטומטי — כלים ואסטרטגיה         | /blog/social-media-automation                |
 | 2026-12-20  | אתר ספא ומרכז טיפולים — מה מושך לקוחות             | /blog/spa-wellness-website                   |
