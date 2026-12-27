@@ -71,6 +71,10 @@ const LemaValues = () => {
         if (i > 0) tl.fromTo(item, { opacity: 0, filter: 'blur(10px)', y: 24 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 }, i - 0.35);
         if (i < items.length - 1) tl.to(item, { opacity: 0, filter: 'blur(10px)', y: -24, duration: 0.4 }, i + 0.45);
       });
+      // The pictures drift against the text, at different speeds.
+      gsap.utils.toArray<HTMLElement>('.lm-float').forEach((fig, i) => {
+        gsap.to(fig, { y: (i % 2 ? -1 : 1) * (34 + (i % 3) * 14), ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+      });
       tl.fromTo(
         tags,
         { x: 0, y: 0, opacity: 0, xPercent: -50, yPercent: -50 },

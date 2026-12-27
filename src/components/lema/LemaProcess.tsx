@@ -7,7 +7,7 @@ const STEPS = [
 ];
 
 const LemaProcess = () => (
-  <section id="process" className="lm-process">
+  <section id="process" className="lm-process lm-curtain lm-tint-mint">
     <div className="lm-split lm-wrap">
       <h2 className="lm-h">מה קורה<br />אחרי הקליק?</h2>
       <div>

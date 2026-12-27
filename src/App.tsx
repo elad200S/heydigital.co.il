@@ -161,9 +161,9 @@ const queryClient = new QueryClient();
 // still just as smooth, without that risk — while this smoothing applies to
 // mouse-wheel/trackpad scrolling everywhere on desktop.
 const lenis = new Lenis({
-  duration: 1.45,
+  duration: 1.05,
   easing: (t: number) => 1 - Math.pow(1 - t, 4),
-  wheelMultiplier: 0.75,
+  wheelMultiplier: 1,
 });
 
 // Other sections (the project reel) glide to their stops through this same instance.
