@@ -266,12 +266,18 @@
 
   /* CTA solid button with glow */
   .cta-gradient {
-    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg;
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-xl;
     @apply hover:-translate-y-0.5;
     transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease-out, box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
     background: linear-gradient(135deg, #FF5A1F 0%, #FF8A5C 28%, #FFC9B3 50%, #B9FFFA 72%, #00EDEB 100%);
     background-size: 100% 100%;
     color: #000B10;
+    /* Hollow letters like the hero headline: a thin outline, the fade shows through */
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.6px #000B10;
+    paint-order: stroke fill;
     box-shadow: 0 5px 0 rgba(0, 11, 16, 0.28), 0 10px 18px rgba(0, 11, 16, 0.12);
   }
 

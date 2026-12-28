@@ -181,8 +181,8 @@ const ReelGhost = () => {
       b.shadowColor = '#fff';
       while (queue.length) {
         const s = queue.shift()!;
-        b.lineWidth = Math.min(1.9, 1 + s.speed / 60) * 120 * dpr;
-        b.shadowBlur = 48 * dpr;
+        b.lineWidth = Math.min(1.7, 1 + s.speed / 60) * 52 * dpr;
+        b.shadowBlur = 18 * dpr;
         b.beginPath();
         b.moveTo(s.x0, s.y0);
         b.lineTo(s.x1, s.y1);
