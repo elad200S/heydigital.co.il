@@ -136,9 +136,11 @@ const LemaReel = () => {
     let base: { dx: number; dy: number }[] = [];
     let vh: number;
     let cardH: number;
+    let cardWs: number[] = [];
     const measure = () => {
       vh = stage.clientHeight;
       cardH = cards[0].offsetHeight;
+      cardWs = cards.map((c) => c.offsetWidth);
       gsap.set(words, { clearProps: 'transform,opacity' });
       const sr = stage.getBoundingClientRect();
       base = words.map((w) => {
@@ -177,7 +179,7 @@ const LemaReel = () => {
         // on the left). The next card only begins when it has landed.
         const q = clamp(0, 1, position - i);
         const exitDir = i < 3 ? 1 : -1;
-        const cardW = card.offsetWidth;
+        const cardW = cardWs[i];
         const slot = exitDir === 1 ? i : i - (cards.length - 3);
         const PARK = vw < 700 ? 0.36 : 0.3;
         const miniW = cardW * PARK;
@@ -260,11 +262,25 @@ const LemaReel = () => {
       if (snapping) return;
       if (gestureStart === null) gestureStart = window.scrollY;
       window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(settle, 140);
+      // While a finger is on the screen never snap (it would fight the finger); wait for it to lift.
+      if (!touching) idleTimer = window.setTimeout(settle, 140);
     };
+    let touching = false;
+    const onTouchStart = () => { touching = true; window.clearTimeout(idleTimer); };
+    const onTouchEnd = () => {
+      touching = false;
+      window.clearTimeout(idleTimer);
+      if (!snapping) idleTimer = window.setTimeout(settle, 160);
+    };
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       window.clearTimeout(idleTimer);
       tween.scrollTrigger?.kill();
       tween.kill();
