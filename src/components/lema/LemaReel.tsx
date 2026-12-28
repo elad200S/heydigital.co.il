@@ -268,9 +268,9 @@ const LemaReel = () => {
       const ty = yOf(cardPoint(target));
       if (Math.abs(ty - y) < 3) return;
       snapping = true;
-      if (lenis) lenis.scrollTo(ty, { duration: 0.75, easing: (t: number) => 1 - Math.pow(1 - t, 3), lock: true, onComplete: () => { snapping = false; } });
+      if (lenis) lenis.scrollTo(ty, { duration: 1.3, easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), lock: true, onComplete: () => { snapping = false; } });
       else window.scrollTo({ top: ty, behavior: 'smooth' });
-      window.setTimeout(() => { snapping = false; }, 1000);
+      window.setTimeout(() => { snapping = false; }, 1600);
     };
     const onScroll = () => {
       if (snapping) return;

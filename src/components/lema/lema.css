@@ -328,8 +328,6 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 /* Small mono uppercase labels, as in the brand book (HEY DIGITAL / 02) */
 .lm-tag, .lm-intro-hint { font-family: ui-monospace, 'JetBrains Mono', Consolas, 'Courier New', monospace; text-transform: uppercase; letter-spacing: .08em; }
 
-/* Orange edge on the project cards */
-.lm-card { box-shadow: 0 0 0 1px rgba(0,237,235,.4), 0 30px 80px -34px rgba(255,90,31,.55); }
 
 /* Soft hand-offs between sections */
 .lm-fade { height: clamp(120px, 22vh, 240px); pointer-events: none; }
