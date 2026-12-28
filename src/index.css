@@ -267,17 +267,23 @@
   /* CTA solid button with glow */
   .cta-gradient {
     @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg;
-    @apply hover:-translate-y-0.5 active:scale-[0.97];
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease-out, box-shadow 200ms ease-out;
+    @apply hover:-translate-y-0.5;
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease-out, box-shadow 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
     background: linear-gradient(135deg, #FF5A1F 0%, #FF8A5C 28%, #FFC9B3 50%, #B9FFFA 72%, #00EDEB 100%);
-    background-size: 160% 100%;
-    background-position: 0% 50%;
+    background-size: 100% 100%;
     color: #000B10;
-    box-shadow: none;
+    box-shadow: 0 5px 0 rgba(0, 11, 16, 0.28), 0 10px 18px rgba(0, 11, 16, 0.12);
   }
 
   .cta-gradient:hover {
-    background-position: 100% 50%;
+    filter: saturate(1.15) brightness(1.03);
+  }
+
+  /* Physical press: the button sinks onto its edge, then springs back */
+  .cta-gradient:active {
+    transform: translateY(5px) scale(0.985);
+    box-shadow: 0 0 0 rgba(0, 11, 16, 0.28), 0 2px 4px rgba(0, 11, 16, 0.1);
+    transition-duration: 70ms;
   }
 
   /* Outline button */
