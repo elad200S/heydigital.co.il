@@ -55,7 +55,7 @@
 .lm-menu a { font-size: 2rem; padding: 10px 0; border-bottom: 1px solid rgba(0,11,16,.12); }
 
 /* Hero reel */
-.lm-reel { position: relative; height: 760vh; }
+.lm-reel { position: relative; height: 1500vh; }
 .lm-reel-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1300px; background: #FFFFFF; color: #000B10; transition: background-color .6s, color .6s; }
 .lm-reel-stage h1 { color: inherit; }
 .lm-reel-stage h1 { background-color: #FFFFFF !important; }

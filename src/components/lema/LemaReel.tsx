@@ -19,7 +19,7 @@ const clamp = gsap.utils.clamp;
 // Opening headline: its words drift apart, then fly past the camera as the visitor starts to scroll.
 const INTRO_LINES = [['בניית', 'אתרים,'], ['אוטומציה'], ['וסוכני', 'AI', 'לעסקים']];
 /** Share of the reel's scroll used by the opening headline. */
-const INTRO_END = 0.26;
+const INTRO_END = 0.13;
 /** The cards start to fold into the rolodex a little before the headline has fully gone. */
 const CARDS_START = 0.02;
 
@@ -152,7 +152,6 @@ const LemaReel = () => {
     // where one card stands upright and its neighbours fold away.
     const render = (progress: number) => {
       const cp = clamp(0, 1, (progress - CARDS_START) / (1 - CARDS_START));
-      const blend = gsap.parseEase('power2.inOut')(clamp(0, 1, cp / 0.18));
       const t = clamp(0, 1, progress / INTRO_END);
       // The headline holds still for a moment so it can be read, then flies.
       const fly = gsap.parseEase('power2.in')(clamp(0, 1, (t - 0.15) / 0.85));
@@ -169,34 +168,21 @@ const LemaReel = () => {
       });
       if (hint) hint.style.opacity = String(1 - clamp(0, 1, t / 0.3));
       if (title) title.style.opacity = String(clamp(0, 1, (t - 0.7) / 0.3));
-      // Slow near each upright project without snapping or overriding scroll.
-      // One extra step after the last card: it parks at the side too, and only then does the page move on.
-      const position = clamp(0, 1, (cp - 0.16) / 0.8) * (last + 1);
-      const cycle = 2 * Math.PI;
-      const focus = position - 0.62 * Math.sin(position * cycle) / cycle;
+      // One step per card, and one extra step so the last card parks as well.
+      const position = clamp(0, 1, (cp - 0.12) / 0.8) * (last + 1);
 
       cards.forEach((card, i) => {
         // Entrance: the cards fly in one after another, alternating from the two sides,
         // and straighten as they land on the stack.
         const arrive = easeOut(clamp(0, 1, (t - (0.04 + 0.62 * (i / Math.max(1, last)))) / 0.34));
         const side = i % 2 === 0 ? 1 : -1;
-        const d = i - focus;
-        // The departing card recedes first. Its successor lifts over it
-        // and settles flat. Both poses follow scroll, including in reverse.
-        const distance = Math.min(1, Math.abs(d));
-        const tilt = distance * distance * (3 - 2 * distance);
-        const lift = 4 * tilt * (1 - tilt);
-        const incoming = d > 0;
+        // Each card leaves the stack in its own turn and flies straight to its place at the side
+        // (the first three on the right, the last three on the left). No stop in the middle.
+        const q = clamp(0, 1, position - i);
+        const e = gsap.parseEase('power3.inOut')(q);
+        const lift = Math.sin(q * Math.PI);
         const stackY = (i / last - 0.5) * vh * 0.68 + cardH * 0.32;
-        const focusY = cardH * (incoming ? 0.78 * tilt - 0.14 * lift : -0.58 * tilt + 0.13 * lift)
-          + d * vh * 0.028;
-        const depth = incoming ? 0.12 * lift : -0.32 * tilt - 0.18 * lift;
-        const reveal = incoming ? tilt * blend : 0;
-        gsap.set(copy[i], { yPercent: 8 * reveal, opacity: 1 - 0.75 * reveal });
-        // Once a card is done it slides out sideways: the first three to the right, the last three to the left.
-        const exitDir = i < 3 ? 1 : i >= cards.length - 3 ? -1 : 0;
-        // A finished card does not vanish: it shrinks into a small card that stands at the side of the screen
-        // (the first three on the right, the last three on the left). A tap on it brings the visitor back.
+        const exitDir = i < 3 ? 1 : -1;
         const cardW = card.offsetWidth;
         const slot = exitDir === 1 ? i : i - (cards.length - 3);
         const PARK = vw < 700 ? 0.36 : 0.3;
@@ -204,21 +190,20 @@ const LemaReel = () => {
         const miniH = cardH * PARK;
         const parkX = exitDir * (vw / 2 - 10 - miniW / 2);
         const parkY = -vh / 2 + 88 + miniH / 2 + Math.max(0, slot) * (miniH * 0.56);
-        const e = !incoming && exitDir ? gsap.parseEase('power2.out')(tilt) * blend : 0;
         const mix = gsap.utils.interpolate;
         card.dataset.parked = e > 0.98 ? '1' : '';
-        card.dataset.active = blend > 0.9 && i === Math.round(focus) ? '1' : '';
-        const baseOpacity = clamp(0, 1, arrive * 2.2) * (incoming ? 1 : 1 - 0.48 * tilt * blend);
+        card.dataset.active = '';
+        gsap.set(copy[i], { yPercent: 0, opacity: 1 });
         gsap.set(card, {
           x: mix((1 - arrive) * side * vw * 0.42, parkX, e),
           rotation: mix((1 - arrive) * side * 9, 0, e),
-          y: mix(mix(stackY, focusY, blend) + (1 - arrive) * vh * 0.55, parkY, e),
-          z: mix(depth * cardH * blend, 0, e),
-          scale: mix(mix(0.68 + i * 0.052, 1 + clamp(-4, 4, d) * 0.065, blend) * (0.8 + 0.2 * arrive), PARK, e),
-          opacity: mix(baseOpacity, 1, e),
-          rotationX: mix(mix(-14, (incoming ? -60 : 60) * tilt, blend), 0, e),
-          rotationY: mix((incoming ? -6 : 7) * lift * blend, 0, e),
-          zIndex: e > 0.02 ? 40 + i : i,
+          y: mix(stackY + (1 - arrive) * vh * 0.55, parkY, e) - lift * cardH * 0.1,
+          z: lift * cardH * 0.28,
+          scale: mix((0.68 + i * 0.052) * (0.8 + 0.2 * arrive), PARK, e) * (1 + lift * 0.1),
+          opacity: clamp(0, 1, arrive * 2.2),
+          rotationX: mix(-14, 0, e),
+          rotationY: exitDir * -9 * lift,
+          zIndex: q > 0 ? 40 + i : i,
         });
       });
 
@@ -229,7 +214,7 @@ const LemaReel = () => {
     const tween = gsap.to(state, {
       progress: 1,
       ease: 'none',
-      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 0.55, onRefresh: () => { measure(); render(state.progress); } },
+      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => { measure(); render(state.progress); } },
       onUpdate: () => render(state.progress),
     });
     render(state.progress);
@@ -237,12 +222,12 @@ const LemaReel = () => {
     // One card per scroll: when scrolling stops, glide to the card the visitor was heading for —
     // never more than one card away from where the gesture began.
     const st = tween.scrollTrigger!;
-    const cardPoint = (k: number) => CARDS_START + (0.16 + (0.8 * k) / (last + 1)) * (1 - CARDS_START);
+    const cardPoint = (k: number) => CARDS_START + (0.12 + (0.8 * k) / (last + 1)) * (1 - CARDS_START);
     const yOf = (p: number) => st.start + p * (st.end - st.start);
     const rawIndex = (y: number) => {
       const p = (y - st.start) / (st.end - st.start);
       const cp = (p - CARDS_START) / (1 - CARDS_START);
-      return ((cp - 0.16) / 0.8) * (last + 1);
+      return ((cp - 0.12) / 0.8) * (last + 1);
     };
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
     let idleTimer = 0;
@@ -268,9 +253,9 @@ const LemaReel = () => {
       const ty = yOf(cardPoint(target));
       if (Math.abs(ty - y) < 3) return;
       snapping = true;
-      if (lenis) lenis.scrollTo(ty, { duration: 1.3, easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), lock: true, onComplete: () => { snapping = false; } });
+      if (lenis) lenis.scrollTo(ty, { duration: 1.7, easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), lock: true, onComplete: () => { snapping = false; } });
       else window.scrollTo({ top: ty, behavior: 'smooth' });
-      window.setTimeout(() => { snapping = false; }, 1600);
+      window.setTimeout(() => { snapping = false; }, 2000);
     };
     const onScroll = () => {
       if (snapping) return;
