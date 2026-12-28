@@ -89,7 +89,7 @@ function detectBuyingIntent(text: string): boolean {
   return TRIGGER_PHRASES.some(phrase => normalized.includes(normalize(phrase)));
 }
 
-const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj";
+const MAKE_WEBHOOK_URL = Deno.env.get("MAKE_WEBHOOK_URL");
 const ISRAELI_PHONE_REGEX = /0[5-9][0-9]{7,8}/;
 
 function extractContactDetails(messages: Array<{ role: string; content: string }>): Record<string, string> | null {
@@ -131,6 +131,7 @@ function extractContactDetails(messages: Array<{ role: string; content: string }
 }
 
 async function sendToWebhook(payload: Record<string, string>): Promise<void> {
+  if (!MAKE_WEBHOOK_URL) return;
   try {
     await fetch(MAKE_WEBHOOK_URL, {
       method: 'POST',

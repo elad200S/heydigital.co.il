@@ -4,7 +4,6 @@ import { ArrowLeft, CheckCircle2, Phone, Mail, MapPin, MessageCircle } from "luc
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/lib/supabase";
 
-const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj";
 const CRM_LEAD_CAPTURE_URL = "https://app.hey-digital-crm.co.il/api/lead-capture";
 const RATE_LIMIT_KEY = 'eh_contact_last_submit';
 const RATE_LIMIT_MS = 60000;
@@ -103,22 +102,6 @@ const Contact = () => {
         }),
       }).catch((e) => console.error('CRM lead-capture failed:', e));
 
-      const payload: Record<string, string> = {
-        full_name: formData.name.trim(),
-        phone: normalizedPhone,
-        form_type: "main_form",
-        _token: "eh-auto-2024",
-      };
-      if (trimmedBusiness) payload.business_type = trimmedBusiness;
-      if (formData.automationType) payload.automation_type = formData.automationType;
-      if (trimmedEmail) payload.email = trimmedEmail;
-
-      const res = await fetch(MAKE_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
       localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
       toast({ title: "הטופס נשלח בהצלחה", description: "ניצור איתך קשר בהקדם." });
       setFormData({ name: "", phone: "", email: "", business: "", automationType: "" });
