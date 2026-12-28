@@ -79,19 +79,20 @@ const ReelGhost = () => {
       };
       const shapes = LINES.map(shapeOf);
       const portrait = W < H * 0.9;
+      const LINE_GAP = 10 * dpr; // exactly 10px between the headline lines
       const sumH = shapes.reduce((a, sh) => a + sh.h, 0) + GAP * (shapes.length - 1);
       // One size for all lines on wide screens; on phones each word fills the width.
       const sizes = portrait
         ? shapes.map((sh) => (W * 0.94 / sh.w) * 100)
         : shapes.map(() => Math.min((W * 0.92 / Math.max(...shapes.map((sh) => sh.w))) * 100, (H * 0.66 / sumH) * 100));
-      const total = shapes.reduce((a, sh, i) => a + sh.h * sizes[i] / 100, 0) + GAP * (sizes.reduce((a, v) => a + v, 0) / sizes.length / 100) * (shapes.length - 1);
+      const total = shapes.reduce((a, sh, i) => a + sh.h * sizes[i] / 100, 0) + LINE_GAP * (shapes.length - 1);
       const fit = portrait ? Math.min(1, (H * 0.9) / total) : 1;
       let cursorY = (H - total * fit) / 2;
       const layout = LINES.map((l, i) => {
         const size = sizes[i] * fit;
         const sh = shapes[i];
         const baseline = cursorY - sh.top * size / 100;
-        cursorY += sh.h * size / 100 + GAP * size / 100;
+        cursorY += sh.h * size / 100 + LINE_GAP;
         return { l, size, baseline, ox: W / 2 - sh.cx * size / 100, glyphs: sh.glyphs };
       });
       const draw = (c: HTMLCanvasElement, mode: 'outline' | 'fill' | 'edge') => {
