@@ -1,4 +1,6 @@
 -- Stop notification floods. The lead is always saved; only the notification is skipped.
+-- NOTE: the live function also sends an Authorization header (added outside this repo). Do not re-run this file as is;
+-- only the two-line limit check was added to the live function on 2026-12-28.
 CREATE OR REPLACE FUNCTION public.trigger_notify_lead()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $fn$
 BEGIN
