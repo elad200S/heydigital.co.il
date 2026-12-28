@@ -172,16 +172,10 @@ const LemaReel = () => {
       const position = clamp(0, 1, (cp - 0.12) / 0.8) * (last + 1);
 
       cards.forEach((card, i) => {
-        // Entrance: the cards fly in one after another, alternating from the two sides,
-        // and straighten as they land on the stack.
-        const arrive = easeOut(clamp(0, 1, (t - (0.04 + 0.62 * (i / Math.max(1, last)))) / 0.34));
-        const side = i % 2 === 0 ? 1 : -1;
-        // Each card leaves the stack in its own turn and flies straight to its place at the side
-        // (the first three on the right, the last three on the left). No stop in the middle.
+        // Each card has its own turn: it rises into view, is shown for a breath in the middle,
+        // and carries straight on to its place at the side (the first three on the right, the last three
+        // on the left). The next card only begins when it has landed.
         const q = clamp(0, 1, position - i);
-        const e = gsap.parseEase('power3.inOut')(q);
-        const lift = Math.sin(q * Math.PI);
-        const stackY = (i / last - 0.5) * vh * 0.68 + cardH * 0.32;
         const exitDir = i < 3 ? 1 : -1;
         const cardW = card.offsetWidth;
         const slot = exitDir === 1 ? i : i - (cards.length - 3);
@@ -191,18 +185,23 @@ const LemaReel = () => {
         const parkX = exitDir * (vw / 2 - 10 - miniW / 2);
         const parkY = -vh / 2 + 88 + miniH / 2 + Math.max(0, slot) * (miniH * 0.56);
         const mix = gsap.utils.interpolate;
-        card.dataset.parked = e > 0.98 ? '1' : '';
+        const out = gsap.parseEase('power2.out');
+        const inOut = gsap.parseEase('power2.inOut');
+        const SHOW = 0.42; // the share of the turn spent rising into view
+        const a = out(clamp(0, 1, q / SHOW)); // rising
+        const b = inOut(clamp(0, 1, (q - SHOW) / (1 - SHOW))); // carrying to the side
+        card.dataset.parked = q >= 0.999 ? '1' : '';
         card.dataset.active = '';
         gsap.set(copy[i], { yPercent: 0, opacity: 1 });
         gsap.set(card, {
-          x: mix((1 - arrive) * side * vw * 0.42, parkX, e),
-          rotation: mix((1 - arrive) * side * 9, 0, e),
-          y: mix(stackY + (1 - arrive) * vh * 0.55, parkY, e) - lift * cardH * 0.1,
-          z: lift * cardH * 0.28,
-          scale: mix((0.68 + i * 0.052) * (0.8 + 0.2 * arrive), PARK, e) * (1 + lift * 0.1),
-          opacity: clamp(0, 1, arrive * 2.2),
-          rotationX: mix(-14, 0, e),
-          rotationY: exitDir * -9 * lift,
+          x: mix(0, parkX, b),
+          y: mix(mix(vh * 0.85, 0, a), parkY, b),
+          z: 0,
+          scale: mix(mix(0.82, 1.04, a), PARK, b),
+          rotation: mix(mix(i % 2 ? 4 : -4, 0, a), 0, b),
+          rotationX: mix(mix(-18, 0, a), 0, b),
+          rotationY: 0,
+          opacity: clamp(0, 1, q / 0.12),
           zIndex: q > 0 ? 40 + i : i,
         });
       });
