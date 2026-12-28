@@ -136,16 +136,16 @@ const CookieConsent = () => {
     <>
       {/* Floating bottom banner — margined off the edges (not glued to the viewport
           bottom) so it never crowds whatever CTA/content sits just above it. */}
-      <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center" dir="rtl">
+      <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center max-sm:right-auto max-sm:w-[52vw]" dir="rtl">
         <div
           ref={bannerRef}
-          className="w-full max-w-3xl rounded-none border border-border bg-card/95 shadow-2xl"
-          style={{ backdropFilter: 'blur(16px)', transform: 'scale(0.8)', transformOrigin: 'bottom center' }}
+          className="w-full max-w-3xl sm:scale-[0.8] rounded-none border border-border bg-card/95 shadow-2xl"
+          style={{ backdropFilter: 'blur(16px)', transformOrigin: 'bottom center' }}
         >
-          <div className="px-5 py-4">
+          <div className="px-3 py-3 sm:px-5 sm:py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Text Content */}
-            <p className="text-sm text-muted-foreground text-center sm:text-right flex-1">
+            <p className="text-[11px] leading-snug sm:text-sm text-muted-foreground text-center sm:text-right flex-1">
               אנו משתמשים ב-Cookies כדי לשפר את חווית הגלישה שלך.{' '}
               <a 
                 href="/privacy" 
@@ -163,23 +163,23 @@ const CookieConsent = () => {
             </p>
 
             {/* Buttons */}
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 flex-shrink-0">
               <button
                 onClick={() => setShowPreferences(true)}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors flex items-center gap-2"
+                className="px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors flex items-center gap-2"
               >
                 <Settings className="w-4 h-4" />
                 העדפות
               </button>
               <button
                 onClick={handleDeny}
-                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors"
+                className="px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-none hover:bg-muted transition-colors"
               >
                 דחה
               </button>
               <button
                 onClick={handleAcceptAll}
-                className="px-4 py-2 bg-primary text-primary-foreground rounded-none text-sm font-medium hover:bg-primary/90 transition-colors"
+                className="px-2.5 py-1.5 sm:px-4 sm:py-2 bg-primary text-primary-foreground rounded-none text-xs sm:text-sm font-medium hover:bg-primary/90 transition-colors"
               >
                 אשר
               </button>
@@ -250,13 +250,13 @@ const CookieConsent = () => {
           <div className="flex gap-2 justify-end pt-2">
             <button
               onClick={() => setShowPreferences(false)}
-              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
+              className="px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
             >
               ביטול
             </button>
             <button
               onClick={handleSavePreferences}
-              className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
+              className="px-2.5 py-1.5 sm:px-4 sm:py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
             >
               שמור העדפות
             </button>

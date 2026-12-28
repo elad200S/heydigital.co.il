@@ -269,13 +269,15 @@
     @apply inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-lg;
     @apply hover:-translate-y-0.5 active:scale-[0.97];
     transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease-out, box-shadow 200ms ease-out;
-    background: #FF5A1F;
+    background: linear-gradient(135deg, #FF5A1F 0%, #FF8A5C 28%, #FFC9B3 50%, #B9FFFA 72%, #00EDEB 100%);
+    background-size: 160% 100%;
+    background-position: 0% 50%;
     color: #000B10;
     box-shadow: none;
   }
 
   .cta-gradient:hover {
-    background: #FF7A47;
+    background-position: 100% 50%;
   }
 
   /* Outline button */
