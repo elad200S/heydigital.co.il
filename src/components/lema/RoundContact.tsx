@@ -123,7 +123,7 @@ export const RoundForm = () => {
     const tl = gsap.timeline();
     tl.fromTo(overlayRef.current, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)`, duration: reduce ? 0 : 0.9, ease: 'power3.inOut' })
       .fromTo(discRef.current, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: reduce ? 0 : 0.7, ease: 'back.out(1.4)' }, reduce ? 0 : 0.45)
-      .add(() => inputRef.current?.focus());
+      .add(() => inputRef.current?.focus(), '+=2'); // keyboard opens 2s after the form is up
     return () => {
       tl.kill();
       document.documentElement.style.overflow = '';
@@ -145,7 +145,7 @@ export const RoundForm = () => {
   }, [open]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (open && step > 0) inputRef.current?.focus();
   }, [step, open]);
 
   const submit = async (data: Values) => {

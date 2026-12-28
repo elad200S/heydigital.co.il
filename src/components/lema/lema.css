@@ -175,6 +175,8 @@
 
 /* Dial + footer */
 .lm-dial { min-height: 90vh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; text-align: center; }
+.lm-dial { position: relative; isolation: isolate; }
+.lm-dial::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(135deg, #B9FFFA 0%, #E9FFFC 45%, #FFD9C7 100%); }
 .lm-cta-round { width: clamp(170px, 18vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #FF5A1F; color: #000B10; display: grid; place-items: center; position: relative; overflow: hidden; font-size: 1.2rem; font-weight: 600; will-change: transform; }
 .lm-cta-label { position: relative; z-index: 1; display: block; }
 .lm-cta-fill { position: absolute; width: 230%; aspect-ratio: 1; border-radius: 50%; background: #000B10; transform: scale(0); pointer-events: none; }
