@@ -399,3 +399,9 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-q.is-open button > span:first-child { color: #00555B; }
 .lm-q-body > div > p { transform: translateY(-10px); opacity: 0; transition: transform .5s cubic-bezier(.16,1,.3,1) .05s, opacity .4s ease .05s; }
 .lm-q.is-open .lm-q-body > div > p { transform: none; opacity: 1; }
+
+/* Phones: lighter paint work while scrolling */
+@media (max-width: 900px) {
+  .lm-header .lm-chip:not(.lm-logo-chip), .lm-header .lm-btn, .lm-reel-stage .lm-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lm-card { filter: drop-shadow(0 8px 12px #0006); }
+}

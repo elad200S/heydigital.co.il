@@ -38,7 +38,10 @@ export const useReveal = () => {
         gsap.fromTo(qs, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out', stagger: 0.09, clearProps: 'opacity,transform', scrollTrigger: trigger(qs[0], 'top 92%') });
       }
       // Curved section tops flatten as the section reaches its place.
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
       list('main .lm-curtain').forEach((el) => {
+        // On phones the curve stays fixed: re-shaping a big section every scroll frame is too heavy.
+        if (coarse) { gsap.set(el, { '--cv': '56px' }); return; }
         gsap.fromTo(el, { '--cv': '110px' }, { '--cv': '0px', ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 40%', scrub: 0.3 } });
       });
     });

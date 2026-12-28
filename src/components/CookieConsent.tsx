@@ -140,7 +140,7 @@ const CookieConsent = () => {
         <div
           ref={bannerRef}
           className="w-full max-w-3xl sm:scale-[0.8] rounded-none border border-border bg-card/95 shadow-2xl"
-          style={{ backdropFilter: 'blur(16px)', transformOrigin: 'bottom center' }}
+          style={{ transformOrigin: 'bottom center' }}
         >
           <div className="px-3 py-3 sm:px-5 sm:py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
