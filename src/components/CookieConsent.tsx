@@ -136,7 +136,7 @@ const CookieConsent = () => {
     <>
       {/* Floating bottom banner — margined off the edges (not glued to the viewport
           bottom) so it never crowds whatever CTA/content sits just above it. */}
-      <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center max-sm:right-auto max-sm:w-[52vw]" dir="rtl">
+      <div className="fixed inset-x-4 bottom-4 z-50 flex justify-center max-sm:right-auto max-sm:left-[58px] max-sm:w-[50vw]" dir="rtl">
         <div
           ref={bannerRef}
           className="w-full max-w-3xl sm:scale-[0.8] rounded-none border border-border bg-card/95 shadow-2xl"
