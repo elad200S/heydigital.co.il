@@ -6,7 +6,6 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/lib/supabase';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 
-const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj';
 const CRM_LEAD_CAPTURE_URL = 'https://app.hey-digital-crm.co.il/api/lead-capture';
 const RATE_LIMIT_KEY = 'eh_contact_last_submit';
 const RATE_LIMIT_MS = 60000;
@@ -166,11 +165,6 @@ export const RoundForm = () => {
       setState('idle');
       return;
     }
-    fetch(MAKE_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ full_name: data.name.trim(), phone, form_type: 'popup_form', _token: 'eh-auto-2024', business_type: data.business.trim(), automation_type: 'custom' }),
-    }).catch((err) => console.error('Make webhook error:', err));
     fetch(CRM_LEAD_CAPTURE_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

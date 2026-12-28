@@ -86,8 +86,12 @@ serve(async (req) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
+          full_name: name,
           phone,
+          email: record.email ?? "",
           business,
+          business_type: business,
+          form_type: business === "בוט אתר" ? "chatbot" : "main_form",
           automation_type: record.automation_type ?? "",
           automation_type_label: automationType,
           created_at: record.created_at ?? new Date().toISOString(),

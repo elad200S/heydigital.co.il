@@ -8,7 +8,6 @@ import { supabase } from '@/lib/supabase';
 import { trackLead } from '@/lib/analytics';
 
 
-const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj';
 const CRM_LEAD_CAPTURE_URL = 'https://app.hey-digital-crm.co.il/api/lead-capture';
 
 const ContactSection = () => {
@@ -78,22 +77,6 @@ const ContactSection = () => {
         setIsSubmitting(false);
         return;
       }
-
-      // Also send to Make
-      const payload: Record<string, string> = {
-        full_name: formData.name.trim(),
-        phone: normalizedPhone,
-        form_type: 'main_form',
-        business_type: business,
-        automation_type: automationType,
-      };
-      if (trimmedEmail) payload.email = trimmedEmail;
-
-      fetch(MAKE_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      }).catch((err) => console.error('Make webhook error:', err));
 
       // Best-effort: also creates the lead in the CRM and notifies by email.
       fetch(CRM_LEAD_CAPTURE_URL, {

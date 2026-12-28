@@ -105,13 +105,6 @@ const ChatWindow = ({ messages, isLoading, onSendMessage, onClose, maxInputLengt
   };
 
   const handleLeadSubmit = (name: string, phone: string) => {
-    // Send to Make.com webhook (fire-and-forget)
-    fetch('https://hook.us2.make.com/mkf9676ndwn4v1s2cm6tllxyrlqxi2nj', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ full_name: name, phone, form_type: 'chatbot' }),
-    }).catch(() => {});
-
     // Save to Supabase
     supabase.from('contact_submissions').insert({
       name,
