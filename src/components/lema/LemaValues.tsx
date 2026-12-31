@@ -65,7 +65,7 @@ const LemaValues = () => {
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>('.lm-statement');
       const tags = gsap.utils.toArray<HTMLElement>('.lm-burst');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom bottom', scrub: 0.4 } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom bottom', scrub: 0.8 } });
 
       // Blurring big text blocks every scroll frame is too heavy for phones: they just fade.
       const coarse = window.matchMedia('(pointer: coarse)').matches;

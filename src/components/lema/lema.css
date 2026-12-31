@@ -150,7 +150,7 @@
 .lm-ba li { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(0,11,16,.14); font-size: 1.05rem; line-height: 1.4; }
 
 /* Values */
-.lm-values { position: relative; height: 340vh; }
+.lm-values { position: relative; height: 600vh; }
 .lm-values-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .lm-statement { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding-inline: 24px; }
 .lm-statement p { font-size: clamp(1.5rem, 3vw, 2.8rem); line-height: 1.2; max-width: 20em; }
