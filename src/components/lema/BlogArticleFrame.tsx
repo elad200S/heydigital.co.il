@@ -27,10 +27,10 @@ const BlogCover = ({ label, seed }: { label: string; seed: number }) => {
           <div className="bc" style={{ ['--bc-x' as string]: `${x}%`, ['--bc-y' as string]: `${y}%`, direction: 'ltr' }} data-flip={flip ? '1' : '0'}>
             <div className="bc-dots" />
             <span className="bc-word" dir="rtl">{label}</span>
-            <img className="bc-logo" src="/logo-hey-new.png" alt="" width={296} height={108} loading="lazy" />
+            <img className="bc-logo" src="/logo-hey-new.png" alt="" width={640} height={348} loading="lazy" />
           </div>
           <div className="bc-back">
-            <img src="/logo-hey-new.png" alt="" width={296} height={108} loading="lazy" />
+            <img src="/logo-hey-new.png" alt="" width={640} height={348} loading="lazy" />
           </div>
         </div>
       </div>

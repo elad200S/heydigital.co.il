@@ -405,3 +405,11 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
   .lm-header .lm-chip:not(.lm-logo-chip), .lm-header .lm-btn, .lm-reel-stage .lm-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .lm-card { filter: drop-shadow(0 8px 12px #0006); }
 }
+
+/* Top bar: a full-width white strip with a thin line under it, to sit with the new logo */
+.lm-header { background: #fff; border-bottom: 1px solid rgba(0,11,16,.14); }
+.lm-header .lm-chip.lm-logo-chip { background: transparent; border: 0; border-radius: 0; }
+.lm-logo-chip img { height: 44px; }
+.lm-header .lm-chip:not(.lm-logo-chip) { background: transparent; color: #000B10; border: 0; border-radius: 6px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (hover: hover) { .lm-header .lm-chip:not(.lm-logo-chip):hover { background: rgba(0,11,16,.06); color: #FF5A1F; border: 0; } }
+.lm-burger { mix-blend-mode: normal; color: #000B10; }

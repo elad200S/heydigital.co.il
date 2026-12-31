@@ -91,7 +91,7 @@ const LemaHeader = () => {
     <>
       <header className="lm-header lm-wrap">
         <Link to="/" className="lm-chip lm-logo-chip">
-          <img src="/logo-hey-new.png" alt="HEY Digital" width={296} height={108} />
+          <img src="/logo-hey-new.png" alt="HEY Digital" width={640} height={348} />
         </Link>
         <nav aria-label="ניווט ראשי">
           {LINKS.map((link) => (link.href === '/solutions'

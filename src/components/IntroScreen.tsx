@@ -7,7 +7,7 @@ export const INTRO_STORAGE_KEY = 'intro_played';
 interface IntroScreenProps { onComplete: () => void; onVisible?: () => void; }
 
 const LOGO = '/logo-hey-new.png';
-const RATIO = 108 / 296;
+const RATIO = 348 / 640;
 
 // Brand motion: the logo's particles sweep in (1.2s), the real logo settles, then the intro lifts — about 1.8s in all.
 const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
@@ -39,7 +39,7 @@ const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
         const targets = sampleTargets(
           vw, vh, vw < 600 ? 3 : 2,
           (ctx) => ctx.drawImage(img, left, top, W, H),
-          (r, g, b, a) => (a > 200 && (r + g + b > 330 || g > 150) ? `rgb(${r},${g},${b})` : null),
+          (r, g, b, a) => (a > 200 && r + g + b < 690 ? `rgb(${r},${g},${b})` : null),
         );
         if (!targets.length) { toLogo(); timers.push(window.setTimeout(toExit, 600)); return; }
         run = runParticles(canvasRef.current, vw, vh, targets, 1200);
@@ -78,7 +78,7 @@ const IntroScreen = ({ onComplete, onVisible }: IntroScreenProps) => {
   return (
     <motion.div
       className="fixed inset-0 z-[9999] flex items-center justify-center"
-      style={{ background: '#000B10' }}
+      style={{ background: '#fff' }}
       animate={{ opacity: phase === 'exit' ? 0 : 1 }}
       transition={{ duration: 0.4, ease: 'easeInOut' }}
     >
