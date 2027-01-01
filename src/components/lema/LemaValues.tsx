@@ -73,6 +73,9 @@ const LemaValues = () => {
       items.forEach((item, i) => {
         if (i > 0) tl.fromTo(item, { opacity: 0, filter: `blur(${blur})`, y: 24 }, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.5 }, i - 0.35);
         if (i < items.length - 1) tl.to(item, { opacity: 0, filter: `blur(${blur})`, y: -24, duration: 0.4 }, i + 0.45);
+        // The pictures arrive one after another, a little after the sentence, instead of all with it.
+        const pics = item.querySelectorAll('.lm-float');
+        if (pics.length) tl.fromTo(pics, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.22, ease: 'power2.out' }, i === 0 ? 0.05 : i - 0.1);
       });
       // The pictures drift against the text, at different speeds.
       if (!coarse) gsap.utils.toArray<HTMLElement>('.lm-float').forEach((fig, i) => {
@@ -87,8 +90,8 @@ const LemaValues = () => {
           opacity: 1,
           xPercent: -50,
           yPercent: -50,
-          stagger: 0.05,
-          duration: 0.6,
+          stagger: 0.22,
+          duration: 0.7,
           ease: 'power2.out',
         },
         2.1,
