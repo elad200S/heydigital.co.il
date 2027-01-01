@@ -171,7 +171,7 @@ async function main() {
       // let any in-flight lazy chunk / fetch settle before snapshotting
       await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
 
-      const html = dedupeHead(await page.content());
+      const html = dedupeHead(await page.content()).replace(' data-live="1"', ''); // data-live is the visitor-only reveal flag (see index.html)
       const text = stripForValidation(html);
       const hasH1 = /<h1[\s>]/i.test(html);
       const hasEnoughText = text.length > 200;

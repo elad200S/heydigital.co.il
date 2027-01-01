@@ -104,6 +104,10 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-NQLTFG8P');</script>
     <!-- End Google Tag Manager -->
+    <!-- The static snapshot in #root is for crawlers: people see the intro first, not that page (shown again if scripts never start). -->
+    <style>html:not([data-live]) #root{visibility:hidden}</style>
+    <noscript><style>#root{visibility:visible!important}</style></noscript>
+    <script>setTimeout(function(){document.documentElement.setAttribute('data-live','1')},7000)</script>
   </head>
 
   <body>

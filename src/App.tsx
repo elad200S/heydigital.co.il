@@ -399,6 +399,9 @@ const App = () => {
     return skip.some(r => window.location.pathname.startsWith(r));
   });
 
+  // Reveals #root (index.html keeps the crawler snapshot hidden until the app has really mounted).
+  useEffect(() => { document.documentElement.setAttribute('data-live', '1'); }, []);
+
   const handleIntroVisible  = () => setIntroDone(true);
   const handleIntroComplete = () => setShowIntro(false);
 
