@@ -3,16 +3,16 @@ import { mk, makeOil } from './oil';
 
 const LINES = ['אתרים', 'מערכות', 'וסושיאל'];
 
-// Huge outlined words sit behind the cards. Dragging the pointer wipes a wet stroke across them:
-// the stroke fills the letters with iridescent colour, then dries away.
+// Phones use a lightly filled foreground headline. A fine pointer also paints a fading ink trail.
 const ReelGhost = () => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current!;
     const stage = canvas.closest<HTMLElement>('.lm-reel-stage')!;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const mobile = window.matchMedia('(max-width: 700px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const ctx = canvas.getContext('2d')!;
     const comp = mk(1, 1);
     const brush = mk(1, 1);
@@ -21,7 +21,7 @@ const ReelGhost = () => {
     const edge = mk(1, 1);
     const haze = mk(1, 1);
     const rim = mk(1, 1);
-    const oil = makeOil(560, 350, true);
+    const oil = fine ? makeOil(560, 350, true) : null;
     let dpr = 1;
     let W = 0;
     let H = 0;
@@ -32,11 +32,15 @@ const ReelGhost = () => {
     let disposed = false;
 
     const build = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (reduce && !mobile.matches) return;
+      const phone = mobile.matches;
+      dpr = Math.min(window.devicePixelRatio || 1, phone && !fine ? 3 : 1.5);
       W = Math.round(stage.clientWidth * dpr);
       H = Math.round(stage.clientHeight * dpr);
       if (!W || !H) return;
-      [canvas, comp, brush, outline, textMask, edge, haze, rim].forEach((c) => { c.width = W; c.height = H; });
+      const surfaces = [canvas, outline, textMask];
+      if (fine) surfaces.push(comp, brush, edge, haze, rim);
+      surfaces.forEach((c) => { c.width = W; c.height = H; });
       // Letters are placed by their real ink, one by one, so the gap between neighbours is the same
       // everywhere (not just between their boxes), and so are the gaps between the lines.
       const GAP = 6.5; // at a 100px font size
@@ -83,7 +87,7 @@ const ReelGhost = () => {
       const sumH = shapes.reduce((a, sh) => a + sh.h, 0) + GAP * (shapes.length - 1);
       // One size for all lines on wide screens; on phones each word fills the width.
       const sizes = portrait
-        ? shapes.map((sh) => (W * 0.94 / sh.w) * 100)
+        ? shapes.map((sh) => (W * (phone ? 0.935 : 0.94) / sh.w) * 100)
         : shapes.map(() => Math.min((W * 0.92 / Math.max(...shapes.map((sh) => sh.w))) * 100, (H * 0.66 / sumH) * 100));
       const total = shapes.reduce((a, sh, i) => a + sh.h * sizes[i] / 100, 0) + LINE_GAP * (shapes.length - 1);
       const fit = portrait ? Math.min(1, (H * 0.9) / total) : 1;
@@ -105,7 +109,7 @@ const ReelGhost = () => {
           g.addColorStop(0.6, '#FF5A1F');
           g.addColorStop(1, '#FF5A1F');
           x.strokeStyle = g;
-          x.lineWidth = 2.6 * dpr;
+          x.lineWidth = (phone ? 1.72 : 2.6) * dpr;
         }
         if (mode === 'edge') {
           // A thin, bright edge that splits into colours, like light through glass.
@@ -135,14 +139,24 @@ const ReelGhost = () => {
       };
       draw(outline, 'outline');
       draw(textMask, 'fill');
-      draw(edge, 'edge');
+      if (fine) draw(edge, 'edge');
       render(performance.now());
     };
 
     const render = (now: number) => {
       ctx.clearRect(0, 0, W, H);
+      // Keep the cards visible between letters, with just a hint of the image through the ink.
+      ctx.save();
+      if (mobile.matches) {
+        ctx.globalAlpha = 0.905;
+        ctx.drawImage(textMask, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.shadowColor = '#ffffffc0';
+        ctx.shadowBlur = 1.5 * dpr;
+      }
       ctx.drawImage(outline, 0, 0);
-      if (quiet >= 170) return;
+      ctx.restore();
+      if (!oil || quiet >= 170) return;
       // The colour field drifts slowly, so the dye keeps flowing after the pointer has passed.
       const k = 1.4;
       const ox = -((now / 70) % (W * 0.25)) - W * 0.05;

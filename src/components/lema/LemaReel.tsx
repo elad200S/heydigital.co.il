@@ -1,4 +1,4 @@
-import { type CSSProperties, useLayoutEffect, useRef } from 'react';
+import { type CSSProperties, type PointerEvent as ReactPointerEvent, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
@@ -113,6 +113,32 @@ const LemaReel = () => {
   const navigate = useNavigate();
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  const drag = useRef({ id: -1, x: 0, start: 0, moved: false });
+
+  // Shift the CSS rotation without restarting it. Leave taps on individual projects intact.
+  const startDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    drag.current.moved = false;
+    if (!window.matchMedia('(max-width: 700px)').matches) return;
+    const start = parseFloat(getComputedStyle(e.currentTarget).getPropertyValue('--ring-start'));
+    drag.current = { id: e.pointerId, x: e.clientX, start, moved: false };
+  };
+  const moveDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved) {
+      if (Math.abs(dx) < 7) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      d.moved = true;
+    }
+    const angle = d.start + 160 * dx / e.currentTarget.clientWidth;
+    e.currentTarget.style.setProperty('--swipe-angle', `${angle}deg`);
+  };
+  const endDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (drag.current.id === e.pointerId) drag.current.id = -1;
+  };
 
   // Letters of the opening headline are pushed away by the pointer and settle back.
   useLayoutEffect(() => {
@@ -183,7 +209,24 @@ const LemaReel = () => {
         </h1>
 
         <div className="lm-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
-        <div className="lm-ring" style={{ '--n': RING.length, '--rk': 0.5 / Math.tan(Math.PI / RING.length) } as CSSProperties}>
+        <div
+          className="lm-ring"
+          style={{ '--n': RING.length, '--rk': 0.5 / Math.tan(Math.PI / RING.length) } as CSSProperties}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onClickCapture={(e) => {
+            if (drag.current.moved && e.detail > 0) e.stopPropagation();
+          }}
+        >
+          <button
+            type="button"
+            className="lm-ring-toggle"
+            aria-label="השהיית סיבוב הפרויקטים"
+            aria-pressed={paused}
+            onClick={() => setPaused((value) => !value)}
+          />
           <div className="lm-ring-track">
             {RING.map((card, i) => (
               <article
@@ -196,7 +239,7 @@ const LemaReel = () => {
                 onClick={(e) => openSite(card, e.currentTarget, NEUTRAL, navigate)}
                 onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, NEUTRAL, navigate); }}
               >
-                <img className="lm-card-bg" src={card.image as string} alt={card.name} decoding="async" loading={i < 3 ? 'eager' : 'lazy'} />
+                <img className="lm-card-bg" src={card.image as string} alt={card.name} draggable={false} decoding="async" loading={i < 3 ? 'eager' : 'lazy'} />
                 <span className="lm-ring-name">{card.name}</span>
               </article>
             ))}
@@ -220,7 +263,9 @@ const LemaReel = () => {
         </div>
 
         <div className="lm-corner lm-wrap" style={{ left: 0, bottom: 24 }}>
-          <Link to="/solutions" className="lm-btn">↲ כל הפתרונות</Link>
+          <Link to="/solutions" className="lm-btn">
+            <span><span className="lm-return" aria-hidden="true">↲ </span>כל הפתרונות</span>
+          </Link>
         </div>
       </div>
     </section>

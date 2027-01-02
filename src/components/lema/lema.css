@@ -448,9 +448,93 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-reel-stage { position: relative; }
 .lm-ring { --w: clamp(98px, 15vw, 205px); position: absolute; inset: 0; z-index: 0; perspective: 1700px; perspective-origin: 50% 35%; display: grid; place-items: center; padding-top: 3vh; pointer-events: none; }
 .lm-ring-track { position: relative; width: var(--w); aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: rotateX(-8deg); animation: lm-ring-spin 80s linear infinite; }
-@keyframes lm-ring-spin { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(360deg); } }
-.lm-ring-card { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc((var(--w) + 20px) * var(--rk))); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0 0 0 38px; clip-path: polygon(0 0, calc(100% - 38px) 0, 100% 38px, 100% 100%, 0 100%); overflow: hidden; background: #08181F; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); pointer-events: auto; cursor: pointer; }
+@keyframes lm-ring-spin {
+  from { transform: rotateX(-8deg) rotateY(var(--ring-start, 0deg)); }
+  to { transform: rotateX(-8deg) rotateY(calc(var(--ring-start, 0deg) + 360deg)); }
+}
+.lm-ring-card { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc((var(--w) + var(--ring-gap, 20px)) * var(--rk))); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0 0 0 38px; clip-path: polygon(0 0, calc(100% - 38px) 0, 100% 38px, 100% 100%, 0 100%); overflow: hidden; background: #08181F; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); pointer-events: auto; cursor: pointer; }
 .lm-ring-card .lm-card-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lm-ring-name { position: absolute; inset-inline: 0; bottom: 0; padding: 18px 10px 7px; font-size: .7rem; font-weight: 700; color: #fff; background: linear-gradient(to top, rgba(0,11,16,.7), transparent); }
 @media (prefers-reduced-motion: reduce) { .lm-ring-track { animation: none; } }
-@media (max-width: 700px) { .lm-ring { --w: 34vw; padding-top: 0; } }
+.lm-ring-toggle { display: none; }
+
+/* Mobile hero: soft light, rotating projects, then the stationary type. */
+@media (max-width: 700px) {
+  /* Draw the return arrow even when the device font lacks this glyph. */
+  .lm-return {
+    display: inline-block;
+    font-size: 0;
+    width: 3.6vw;
+    height: 3.6vw;
+    margin-inline-end: 1.25vw;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M18 0v16H2M5 12l-4 4 4 4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+    vertical-align: middle;
+  }
+  .lm-reel-stage .lm-return { width: 2.7vw; height: 2.7vw; }
+  .lm-aurora {
+    top: 60px;
+    background:
+      radial-gradient(ellipse 65% 45% at 82% 24%, #00edeb8a, transparent),
+      radial-gradient(ellipse 74% 43% at 29% 0%, #ff5a1f78, transparent),
+      radial-gradient(ellipse 78% 31% at 84% 99%, #00edeb5f, transparent),
+      radial-gradient(ellipse 60% 36% at 58% 104%, #ff8a5cb3, transparent),
+      radial-gradient(ellipse 90% 45% at -1% 101%, #ffb89948, transparent), #fff;
+  }
+  .lm-aurora i { display: none; }
+  .lm-aurora::after {
+    content: '';
+    position: absolute;
+    inset: 1.25vw 2.5vw 2.7vw;
+    border: 1px solid #fffc;
+    border-top: 1.6px solid #fff;
+    border-radius: 5.6vw;
+    background: rgba(255,255,255,.61);
+    box-shadow: 0 2vw 9vw #001d281a, inset 0 0 35px #ffffff29;
+  }
+  .lm-ring {
+    --w: 26.6vw;
+    --ring-gap: 1.8vw;
+    --ring-start: var(--swipe-angle, 21deg);
+    padding-top: 3.8svh;
+    z-index: 1;
+    opacity: .82;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lm-ghost { z-index: 3; }
+  .lm-ring-toggle {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: transparent;
+    border: 0;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lm-ring-toggle:focus-visible { outline: 2px solid #00555b; outline-offset: -12px; }
+  .lm-ring-track { aspect-ratio: 1 / 1.46; }
+  .lm-ring:active .lm-ring-track,
+  .lm-ring-toggle[aria-pressed="true"] + .lm-ring-track { animation-play-state: paused; }
+  .lm-ring-card {
+    border-radius: 0;
+    clip-path: none;
+    background: #fff;
+    box-shadow: 0 1.5vw 5vw #09182321, 0 0 0 .17vw #0427361a;
+  }
+  .lm-ring-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 .22vw #27394322, inset .2vw .2vw 0 #fffa;
+    pointer-events: none;
+  }
+  .lm-ring-name { padding: 4.6vw 2.6vw 1.85vw; font-size: 2.8vw; line-height: 1.4; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .lm-reel-stage { height: 100svh; padding: 0; }
+  .lm-ghost, .lm-reel-stage .lm-corner { display: block; }
+  .lm-ring-track { transform: rotateX(-8deg) rotateY(var(--ring-start)); }
+  .lm-ring-toggle { display: none; }
+}
