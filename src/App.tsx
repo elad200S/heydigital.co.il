@@ -2,7 +2,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import ChatBot from "@/components/ChatBot/ChatBot";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import CookieConsent from "@/components/CookieConsent";
 import LemaHeader from "@/components/lema/LemaHeader";
@@ -366,7 +365,6 @@ const AppInner = () => {
           </Suspense>
         </div>
       </ErrorBoundary>
-      <ChatBot />
       <AccessibilityButton />
       <CookieConsent />
       <ContactPopup />
