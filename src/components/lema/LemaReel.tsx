@@ -355,6 +355,8 @@ const LemaReel = () => {
           בניית אתרים, אוטומציה וסוכני AI לעסקים
         </h1>
 
+        <div className="lm-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="lm-glass" aria-hidden="true" />
         <ReelGhost />
 
         <div className="lm-intro" aria-hidden="true">

@@ -77,7 +77,7 @@ const LemaServices = () => {
     const mm = gsap.matchMedia(ref);
     // Cards unroll from the top, one after another; each row waits for its own scroll position.
     const reveal = (cells: HTMLElement[], gap: number) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: cells[0], start: 'top 75%', once: true } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: cells[0], start: 'top 75%', end: 'bottom top', toggleActions: 'restart reset restart reset' } });
       cells.forEach((cell, i) => {
         const at = i * gap;
         tl.fromTo(cell, { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.9, ease: 'power3.out' }, at)

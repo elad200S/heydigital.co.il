@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, X } from 'lucide-react';
 import { useContactPopup } from '@/contexts/ContactPopupContext';
 import './lema.css';
+import { startMagnet } from './magnet';
 
 const LINKS = [
   { label: 'פתרונות', href: '/solutions' },
@@ -81,6 +82,8 @@ const SolutionsMenu = () => {
 const LemaHeader = () => {
   const { openPopup } = useContactPopup();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => startMagnet(), []);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : '';

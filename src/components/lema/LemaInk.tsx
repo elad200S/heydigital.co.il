@@ -42,8 +42,8 @@ const LemaInk = () => {
       b.shadowColor = '#fff';
       while (queue.length) {
         const s = queue.shift()!;
-        b.lineWidth = Math.min(1.7, 0.9 + s.speed / 70) * 90 * dpr;
-        b.shadowBlur = 22 * dpr;
+        b.lineWidth = Math.min(1.7, 0.9 + s.speed / 70) * 34 * dpr;
+        b.shadowBlur = 9 * dpr;
         b.beginPath();
         b.moveTo(s.x0, s.y0);
         b.lineTo(s.x1, s.y1);

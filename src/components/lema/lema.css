@@ -420,3 +420,33 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 
 /* Touch screens have no cursor, so the ink canvas never draws there; an empty full-screen layer with a blend mode still costs every scroll frame */
 @media (hover: none), (pointer: coarse) { .lm-ink { display: none; } }
+/* Top-bar button text is small, so it is solid navy (hollow letters blur together at this size) */
+.lm-header .lm-btn.cta-gradient { -webkit-text-fill-color: #000B10; -webkit-text-stroke: 0; color: #000B10; }
+
+/* Hero: soft brand-colour light drifting and trading places behind a frosted glass sheet */
+.lm-aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #fff; }
+.lm-aurora i { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform, opacity; }
+.lm-aurora i:nth-child(1) { left: -22vmax; top: -30vmax; background: radial-gradient(circle, rgba(255,90,31,.5) 0%, rgba(255,90,31,0) 62%); animation: lm-aur-a 17s ease-in-out infinite alternate; }
+.lm-aurora i:nth-child(2) { right: -26vmax; top: -8vmax; background: radial-gradient(circle, rgba(0,237,235,.5) 0%, rgba(0,237,235,0) 62%); animation: lm-aur-b 21s ease-in-out infinite alternate; }
+.lm-aurora i:nth-child(3) { left: 4vmax; bottom: -42vmax; background: radial-gradient(circle, rgba(0,237,235,.42) 0%, rgba(0,237,235,0) 62%); animation: lm-aur-c 19s ease-in-out infinite alternate, lm-aur-swap 13s ease-in-out infinite alternate; }
+.lm-aurora i:nth-child(4) { right: -8vmax; bottom: -40vmax; background: radial-gradient(circle, rgba(255,138,92,.5) 0%, rgba(255,138,92,0) 62%); animation: lm-aur-a 23s ease-in-out infinite alternate-reverse, lm-aur-swap 13s ease-in-out infinite alternate-reverse; }
+@keyframes lm-aur-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(24vmax,14vmax,0) scale(1.18); } }
+@keyframes lm-aur-b { from { transform: translate3d(0,0,0) scale(1.1); } to { transform: translate3d(-22vmax,18vmax,0) scale(.9); } }
+@keyframes lm-aur-c { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(26vmax,-16vmax,0) scale(1.15); } }
+@keyframes lm-aur-swap { from { opacity: 1; } to { opacity: .15; } }
+.lm-glass { position: absolute; inset: 72px 18px 18px; z-index: 0; border-radius: 28px; pointer-events: none; border: 1px solid rgba(255,255,255,.75); background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 30px 60px -32px rgba(0,11,16,.3); -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4); }
+/* Phones: no live blur of a moving background (too heavy); the lights are already soft */
+@media (hover: none), (pointer: coarse) { .lm-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.36)); inset: 64px 10px 12px; border-radius: 22px; } }
+@media (prefers-reduced-motion: reduce) { .lm-aurora i { animation: none; } }
+.lm-reel-stage h1 { background-color: transparent !important; }
+/* The hint to scroll is not needed on phones */
+@media (hover: none), (pointer: coarse), (max-width: 700px) { .lm-intro-hint { display: none; } }
+/* Menus: the brand fade (orange to turquoise) with navy text */
+.lm-dd-panel { background: linear-gradient(135deg, #FF5A1F 0%, #FF8A5C 28%, #FFC9B3 50%, #B9FFFA 72%, #00EDEB 100%); border-color: rgba(0,11,16,.18); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lm-dd-panel button, .lm-dd-panel a { color: #000B10; font-weight: 600; }
+.lm-dd-areas { border-inline-end-color: rgba(0,11,16,.2); }
+.lm-dd-areas button.is-active { background: rgba(255,255,255,.55); color: #000B10; }
+.lm-dd-items a:hover { background: rgba(255,255,255,.55); color: #000B10; }
+.lm-dd-areas .lm-dd-all { color: rgba(0,11,16,.75); }
+.lm-dd-areas .lm-dd-all:hover { color: #000B10; }
+.lm-menu { background: linear-gradient(160deg, #FFFFFF 0%, #FFC9B3 38%, #B9FFFA 78%, #00EDEB 100%); }
