@@ -105,7 +105,7 @@ const ReelGhost = () => {
           g.addColorStop(0.6, '#FF5A1F');
           g.addColorStop(1, '#FF5A1F');
           x.strokeStyle = g;
-          x.lineWidth = 1.6 * dpr;
+          x.lineWidth = 2.6 * dpr;
         }
         if (mode === 'edge') {
           // A thin, bright edge that splits into colours, like light through glass.

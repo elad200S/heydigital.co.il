@@ -184,22 +184,6 @@ const LemaReel = () => {
 
         <div className="lm-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="lm-glass" aria-hidden="true" />
-        <ReelGhost />
-
-        <div className="lm-intro" aria-hidden="true">
-          {INTRO_LINES.map((line, li) => (
-            <div key={line.join(' ')} className={li === INTRO_LINES.length - 1 ? 'lm-intro-line lm-intro-accent' : 'lm-intro-line'}>
-              {line.map((word) => (
-                <span key={word} className="lm-intro-word">
-                  {Array.from(word).map((ch, i) => (
-                    <span key={i} className="lm-ch" style={{ animationDelay: `-${((i * 7 + word.length * 3) % 10) / 14}s` }}>{ch}</span>
-                  ))}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-
         <div className="lm-ring" style={{ '--n': RING.length, '--rk': 0.5 / Math.tan(Math.PI / RING.length) } as CSSProperties}>
           <div className="lm-ring-track">
             {RING.map((card, i) => (
@@ -218,6 +202,22 @@ const LemaReel = () => {
               </article>
             ))}
           </div>
+        </div>
+
+        <ReelGhost />
+
+        <div className="lm-intro" aria-hidden="true">
+          {INTRO_LINES.map((line, li) => (
+            <div key={line.join(' ')} className={li === INTRO_LINES.length - 1 ? 'lm-intro-line lm-intro-accent' : 'lm-intro-line'}>
+              {line.map((word) => (
+                <span key={word} className="lm-intro-word" style={/[A-Za-z]/.test(word) ? { direction: 'ltr' } : undefined}>
+                  {Array.from(word).map((ch, i) => (
+                    <span key={i} className="lm-ch" style={{ animationDelay: `-${((i * 7 + word.length * 3) % 10) / 14}s` }}>{ch}</span>
+                  ))}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
 
         <div className="lm-corner lm-wrap" style={{ left: 0, bottom: 24 }}>
