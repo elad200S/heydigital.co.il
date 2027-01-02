@@ -183,7 +183,6 @@ const LemaReel = () => {
         </h1>
 
         <div className="lm-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
-        <div className="lm-glass" aria-hidden="true" />
         <div className="lm-ring" style={{ '--n': RING.length, '--rk': 0.5 / Math.tan(Math.PI / RING.length) } as CSSProperties}>
           <div className="lm-ring-track">
             {RING.map((card, i) => (
