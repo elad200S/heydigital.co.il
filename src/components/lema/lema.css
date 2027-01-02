@@ -274,7 +274,7 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 .lm-intro-line { display: flex; gap: .28em; }
 .lm-intro-accent .lm-intro-word { color: #00A8A6; }
 .lm-intro-accent .lm-intro-word:nth-child(2) { color: #FF5A1F; }
-.lm-intro-word { display: inline-block; will-change: transform, opacity; }
+.lm-intro-word { display: inline-block; }
 /* Hand-drawn wobble: each letter flips between a few slightly different poses. */
 .lm-ch { display: inline-block; }
 @keyframes lm-boil { 0% { rotate: -.6deg; translate: 0 .5px; } 33% { rotate: .5deg; translate: .5px -.5px; } 66% { rotate: -.3deg; translate: -.5px .4px; } }
@@ -423,30 +423,36 @@ body:has(.lm) section[aria-label^="Notifications"] { padding: 0; }
 /* Top-bar button text is small, so it is solid navy (hollow letters blur together at this size) */
 .lm-header .lm-btn.cta-gradient { -webkit-text-fill-color: #000B10; -webkit-text-stroke: 0; color: #000B10; }
 
-/* Hero: soft brand-colour light drifting and trading places behind a frosted glass sheet */
+/* Hero: soft brand-colour light, standing still, behind a frosted glass sheet */
 .lm-aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #fff; }
 .lm-aurora i { position: absolute; width: 72vmax; height: 72vmax; border-radius: 50%; will-change: transform, opacity; }
-.lm-aurora i:nth-child(1) { left: -22vmax; top: -30vmax; background: radial-gradient(circle, rgba(255,90,31,.5) 0%, rgba(255,90,31,0) 62%); animation: lm-aur-a 17s ease-in-out infinite alternate; }
-.lm-aurora i:nth-child(2) { right: -26vmax; top: -8vmax; background: radial-gradient(circle, rgba(0,237,235,.5) 0%, rgba(0,237,235,0) 62%); animation: lm-aur-b 21s ease-in-out infinite alternate; }
-.lm-aurora i:nth-child(3) { left: 4vmax; bottom: -42vmax; background: radial-gradient(circle, rgba(0,237,235,.42) 0%, rgba(0,237,235,0) 62%); animation: lm-aur-c 19s ease-in-out infinite alternate, lm-aur-swap 13s ease-in-out infinite alternate; }
-.lm-aurora i:nth-child(4) { right: -8vmax; bottom: -40vmax; background: radial-gradient(circle, rgba(255,138,92,.5) 0%, rgba(255,138,92,0) 62%); animation: lm-aur-a 23s ease-in-out infinite alternate-reverse, lm-aur-swap 13s ease-in-out infinite alternate-reverse; }
-@keyframes lm-aur-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(24vmax,14vmax,0) scale(1.18); } }
-@keyframes lm-aur-b { from { transform: translate3d(0,0,0) scale(1.1); } to { transform: translate3d(-22vmax,18vmax,0) scale(.9); } }
-@keyframes lm-aur-c { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(26vmax,-16vmax,0) scale(1.15); } }
-@keyframes lm-aur-swap { from { opacity: 1; } to { opacity: .15; } }
+.lm-aurora i:nth-child(1) { left: -22vmax; top: -30vmax; background: radial-gradient(circle, rgba(255,90,31,.5) 0%, rgba(255,90,31,0) 62%); }
+.lm-aurora i:nth-child(2) { right: -26vmax; top: -8vmax; background: radial-gradient(circle, rgba(0,237,235,.5) 0%, rgba(0,237,235,0) 62%); }
+.lm-aurora i:nth-child(3) { left: 4vmax; bottom: -42vmax; background: radial-gradient(circle, rgba(0,237,235,.42) 0%, rgba(0,237,235,0) 62%); }
+.lm-aurora i:nth-child(4) { right: -8vmax; bottom: -40vmax; background: radial-gradient(circle, rgba(255,138,92,.5) 0%, rgba(255,138,92,0) 62%); }
 .lm-glass { position: absolute; inset: 72px 18px 18px; z-index: 0; border-radius: 28px; pointer-events: none; border: 1px solid rgba(255,255,255,.75); background: linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,255,255,.2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 30px 60px -32px rgba(0,11,16,.3); -webkit-backdrop-filter: blur(26px) saturate(1.4); backdrop-filter: blur(26px) saturate(1.4); }
 /* Phones: no live blur of a moving background (too heavy); the lights are already soft */
 @media (hover: none), (pointer: coarse) { .lm-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.36)); inset: 64px 10px 12px; border-radius: 22px; } }
-@media (prefers-reduced-motion: reduce) { .lm-aurora i { animation: none; } }
 .lm-reel-stage h1 { background-color: transparent !important; }
 /* The hint to scroll is not needed on phones */
 @media (hover: none), (pointer: coarse), (max-width: 700px) { .lm-intro-hint { display: none; } }
-/* Menus: the brand fade (orange to turquoise) with navy text */
-.lm-dd-panel { background: linear-gradient(135deg, #FF5A1F 0%, #FF8A5C 28%, #FFC9B3 50%, #B9FFFA 72%, #00EDEB 100%); border-color: rgba(0,11,16,.18); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Menus: a light brand fade (peach to mint) in a royal-grey frame, navy text */
+.lm-dd-panel { background: linear-gradient(135deg, #FFF1E9 0%, #FFE0D1 38%, #E7FFFC 100%); border: 1.5px solid #6B7689; box-shadow: 0 0 0 3px rgba(107,118,137,.16), 0 24px 50px -20px rgba(0,11,16,.35); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .lm-dd-panel button, .lm-dd-panel a { color: #000B10; font-weight: 600; }
-.lm-dd-areas { border-inline-end-color: rgba(0,11,16,.2); }
-.lm-dd-areas button.is-active { background: rgba(255,255,255,.55); color: #000B10; }
-.lm-dd-items a:hover { background: rgba(255,255,255,.55); color: #000B10; }
-.lm-dd-areas .lm-dd-all { color: rgba(0,11,16,.75); }
+.lm-dd-areas { border-inline-end-color: rgba(107,118,137,.45); }
+.lm-dd-areas button.is-active { background: #fff; color: #000B10; box-shadow: inset 0 0 0 1px rgba(107,118,137,.35); }
+.lm-dd-items a:hover { background: rgba(255,255,255,.85); color: #000B10; }
+.lm-dd-areas .lm-dd-all { color: #4B5568; }
 .lm-dd-areas .lm-dd-all:hover { color: #000B10; }
-.lm-menu { background: linear-gradient(160deg, #FFFFFF 0%, #FFC9B3 38%, #B9FFFA 78%, #00EDEB 100%); }
+.lm-menu { background: linear-gradient(160deg, #FFFFFF 0%, #FFF1E9 40%, #E7FFFC 100%); }
+
+/* Hero: the reel is now one screen; our work turns slowly in a 3D ring behind the headline */
+.lm-reel { height: auto; }
+.lm-reel-stage { position: relative; }
+.lm-ring { --w: clamp(98px, 15vw, 205px); position: absolute; inset: 0; z-index: 0; perspective: 1700px; perspective-origin: 50% 35%; display: grid; place-items: center; padding-top: 3vh; pointer-events: none; }
+.lm-ring-track { position: relative; width: var(--w); aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: rotateX(-8deg); animation: lm-ring-spin 80s linear infinite; }
+@keyframes lm-ring-spin { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+.lm-ring-card { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(calc((var(--w) + 20px) * var(--rk))); backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0; overflow: hidden; background: #08181F; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 22px 44px -18px rgba(0,11,16,.45); pointer-events: auto; cursor: pointer; opacity: .62; }
+.lm-ring-card .lm-card-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lm-ring-name { position: absolute; inset-inline: 0; bottom: 0; padding: 18px 10px 7px; font-size: .7rem; font-weight: 700; color: #fff; background: linear-gradient(to top, rgba(0,11,16,.7), transparent); }
+@media (prefers-reduced-motion: reduce) { .lm-ring-track { animation: none; } }

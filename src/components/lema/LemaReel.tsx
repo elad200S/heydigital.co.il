@@ -2,26 +2,17 @@ import { type CSSProperties, useLayoutEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WORK } from '@/data/lemaWork';
 import ReelGhost from './ReelGhost';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const CARDS = WORK;
+const RING = CARDS.filter((c) => c.image);
 
 // One look for every card: deep navy with an orange edge.
 const NEUTRAL = { bg: '#08181F', fg: '#ffffff' };
-const THEMES = Array.from({ length: 9 }, () => NEUTRAL);
 
-const clamp = gsap.utils.clamp;
-
-// Opening headline: its words drift apart, then fly past the camera as the visitor starts to scroll.
+// Opening headline, drawn by the words below and by ReelGhost.
 const INTRO_LINES = [['בניית', 'אתרים,'], ['אוטומציה'], ['וסוכני', 'AI', 'לעסקים']];
-/** Share of the reel's scroll used by the opening headline. */
-const INTRO_END = 0.13;
-/** The cards start to fold into the rolodex a little before the headline has fully gone. */
-const CARDS_START = 0.02;
 
 // Opening a site: colour floods out from the phone, the phone lifts, then the camera dives into its screen.
 const SHADOW = 'drop-shadow(0 20px 30px rgba(0,0,0,.35))';
@@ -123,170 +114,6 @@ const LemaReel = () => {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const stage = stageRef.current!;
-    const cards = Array.from(stage.querySelectorAll<HTMLElement>('.lm-card'));
-    const last = cards.length - 1;
-    const copy = cards.map(card => card.querySelector<HTMLElement>('.lm-card-copy')!);
-    const words = Array.from(stage.querySelectorAll<HTMLElement>('.lm-intro-word'));
-    const hint = stage.querySelector<HTMLElement>('.lm-intro-hint');
-    const title = stage.querySelector<HTMLElement>('h1');
-    // Each word's offset from the middle of the screen decides which way it flies.
-    let base: { dx: number; dy: number }[] = [];
-    let vh: number;
-    let cardH: number;
-    let cardWs: number[] = [];
-    const measure = () => {
-      vh = stage.clientHeight;
-      cardH = cards[0].offsetHeight;
-      cardWs = cards.map((c) => c.offsetWidth);
-      gsap.set(words, { clearProps: 'transform,opacity' });
-      const sr = stage.getBoundingClientRect();
-      base = words.map((w) => {
-        const r = w.getBoundingClientRect();
-        return { dx: r.left + r.width / 2 - (sr.left + sr.width / 2), dy: r.top + r.height / 2 - (sr.top + sr.height / 2) };
-      });
-    };
-    measure();
-
-    // Two layouts blended by scroll: an even stack of strips, then a rolodex
-    // where one card stands upright and its neighbours fold away.
-    const render = (progress: number) => {
-      const cp = clamp(0, 1, (progress - CARDS_START) / (1 - CARDS_START));
-      const t = clamp(0, 1, progress / INTRO_END);
-      // The headline holds still for a moment so it can be read, then flies.
-      const fly = gsap.parseEase('power2.in')(clamp(0, 1, (t - 0.15) / 0.85));
-      const vw = stage.clientWidth;
-      const easeOut = gsap.parseEase('expo.out');
-      words.forEach((w, i) => {
-        const b = base[i];
-        gsap.set(w, {
-          x: b.dx * fly * 2.6,
-          y: b.dy * fly * 2.6,
-          scale: 1 + fly * fly * 9,
-          opacity: 1 - clamp(0, 1, (t - 0.55) / 0.4),
-        });
-      });
-      if (hint) hint.style.opacity = String(1 - clamp(0, 1, t / 0.3));
-      if (title) title.style.opacity = String(clamp(0, 1, (t - 0.7) / 0.3));
-      // One step per card, and one extra step so the last card parks as well.
-      const position = clamp(0, 1, (cp - 0.12) / 0.8) * (last + 1);
-
-      cards.forEach((card, i) => {
-        // Each card has its own turn: it rises into view, is shown for a breath in the middle,
-        // and carries straight on to its place at the side (the first three on the right, the last three
-        // on the left). The next card only begins when it has landed.
-        const q = clamp(0, 1, position - i);
-        const exitDir = i < 3 ? 1 : -1;
-        const cardW = cardWs[i];
-        const slot = exitDir === 1 ? i : i - (cards.length - 3);
-        const PARK = vw < 700 ? 0.36 : 0.3;
-        const miniW = cardW * PARK;
-        const miniH = cardH * PARK;
-        const parkX = exitDir * (vw / 2 - 10 - miniW / 2);
-        const parkY = -vh / 2 + 88 + miniH / 2 + Math.max(0, slot) * (miniH * 0.56);
-        const mix = gsap.utils.interpolate;
-        const out = gsap.parseEase('power2.out');
-        const inOut = gsap.parseEase('power2.inOut');
-        const SHOW = 0.42; // the share of the turn spent rising into view
-        const a = out(clamp(0, 1, q / SHOW)); // rising
-        const b = inOut(clamp(0, 1, (q - SHOW) / (1 - SHOW))); // carrying to the side
-        card.dataset.parked = q >= 0.999 ? '1' : '';
-        card.dataset.active = '';
-        gsap.set(copy[i], { yPercent: 0, opacity: 1 });
-        gsap.set(card, {
-          x: mix(0, parkX, b),
-          y: mix(mix(vh * 0.85, 0, a), parkY, b),
-          z: 0,
-          scale: mix(mix(0.82, 1.04, a), PARK, b),
-          rotation: mix(mix(i % 2 ? 4 : -4, 0, a), 0, b),
-          rotationX: mix(mix(-18, 0, a), 0, b),
-          rotationY: 0,
-          opacity: clamp(0, 1, q / 0.12),
-          zIndex: q > 0 ? 40 + i : i,
-        });
-      });
-
-    };
-
-    // The tween trails the scroll position slightly, which smooths out wheel steps.
-    const state = { progress: 0 };
-    const tween = gsap.to(state, {
-      progress: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: trackRef.current, start: 'top top', end: 'bottom bottom', scrub: 1.1, onRefresh: () => { measure(); render(state.progress); } },
-      onUpdate: () => render(state.progress),
-    });
-    render(state.progress);
-
-    // One card per scroll: when scrolling stops, glide to the card the visitor was heading for —
-    // never more than one card away from where the gesture began.
-    const st = tween.scrollTrigger!;
-    const cardPoint = (k: number) => CARDS_START + (0.12 + (0.8 * k) / (last + 1)) * (1 - CARDS_START);
-    const yOf = (p: number) => st.start + p * (st.end - st.start);
-    const rawIndex = (y: number) => {
-      const p = (y - st.start) / (st.end - st.start);
-      const cp = (p - CARDS_START) / (1 - CARDS_START);
-      return ((cp - 0.12) / 0.8) * (last + 1);
-    };
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: object) => void } }).__lenis;
-    let idleTimer = 0;
-    let gestureStart: number | null = null;
-    let snapping = false;
-    const settle = () => {
-      const y = window.scrollY;
-      const startY = gestureStart ?? y;
-      gestureStart = null;
-      const raw = rawIndex(y);
-      const startRaw = rawIndex(startY);
-      // Only inside the card section: from just before the first card to the last one.
-      if (raw < -0.45 || raw > last + 1.04) return;
-      const moved = y - startY;
-      const startIdx = Math.round(clamp(0, last + 1, startRaw));
-      let target: number;
-      if (Math.abs(moved) < 12) target = Math.round(clamp(0, last + 1, raw));
-      else {
-        const wanted = moved > 0 ? Math.ceil(raw - 0.06) : Math.floor(raw + 0.06);
-        target = clamp(startIdx - 1, startIdx + 1, wanted);
-      }
-      if (target < 0 || target > last + 1) return;
-      const ty = yOf(cardPoint(target));
-      if (Math.abs(ty - y) < 3) return;
-      snapping = true;
-      if (lenis) lenis.scrollTo(ty, { duration: 1.7, easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), lock: true, onComplete: () => { snapping = false; } });
-      else window.scrollTo({ top: ty, behavior: 'smooth' });
-      window.setTimeout(() => { snapping = false; }, 2000);
-    };
-    const onScroll = () => {
-      if (snapping) return;
-      if (gestureStart === null) gestureStart = window.scrollY;
-      window.clearTimeout(idleTimer);
-      // While a finger is on the screen never snap (it would fight the finger); wait for it to lift.
-      if (!touching) idleTimer = window.setTimeout(settle, 140);
-    };
-    let touching = false;
-    const onTouchStart = () => { touching = true; window.clearTimeout(idleTimer); };
-    const onTouchEnd = () => {
-      touching = false;
-      window.clearTimeout(idleTimer);
-      if (!snapping) idleTimer = window.setTimeout(settle, 160);
-    };
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: true });
-    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchend', onTouchEnd);
-      window.removeEventListener('touchcancel', onTouchEnd);
-      window.clearTimeout(idleTimer);
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
-
   // Letters of the opening headline are pushed away by the pointer and settle back.
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -350,7 +177,7 @@ const LemaReel = () => {
       <div ref={stageRef} className="lm-reel-stage">
         <h1
           className="lm-corner"
-          style={{ top: 66, left: '50%', transform: 'translateX(-50%)', width: 'max-content', maxWidth: '92vw', background: 'inherit', textAlign: 'center', fontSize: 'clamp(.95rem, 1.5vw, 1.3rem)', padding: '2px 12px' }}
+          style={{ top: 66, left: '50%', transform: 'translateX(-50%)', opacity: 0, width: 'max-content', maxWidth: '92vw', background: 'inherit', textAlign: 'center', fontSize: 'clamp(.95rem, 1.5vw, 1.3rem)', padding: '2px 12px' }}
         >
           בניית אתרים, אוטומציה וסוכני AI לעסקים
         </h1>
@@ -372,47 +199,26 @@ const LemaReel = () => {
             </div>
           ))}
         </div>
-        <div className="lm-intro-hint" aria-hidden="true">גללו ↓</div>
 
-        {CARDS.map((card, i) => (
-          <article
-            key={card.name}
-            className="lm-card"
-            style={{ '--card-color': THEMES[i].bg, color: THEMES[i].fg } as CSSProperties}
-            role={card.url || card.path ? 'link' : undefined}
-            tabIndex={card.url || card.path ? 0 : undefined}
-            aria-label={card.url || card.path ? `פתיחת ${card.name}` : undefined}
-            onPointerEnter={() => preload(card.screen)}
-            onClick={(e) => { if (e.currentTarget.dataset.active || e.currentTarget.dataset.parked) openSite(card, e.currentTarget, THEMES[i], navigate); }}
-            onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, THEMES[i], navigate); }}
-          >
-            <div className="lm-card-bar">
-              <strong>{(card.url || card.path) && <i className="lm-arrow" aria-hidden="true">←</i>}{card.name}</strong>
-              <span dir="ltr" className="inline-flex items-center gap-1">
-                {card.domain}
-                {card.domain && <ArrowUpRight size="1em" aria-hidden="true" />}
-              </span>
-            </div>
-            <div className="lm-card-body">
-              <div className="lm-card-copy">
-                <strong>{card.group}</strong>
-                <p style={{ fontSize: '.78rem', lineHeight: 1.45 }}>{card.description}</p>
-                {card.location && <p className="lm-card-loc">{card.location}</p>}
-                {card.info.length > 0 && (
-                  <ul className="lm-card-info">
-                    {card.info.map((line) => <li key={line}>{line}</li>)}
-                  </ul>
-                )}
-              </div>
-              {card.image ? (
-                <div className="lm-card-media">
-                  <img className="lm-card-bg" src={card.image} alt={card.name} decoding="async" />
-                  {card.phone && <img className="lm-card-phone" src={card.phone} alt="" decoding="async" />}
-                </div>
-              ) : <div className="lm-card-empty">תמונה תתווסף בקרוב</div>}
-            </div>
-          </article>
-        ))}
+        <div className="lm-ring" style={{ '--n': RING.length, '--rk': 0.5 / Math.tan(Math.PI / RING.length) } as CSSProperties}>
+          <div className="lm-ring-track">
+            {RING.map((card, i) => (
+              <article
+                key={card.name}
+                className="lm-ring-card"
+                style={{ '--i': i } as CSSProperties}
+                role={card.url || card.path ? 'link' : undefined}
+                tabIndex={card.url || card.path ? 0 : undefined}
+                aria-label={card.url || card.path ? `פתיחת ${card.name}` : card.name}
+                onClick={(e) => openSite(card, e.currentTarget, NEUTRAL, navigate)}
+                onKeyDown={(e) => { if (e.key === 'Enter') openSite(card, e.currentTarget, NEUTRAL, navigate); }}
+              >
+                <img className="lm-card-bg" src={card.image as string} alt={card.name} decoding="async" loading={i < 3 ? 'eager' : 'lazy'} />
+                <span className="lm-ring-name">{card.name}</span>
+              </article>
+            ))}
+          </div>
+        </div>
 
         <div className="lm-corner lm-wrap" style={{ left: 0, bottom: 24 }}>
           <Link to="/solutions" className="lm-btn">↲ כל הפתרונות</Link>
