@@ -3,8 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "https://dgsuukvywkxoecrpwddh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnc3V1a3Z5d2t4b2VjcnB3ZGRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5OTQ2OTEsImV4cCI6MjA4MjU3MDY5MX0.0TTLLjD6Zp-0M4hpe9b6BZIG5wtkw1npd5sZ7EXm2cg";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "https://mxhmyxbecqwdmutwjurd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im14aG15eGJlY3F3ZG11dHdqdXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MzU0MzgsImV4cCI6MjExMjIxMTQzOH0.D06L8FH0cUWLm0qTYAHsHKh7jlUKaASmX7X8e8aLhug";
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";

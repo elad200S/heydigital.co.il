@@ -1,3 +1,4 @@
+import { goToPanel } from '@/lib/panelRedirect';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -578,23 +579,12 @@ const ClientLeadsTab = ({ email }: { email: string }) => {
   );
 };
 
-// Opens the client's website management area in the CRM. The CRM checks with our sign-in
-// service that this visitor really is signed in, then finds their site by email.
-const CRM_PANEL_URL = 'https://app.hey-digital-crm.co.il/panel';
-
 const ManageSiteButton = () => {
   const [busy, setBusy] = useState(false);
 
   const open = async () => {
     setBusy(true);
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) {
-      setBusy(false);
-      window.location.href = '/login';
-      return;
-    }
-    window.location.href = `${CRM_PANEL_URL}#sso=${encodeURIComponent(token)}`;
+    if (!(await goToPanel())) setBusy(false);
   };
 
   return (
@@ -621,18 +611,23 @@ const ClientPortal = ({ email }: { email: string }) => {
       });
   }, [email]);
 
+  // A client with a website but no automation project goes straight to their panel.
+  useEffect(() => {
+    if (!loading && !client) goToPanel();
+  }, [loading, client]);
+
   if (loading) return <div className="text-muted-foreground text-sm">טוען...</div>;
 
   if (!client) {
     return (
       <div className="bg-muted/20 border border-border rounded-2xl p-10 text-center">
-        <div className="text-4xl mb-4">🚀</div>
-        <h2 className="text-xl font-bold text-foreground mb-3">הפאנל שלך מוכן</h2>
-        <p className="text-muted-foreground mb-6">אנחנו מגדירים את הפאנל האישי שלך. נחזור אליך בקרוב.</p>
-        <a href="mailto:eladauto66@gmail.com" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors text-sm">
-          צור קשר עם HEY Digital
-        </a>
-        <div className="mt-4"><ManageSiteButton /></div>
+        <div className="text-4xl mb-4">🌐</div>
+        <h2 className="text-xl font-bold text-foreground mb-3">ניהול האתר שלך</h2>
+        <p className="text-muted-foreground mb-6">הזמנות, מוצרים, פניות ותנועה באתר, הכל במקום אחד.</p>
+        <ManageSiteButton />
+        <p className="text-muted-foreground text-xs mt-6">
+          שאלה או בעיה? <a href="mailto:eladauto66@gmail.com" className="underline">צור קשר עם HEY Digital</a>
+        </p>
       </div>
     );
   }
