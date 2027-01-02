@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async';
 // destination is exactly the kind of thing that makes crawlers waste a hop for no reason.
 const SITE_URL = 'https://www.heydigital.co.il';
 const SITE_NAME = 'HEY Digital';
-const OG_IMAGE = 'https://www.heydigital.co.il/og-image.png';
+const OG_IMAGE = 'https://www.heydigital.co.il/og-image-v2.png';
 
 interface SEOProps {
   title: string;
